@@ -42,12 +42,16 @@ export default async function AdminLoginPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#1E1510] flex items-center justify-center p-4 selection:bg-[#D49B42] selection:text-[#1E1510]">
-      <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6 relative overflow-hidden">
+    <div className="min-h-screen bg-[#1E1510] flex items-center justify-center p-4 selection:bg-[#D49B42] selection:text-[#1E1510] relative overflow-hidden">
+      {/* Page-level ambient glow */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#D49B42]/5 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#2E7D32]/6 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
+
+      <div className="bg-[#2A1D16] border border-[#3E2C22] hover:border-[#D49B42]/30 transition-colors duration-300 rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6 relative overflow-hidden animate-modal-pop">
 
         {/* Ambient glow effects */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#D49B42]/8 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#2E7D32]/8 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[#D49B42]/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#2E7D32]/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
 
         {/* Brand Header */}
         <div className="text-center space-y-2 relative z-10">
@@ -94,7 +98,7 @@ export default async function AdminLoginPage({
             <button
               id="google-signin-button"
               type="submit"
-              className="w-full py-3.5 bg-[#F8F4EC] hover:bg-white active:scale-[0.98] text-[#1E1510] font-bold rounded-xl shadow-xl transition-all flex items-center justify-center gap-3 text-xs cursor-pointer"
+              className="w-full py-3.5 bg-[#F8F4EC] hover:bg-white text-[#1E1510] font-bold rounded-xl shadow-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] flex items-center justify-center gap-3 text-xs cursor-pointer"
             >
               <svg className="w-5 h-5" viewBox="0 0 48 48" aria-hidden="true">
                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />

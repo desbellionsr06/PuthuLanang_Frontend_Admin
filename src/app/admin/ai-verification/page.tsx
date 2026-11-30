@@ -150,7 +150,7 @@ export default function AiVerificationPage() {
           <button
             onClick={handleRunAiTest}
             disabled={isGenerating}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D49B42] hover:bg-[#F3B251] text-[#17110C] text-xs font-extrabold shadow-md transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D49B42] hover:bg-[#F3B251] text-[#17110C] text-xs font-extrabold shadow-md transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#D49B42]/20 active:scale-[0.97] disabled:opacity-50 cursor-pointer"
           >
             <Play className="w-3.5 h-3.5" />
             <span>{isGenerating ? 'Memanggil Gemini...' : 'Uji Generate AI'}</span>
@@ -158,9 +158,9 @@ export default function AiVerificationPage() {
           <button
             onClick={loadAll}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E1510] hover:bg-[#3E2C22] border border-[#3E2C22] text-[#F8F4EC] text-xs font-bold transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E1510] hover:bg-[#3E2C22] border border-[#3E2C22] hover:border-amber-500/40 text-[#F8F4EC] text-xs font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#D49B42] ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#D49B42] transition-transform duration-300 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
           </button>
         </div>
@@ -177,10 +177,10 @@ export default function AiVerificationPage() {
             <button
               key={tab}
               onClick={() => handleSelectFilter(tab)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer ${
                 statusFilter === tab
-                  ? 'bg-[#2E7D32] text-white shadow-md'
-                  : 'bg-[#1E1510] text-[#C5B8A8] border border-[#3E2C22] hover:text-white'
+                  ? 'bg-[#2E7D32] text-white shadow-lg shadow-[#2E7D32]/25 border border-[#4CAF50]/40'
+                  : 'bg-[#1E1510] text-[#C5B8A8] border border-[#3E2C22] hover:text-white hover:border-amber-500/40 hover:shadow-md'
               }`}
             >
               {tab === 'all' ? 'Semua' : tab}

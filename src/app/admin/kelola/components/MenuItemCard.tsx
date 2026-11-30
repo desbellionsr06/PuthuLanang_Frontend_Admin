@@ -29,7 +29,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
   const badge = CATEGORY_BADGE[item.category] ?? { label: item.category, color: 'bg-[#3E2C22] text-[#C5B8A8] border-[#3E2C22]' };
 
   return (
-    <div className="bg-[#1E1510] border border-[#3E2C22] hover:border-[#D49B42]/60 rounded-2xl overflow-hidden flex flex-col transition-all duration-200 group shadow-lg hover:shadow-[#D49B42]/10 hover:shadow-xl hover:-translate-y-0.5">
+    <div className="bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 rounded-2xl overflow-hidden flex flex-col transition-all duration-200 ease-out group shadow-lg hover:shadow-[#D49B42]/10 hover:shadow-xl hover:-translate-y-0.5 animate-slide-up">
 
       {/* Foto Menu — full width, square crop */}
       <div className="relative w-full aspect-square overflow-hidden bg-[#241913]">
@@ -102,13 +102,13 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
         <div className="flex items-center gap-2 pt-2 border-t border-[#3E2C22] mt-auto">
           <button
             onClick={() => onEditClick(item)}
-            className="flex-1 py-1.5 bg-[#241913] border border-[#3E2C22] hover:border-[#D49B42] text-[#D49B42] font-bold rounded-xl flex items-center justify-center gap-1 text-[11px] active:scale-95 transition-all cursor-pointer"
+            className="flex-1 py-1.5 bg-[#241913] border border-[#3E2C22] hover:border-amber-500/50 text-[#D49B42] font-bold rounded-xl flex items-center justify-center gap-1 text-[11px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] cursor-pointer"
           >
             <Edit2 className="w-3 h-3" /> Edit
           </button>
           <button
             onClick={() => onDeleteClick(item.id, item.name)}
-            className="flex-1 py-1.5 bg-red-900/20 border border-red-800/40 text-red-300 hover:bg-red-900/40 hover:border-red-600/60 font-bold rounded-xl flex items-center justify-center gap-1 text-[11px] active:scale-95 transition-all cursor-pointer"
+            className="flex-1 py-1.5 bg-red-900/20 border border-red-800/40 text-red-300 hover:bg-red-900/40 hover:border-red-600/60 font-bold rounded-xl flex items-center justify-center gap-1 text-[11px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] cursor-pointer"
           >
             <Trash2 className="w-3 h-3" /> Hapus
           </button>

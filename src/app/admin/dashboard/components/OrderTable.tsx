@@ -98,7 +98,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               setShowAll(!showAll);
               setCurrentPage(1);
             }}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1E1510] hover:bg-[#2A1D16] border border-[#3E2C22] hover:border-[#D49B42]/60 text-[#D49B42] hover:text-[#F8F4EC] text-xs font-bold rounded-xl transition-all active:scale-95 cursor-pointer shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1E1510] hover:bg-[#2A1D16] border border-[#3E2C22] hover:border-amber-500/50 text-[#D49B42] hover:text-[#F8F4EC] text-xs font-bold rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] cursor-pointer shadow-sm"
           >
             <span>{showAll ? 'Tampilkan Ringkas (5 Pesanan)' : 'Lihat Semua Pesanan'}</span>
             {showAll ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
@@ -131,7 +131,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               displayedOrders.map((o, index) => {
                 const uniqueKey = o.id ? `${o.id}-${index}` : `order-${index}`;
                 return (
-                  <tr key={uniqueKey} className="hover:bg-[#1E1510]/80 transition-colors">
+                  <tr key={uniqueKey} className="hover:bg-white/[0.04] transition-colors duration-150">
                     <td className="p-3.5 sm:p-4 font-mono font-extrabold text-[#D49B42] whitespace-nowrap">
                       {o.id}
                     </td>
@@ -149,11 +149,19 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                     <td className="p-3.5 sm:p-4 whitespace-nowrap">
                       <div className="flex flex-col items-start gap-1">
                         <span
-                          className={`px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 ${getStatusBadgeStyle(
+                          className={`px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors duration-300 ${getStatusBadgeStyle(
                             o.status
                           )}`}
                         >
-                          {o.status === 'Diproses' && <Clock className="w-3 h-3 text-blue-300 animate-spin" />}
+                          {o.status === 'Baru' && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#D49B42] animate-pulse" />
+                          )}
+                          {o.status === 'Diproses' && (
+                            <>
+                              <span className="w-1.5 h-1.5 rounded-full bg-blue-300 animate-pulse" />
+                              <Clock className="w-3 h-3 text-blue-300 animate-spin" />
+                            </>
+                          )}
                           {o.status === 'Diproses' && o.estimated_minutes
                             ? `Diproses • Est. ${o.estimated_minutes} mnt`
                             : o.status}
@@ -166,7 +174,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                               setCustomMinutesInput(String(o.estimated_minutes || 15));
                               setEstimatingOrder(o);
                             }}
-                            className="text-[10px] text-blue-400 hover:text-blue-300 hover:underline cursor-pointer"
+                            className="text-[10px] text-blue-400 hover:text-blue-300 hover:underline cursor-pointer transition-colors"
                           >
                             {o.estimated_minutes ? 'Ubah estimasi waktu' : '+ Set estimasi'}
                           </button>
@@ -177,7 +185,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       <select
                         value={o.status}
                         onChange={(e) => handleSelectChange(o, e.target.value as OrderStatus)}
-                        className="bg-[#1E1510] border border-[#3E2C22] text-xs font-bold text-[#F8F4EC] rounded-xl p-1.5 focus:outline-none focus:border-[#D49B42] focus:ring-1 focus:ring-[#D49B42] transition-all cursor-pointer"
+                        className="bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/50 text-xs font-bold text-[#F8F4EC] rounded-xl p-1.5 focus:outline-none focus:border-[#D49B42] focus:ring-2 focus:ring-[#D49B42]/25 transition-all duration-200 cursor-pointer"
                       >
                         <option value="Baru">Baru</option>
                         <option value="Diproses">Diproses</option>
@@ -205,7 +213,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               type="button"
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] disabled:opacity-40 text-xs font-bold text-[#C5B8A8] hover:text-[#F8F4EC] rounded-xl transition-all disabled:cursor-not-allowed flex items-center gap-1"
+              className="px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-[#C5B8A8] hover:text-[#F8F4EC] rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Sebelumnya</span>
@@ -214,7 +222,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               type="button"
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] disabled:opacity-40 text-xs font-bold text-[#C5B8A8] hover:text-[#F8F4EC] rounded-xl transition-all disabled:cursor-not-allowed flex items-center gap-1"
+              className="px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-[#C5B8A8] hover:text-[#F8F4EC] rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
               <span>Berikutnya</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -226,7 +234,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
       {/* Modal / Dialog Pemilihan Estimasi Waktu Proses (Requirement 4) */}
       {estimatingOrder && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 relative">
+          <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 relative animate-modal-pop">
             <div className="flex items-start justify-between border-b border-[#3E2C22] pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-blue-900/30 border border-blue-700/50 flex items-center justify-center text-blue-300">
@@ -303,7 +311,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               <button
                 type="button"
                 onClick={handleConfirmEstimatedTime}
-                className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Terapkan & Proses Pesanan</span>
@@ -312,14 +320,14 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                 <button
                   type="button"
                   onClick={handleProcessWithoutEstimate}
-                  className="flex-1 py-2 bg-[#1E1510] border border-[#3E2C22] hover:border-[#C5B8A8] text-[#C5B8A8] hover:text-[#F8F4EC] text-[11px] font-bold rounded-xl transition-all cursor-pointer"
+                  className="flex-1 py-2 bg-[#1E1510] border border-[#3E2C22] hover:border-[#C5B8A8] text-[#C5B8A8] hover:text-[#F8F4EC] text-[11px] font-bold rounded-xl transition-all duration-200 active:scale-[0.97] cursor-pointer"
                 >
                   Lewati Estimasi
                 </button>
                 <button
                   type="button"
                   onClick={() => setEstimatingOrder(null)}
-                  className="px-4 py-2 bg-transparent hover:bg-red-900/20 text-red-400 text-[11px] font-bold rounded-xl transition-all cursor-pointer"
+                  className="px-4 py-2 bg-transparent hover:bg-red-900/20 text-red-400 text-[11px] font-bold rounded-xl transition-all duration-200 active:scale-[0.97] cursor-pointer"
                 >
                   Batal
                 </button>

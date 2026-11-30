@@ -27,7 +27,8 @@ function StatusBadge({ status }: { status: AiVerificationStatus }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#D49B42]/20 border border-[#D49B42]/50 text-[#D49B42] text-[11px] font-bold">
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D49B42]/20 border border-[#D49B42]/50 text-[#D49B42] text-[11px] font-bold">
+      <span className="w-1.5 h-1.5 rounded-full bg-[#D49B42] animate-pulse" />
       <Clock className="w-3 h-3" /> Pending
     </span>
   );
@@ -58,8 +59,24 @@ export const AiVerificationTable: React.FC<AiVerificationTableProps> = ({
 }) => {
   if (isLoading) {
     return (
-      <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-2xl p-10 text-center text-xs text-[#C5B8A8]">
-        Memuat data log AI dari backend...
+      <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-2xl overflow-hidden shadow-xl">
+        <div className="bg-[#1E1510] px-4 py-3 border-b border-[#3E2C22] flex gap-4">
+          <div className="h-3 w-24 rounded skeleton-shimmer" />
+          <div className="h-3 w-32 rounded skeleton-shimmer" />
+          <div className="h-3 w-40 rounded skeleton-shimmer hidden md:block" />
+          <div className="h-3 w-24 rounded skeleton-shimmer ml-auto" />
+        </div>
+        <div className="divide-y divide-[#3E2C22]">
+          {[0, 1, 2, 3].map((row) => (
+            <div key={row} className="p-4 flex items-center gap-4">
+              <div className="h-4 w-20 rounded skeleton-shimmer" />
+              <div className="h-4 w-32 rounded skeleton-shimmer" />
+              <div className="h-4 w-48 rounded skeleton-shimmer hidden md:block" />
+              <div className="h-6 w-20 rounded-full skeleton-shimmer ml-auto" />
+              <div className="h-7 w-24 rounded-xl skeleton-shimmer" />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -142,7 +159,7 @@ export const AiVerificationTable: React.FC<AiVerificationTableProps> = ({
                 const summary = summarizeAiOutput(item);
                 const input = item.anonymized_input || {};
                 return (
-                  <tr key={item.id} className="hover:bg-[#1E1510]/60 transition-colors">
+                  <tr key={item.id} className="hover:bg-white/[0.04] transition-colors duration-150">
                     <td className="p-4 align-top whitespace-nowrap">
                       <div className="font-mono font-extrabold text-[#D49B42]">AI-#{item.id}</div>
                       <div className="text-[11px] text-[#C5B8A8] mt-0.5">
@@ -186,7 +203,7 @@ export const AiVerificationTable: React.FC<AiVerificationTableProps> = ({
                       <div className="inline-flex items-center gap-1.5">
                         <button
                           onClick={() => onInspect(item)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#1E1510] hover:bg-[#3E2C22] border border-[#3E2C22] text-[#F8F4EC] text-[11px] font-bold transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#1E1510] hover:bg-[#3E2C22] border border-[#3E2C22] hover:border-amber-500/40 text-[#F8F4EC] text-[11px] font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" /> Detail
                         </button>
@@ -194,14 +211,14 @@ export const AiVerificationTable: React.FC<AiVerificationTableProps> = ({
                           <>
                             <button
                               onClick={() => onQuickVerify(item.id, 'verified')}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2E7D32] hover:bg-[#388E3C] text-white text-[11px] font-bold transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2E7D32] hover:bg-[#388E3C] text-white text-[11px] font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] cursor-pointer"
                               title="Setujui Langsung"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" /> Setujui
                             </button>
                             <button
                               onClick={() => onInspect(item)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-red-900/40 hover:bg-red-800/60 border border-red-700/50 text-red-200 text-[11px] font-bold transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-red-900/40 hover:bg-red-800/60 border border-red-700/50 text-red-200 text-[11px] font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
                               title="Tolak & Beri Catatan"
                             >
                               <XCircle className="w-3.5 h-3.5" /> Tolak

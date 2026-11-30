@@ -45,19 +45,24 @@ export const AiSummaryCards: React.FC<AiSummaryCardsProps> = ({ stats, isLoading
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {cards.map(({ label, value, hint, Icon, accent }) => (
+      {cards.map(({ label, value, hint, Icon, accent }, idx) => (
         <div
           key={label}
-          className="bg-[#2A1D16] border border-[#3E2C22] rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-3 hover:border-[#D49B42]/70 transition-colors min-w-0"
+          style={{ animationDelay: `${idx * 65}ms` }}
+          className="bg-[#2A1D16] border border-[#3E2C22] hover:border-amber-500/40 rounded-2xl p-5 shadow-xl hover:shadow-2xl hover:shadow-[#D49B42]/10 flex flex-col justify-between space-y-3 transition-all duration-200 ease-out hover:-translate-y-0.5 min-w-0 group animate-slide-up"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-[#C5B8A8] truncate">{label}</span>
-            <div className="w-9 h-9 rounded-xl bg-[#1E1510] border border-[#3E2C22] flex items-center justify-center shrink-0">
+            <span className="text-xs font-bold text-[#C5B8A8] group-hover:text-[#F8F4EC] transition-colors truncate">{label}</span>
+            <div className="w-9 h-9 rounded-xl bg-[#1E1510] border border-[#3E2C22] group-hover:border-amber-500/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-200">
               <Icon className={`w-4 h-4 ${accent}`} />
             </div>
           </div>
           <div>
-            <p className="text-2xl font-extrabold text-[#F8F4EC]">{value}</p>
+            {isLoading ? (
+              <div className="h-7 w-16 rounded-lg skeleton-shimmer mb-1.5" />
+            ) : (
+              <p className="text-2xl font-extrabold text-[#F8F4EC]">{value}</p>
+            )}
             <p className="text-[11px] text-[#D49B42] font-semibold mt-0.5 truncate">{hint}</p>
           </div>
         </div>

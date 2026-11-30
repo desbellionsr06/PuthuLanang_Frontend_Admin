@@ -27,9 +27,20 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
         </h2>
 
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-12 gap-3">
-            <div className="w-8 h-8 border-4 border-[#D49B42]/30 border-t-[#D49B42] rounded-full animate-spin" />
-            <p className="text-[#C5B8A8] text-xs">Mengambil data menu dari MySQL...</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            {[0, 1, 2].map((card) => (
+              <div
+                key={card}
+                className="bg-[#1E1510] border border-[#3E2C22] rounded-2xl overflow-hidden flex flex-col"
+              >
+                <div className="w-full aspect-square skeleton-shimmer" />
+                <div className="p-3 space-y-2.5">
+                  <div className="h-4 w-3/4 rounded skeleton-shimmer" />
+                  <div className="h-3 w-1/2 rounded skeleton-shimmer" />
+                  <div className="h-8 w-full rounded-xl skeleton-shimmer mt-2" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : menuList.length === 0 ? (
           <div className="text-center py-12 text-[#C5B8A8] text-sm">

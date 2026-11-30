@@ -14,12 +14,12 @@ export const ToastContainer: React.FC = () => {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`pointer-events-auto flex items-center justify-between p-4 rounded-xl shadow-2xl border transition-all duration-300 transform translate-y-0 animate-pulse-subtle ${
+          className={`pointer-events-auto flex items-center justify-between p-4 rounded-xl shadow-2xl border backdrop-blur-md transition-all duration-300 animate-toast-in ${
             toast.type === 'success'
-              ? 'bg-[#241913] border-[#2E7D32] text-[#F8F4EC]'
+              ? 'bg-[#241913]/95 border-[#2E7D32] text-[#F8F4EC] shadow-[#2E7D32]/20'
               : toast.type === 'warning'
-              ? 'bg-[#241913] border-[#D49B42] text-[#F8F4EC]'
-              : 'bg-[#241913] border-[#3F2D23] text-[#C5B8A8]'
+              ? 'bg-[#241913]/95 border-[#D49B42] text-[#F8F4EC] shadow-[#D49B42]/20'
+              : 'bg-[#241913]/95 border-[#3F2D23] text-[#C5B8A8]'
           }`}
         >
           <div className="flex items-center gap-3">
@@ -30,7 +30,7 @@ export const ToastContainer: React.FC = () => {
           </div>
           <button
             onClick={() => removeToast(toast.id)}
-            className="text-[#C5B8A8] hover:text-[#F8F4EC] p-1 rounded-lg transition-colors"
+            className="text-[#C5B8A8] hover:text-[#F8F4EC] p-1 rounded-lg transition-all duration-150 active:scale-90 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

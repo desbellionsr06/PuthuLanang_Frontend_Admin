@@ -33,10 +33,10 @@ export const OrderFilterBar: React.FC<OrderFilterBarProps> = ({
           <button
             key={st}
             onClick={() => setStatusFilter(st)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border active:scale-95 ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer ${
               statusFilter === st
-                ? 'bg-[#2E7D32] border-[#2E7D32] text-white shadow-md'
-                : 'bg-[#1E1510] border-[#3E2C22] text-[#C5B8A8] hover:text-white hover:border-[#D49B42]/50'
+                ? 'bg-[#2E7D32] border-[#4CAF50]/40 text-white shadow-lg shadow-[#2E7D32]/25'
+                : 'bg-[#1E1510] border-[#3E2C22] text-[#C5B8A8] hover:text-white hover:border-amber-500/40 hover:shadow-md'
             }`}
           >
             {st}

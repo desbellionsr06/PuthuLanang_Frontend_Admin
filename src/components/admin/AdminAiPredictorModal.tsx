@@ -13,7 +13,7 @@ export const AdminAiPredictorModal: React.FC<AdminAiPredictorModalProps> = ({ is
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="bg-[#241913] border-2 border-[#D49B42]/60 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+      <div className="bg-[#241913] border-2 border-[#D49B42]/60 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative animate-modal-pop">
         
         {/* Header */}
         <div className="p-6 bg-gradient-to-r from-[#241913] via-[#2E7D32]/30 to-[#241913] border-b border-[#3F2D23] flex items-center justify-between">
@@ -119,7 +119,7 @@ export const AdminAiPredictorModal: React.FC<AdminAiPredictorModalProps> = ({ is
           </span>
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-[#2E7D32] hover:bg-[#388E3C] text-white font-bold rounded-xl shadow-lg transition-all"
+            className="px-6 py-2.5 bg-[#2E7D32] hover:bg-[#388E3C] text-white font-bold rounded-xl shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
           >
             Mengerti & Tutup
           </button>

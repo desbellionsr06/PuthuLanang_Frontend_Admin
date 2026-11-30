@@ -28,7 +28,7 @@ export const AiVerifyModal: React.FC<AiVerifyModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#241913] border border-[#3E2C22] rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="bg-[#241913] border border-[#3E2C22] rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-modal-pop">
         {/* Header */}
         <div className="p-5 bg-[#2A1D16] border-b border-[#3E2C22] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -100,7 +100,7 @@ export const AiVerifyModal: React.FC<AiVerifyModalProps> = ({
             type="button"
             disabled={isSubmitting}
             onClick={() => onSubmit(log.id, 'rejected', notes)}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-900/40 hover:bg-red-800/60 border border-red-700/50 text-red-200 text-xs font-bold transition-all disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-900/40 hover:bg-red-800/60 border border-red-700/50 text-red-200 text-xs font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-50 cursor-pointer"
           >
             <XCircle className="w-4 h-4" />
             <span>Tolak & Beri Koreksi</span>
@@ -109,7 +109,7 @@ export const AiVerifyModal: React.FC<AiVerifyModalProps> = ({
             type="button"
             disabled={isSubmitting}
             onClick={() => onSubmit(log.id, 'verified', notes)}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2E7D32] hover:bg-[#388E3C] text-white text-xs font-extrabold shadow-lg transition-all disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2E7D32] hover:bg-[#388E3C] text-white text-xs font-extrabold shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[#2E7D32]/25 active:scale-[0.97] disabled:opacity-50 cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>{isSubmitting ? 'Menyimpan...' : 'Setujui & Notifikasi Pelanggan'}</span>

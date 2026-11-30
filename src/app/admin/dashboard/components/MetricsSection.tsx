@@ -48,7 +48,7 @@ export const MetricsSection: React.FC<MetricsSectionProps> = ({ stats, isLoading
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
       {metrics.map((m, idx) => (
-        <MetricCard key={idx} metric={m} />
+        <MetricCard key={idx} metric={m} index={idx} isLoading={isLoading} />
       ))}
     </div>
   );

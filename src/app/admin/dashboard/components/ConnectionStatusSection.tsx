@@ -35,6 +35,10 @@ export const ConnectionStatusSection: React.FC<ConnectionStatusSectionProps> = (
           </>
         ) : (
           <>
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4CAF50] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2E7D32]" />
+            </span>
             <Wifi className="w-4 h-4 text-[#2E7D32] shrink-0" />
             <span className="text-[#2E7D32] font-semibold">Terhubung ke Backend</span>
             {lastUpdated && (
@@ -51,9 +55,9 @@ export const ConnectionStatusSection: React.FC<ConnectionStatusSectionProps> = (
       <button
         onClick={onRefresh}
         disabled={isRefreshing}
-        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-[#D49B42]/60 text-[#C5B8A8] hover:text-[#F8F4EC] text-xs font-bold rounded-xl transition-all active:scale-95 disabled:opacity-50 shrink-0"
+        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/50 text-[#C5B8A8] hover:text-[#F8F4EC] text-xs font-bold rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] disabled:opacity-50 shrink-0 cursor-pointer"
       >
-        <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+        <RefreshCw className={`w-3.5 h-3.5 text-[#D49B42] transition-transform duration-300 ${isRefreshing ? 'animate-spin' : ''}`} />
         {isRefreshing ? 'Memperbarui...' : 'Perbarui Sekarang'}
       </button>
     </div>

@@ -114,23 +114,23 @@ export const SalesChart: React.FC = () => {
 
         <div className="flex items-center gap-2 flex-wrap">
           {/* Toggle Tipe Grafik */}
-          <div className="flex items-center bg-[#1E1510] border border-[#3E2C22] rounded-xl overflow-hidden">
+          <div className="flex items-center bg-[#1E1510] border border-[#3E2C22] rounded-xl p-0.5 gap-0.5">
             <button
               onClick={() => setChartType('area')}
-              className={`px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ease-out active:scale-[0.97] flex items-center gap-1 cursor-pointer ${
                 chartType === 'area'
-                  ? 'bg-[#D49B42] text-[#1E1510]'
-                  : 'text-[#C5B8A8] hover:text-white'
+                  ? 'bg-[#D49B42] text-[#1E1510] shadow-md'
+                  : 'text-[#C5B8A8] hover:text-white hover:bg-[#2A1D16]'
               }`}
             >
               <TrendingUp className="w-3 h-3" /> Area
             </button>
             <button
               onClick={() => setChartType('bar')}
-              className={`px-3 py-1.5 text-xs font-bold transition-all flex items-center gap-1 ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ease-out active:scale-[0.97] flex items-center gap-1 cursor-pointer ${
                 chartType === 'bar'
-                  ? 'bg-[#D49B42] text-[#1E1510]'
-                  : 'text-[#C5B8A8] hover:text-white'
+                  ? 'bg-[#D49B42] text-[#1E1510] shadow-md'
+                  : 'text-[#C5B8A8] hover:text-white hover:bg-[#2A1D16]'
               }`}
             >
               <BarChart2 className="w-3 h-3" /> Bar
@@ -138,15 +138,15 @@ export const SalesChart: React.FC = () => {
           </div>
 
           {/* Toggle Rentang Hari */}
-          <div className="flex items-center bg-[#1E1510] border border-[#3E2C22] rounded-xl overflow-hidden">
+          <div className="flex items-center bg-[#1E1510] border border-[#3E2C22] rounded-xl p-0.5 gap-0.5">
             {([7, 14, 30] as const).map((d) => (
               <button
                 key={d}
                 onClick={() => setDays(d)}
-                className={`px-3 py-1.5 text-xs font-bold transition-all ${
+                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ease-out active:scale-[0.97] cursor-pointer ${
                   days === d
-                    ? 'bg-[#2E7D32] text-white'
-                    : 'text-[#C5B8A8] hover:text-white'
+                    ? 'bg-[#2E7D32] text-white shadow-md shadow-[#2E7D32]/25'
+                    : 'text-[#C5B8A8] hover:text-white hover:bg-[#2A1D16]'
                 }`}
               >
                 {d}H
@@ -158,9 +158,10 @@ export const SalesChart: React.FC = () => {
           <button
             onClick={() => fetchChart(true)}
             disabled={isRefreshing}
-            className="p-2 bg-[#1E1510] border border-[#3E2C22] hover:border-[#D49B42]/60 rounded-xl transition-all disabled:opacity-50 active:scale-95"
+            className="p-2 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/50 rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50 active:scale-[0.97] cursor-pointer"
+            title="Refresh Grafik"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#C5B8A8] ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#D49B42] transition-transform duration-300 ${isRefreshing ? 'animate-spin' : ''}`} />
           </button>
         </div>
       </div>
@@ -172,9 +173,16 @@ export const SalesChart: React.FC = () => {
           { label: 'Total Pendapatan', value: `Rp ${(totalRevenue / 1000).toFixed(0)}k`, sub: `${days} hari terakhir` },
           { label: 'Rata-rata/Hari', value: `${avgOrders}`, sub: 'pesanan per hari' },
         ].map((c, i) => (
-          <div key={i} className="bg-[#1E1510] border border-[#3E2C22] rounded-xl p-3">
+          <div
+            key={i}
+            className="bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 rounded-xl p-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg"
+          >
             <p className="text-[10px] text-[#C5B8A8] uppercase tracking-wide">{c.label}</p>
-            <p className="text-base sm:text-xl font-extrabold text-[#D49B42] mt-0.5">{c.value}</p>
+            {isLoading ? (
+              <div className="h-6 w-16 rounded-md skeleton-shimmer mt-1 mb-0.5" />
+            ) : (
+              <p className="text-base sm:text-xl font-extrabold text-[#D49B42] mt-0.5">{c.value}</p>
+            )}
             <p className="text-[10px] text-[#C5B8A8]">{c.sub}</p>
           </div>
         ))}
@@ -182,9 +190,17 @@ export const SalesChart: React.FC = () => {
 
       {/* Grafik Area */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center h-52 gap-3">
-          <div className="w-8 h-8 border-4 border-[#D49B42]/30 border-t-[#D49B42] rounded-full animate-spin" />
-          <p className="text-[#C5B8A8] text-xs">Memuat data grafik...</p>
+        <div className="h-52 rounded-2xl bg-[#1E1510] border border-[#3E2C22] p-4 flex flex-col justify-end gap-3">
+          <div className="flex items-end gap-2.5 h-36 px-2">
+            {[45, 70, 52, 85, 65, 92, 60].map((h, i) => (
+              <div
+                key={i}
+                style={{ height: `${h}%` }}
+                className="flex-1 rounded-t-lg skeleton-shimmer"
+              />
+            ))}
+          </div>
+          <div className="h-3 w-48 mx-auto rounded-full skeleton-shimmer" />
         </div>
       ) : error ? (
         <div className="flex flex-col items-center justify-center h-52 gap-2">
