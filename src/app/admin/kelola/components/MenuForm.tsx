@@ -506,7 +506,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           className="w-full py-3.5 bg-[#2E7D32] hover:bg-[#388E3C] disabled:opacity-40 disabled:hover:bg-[#2E7D32] disabled:hover:translate-y-0 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#2E7D32]/25 active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"
         >
           {editingId ? <Edit2 className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-          <span>{editingId ? 'Simpan Perubahan Menu' : '+ Tambah Menu'}</span>
+          <span>{editingId ? 'Simpan Perubahan Menu' : 'Tambah Menu'}</span>
         </button>
       </form>
     </div>
