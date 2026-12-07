@@ -40,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# build & cache artifacts (Web Admin & Flutter cross-repo safety)
+.next/
+node_modules/
+build/
+.dart_tool/
+*.apk
+

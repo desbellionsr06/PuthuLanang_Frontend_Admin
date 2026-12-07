@@ -1,19 +1,21 @@
 // =============================================================
 // adminApi.ts — Service layer untuk Admin Panel (Pemantau/Manajer)
-// Menggunakan Bearer JWT token (role: 'manager') yang ditukar dari sesi
-// NextAuth via /api/admin/session-token, sambil menjaga kompatibilitas
-// endpoint backend yang sudah berjalan.
+// Menggunakan Bearer JWT token yang ditukar dari sesi NextAuth
+// via /api/admin/session-token dengan auto-retry saat 401.
 // =============================================================
 
-import { BACKEND_URL, ADMIN_KEY } from '@/lib/config';
+import { BACKEND_URL } from '@/lib/config';
 
 let cachedManagerJwt: string | null = null;
 let pendingTokenPromise: Promise<string | null> | null = null;
 
-async function getManagerJwtToken(): Promise<string | null> {
+async function getManagerJwtToken(forceRefresh = false): Promise<string | null> {
+  if (forceRefresh) {
+    clearCachedManagerJwt();
+  }
   if (cachedManagerJwt) return cachedManagerJwt;
 
-  if (typeof window !== 'undefined') {
+  if (typeof window !== 'undefined' && !forceRefresh) {
     const stored = sessionStorage.getItem('manager_jwt_token');
     if (stored) {
       cachedManagerJwt = stored;
@@ -42,6 +44,15 @@ async function getManagerJwtToken(): Promise<string | null> {
   return pendingTokenPromise;
 }
 
+export function setCachedManagerJwt(token: string): void {
+  const clean = token.trim();
+  if (!clean) return;
+  cachedManagerJwt = clean;
+  if (typeof window !== 'undefined') {
+    sessionStorage.setItem('manager_jwt_token', clean);
+  }
+}
+
 export function clearCachedManagerJwt(): void {
   cachedManagerJwt = null;
   if (typeof window !== 'undefined') {
@@ -49,39 +60,102 @@ export function clearCachedManagerJwt(): void {
   }
 }
 
-async function buildAdminHeaders(includeJsonContentType = true): Promise<Record<string, string>> {
-  const headers: Record<string, string> = {
-    'X-Admin-Key': ADMIN_KEY,
-  };
+async function buildAdminHeaders(
+  includeJsonContentType = true,
+  forceRefreshToken = false
+): Promise<Record<string, string>> {
+  const headers: Record<string, string> = {};
   if (includeJsonContentType) {
     headers['Content-Type'] = 'application/json';
   }
-  const jwt = await getManagerJwtToken();
-  if (jwt) {
-    headers['Authorization'] = `Bearer ${jwt}`;
+  const jwt = await getManagerJwtToken(forceRefreshToken);
+  if (!jwt) {
+    throw new Error('Sesi admin belum terautentikasi. Silakan masuk ulang untuk melanjutkan.');
   }
+  headers['Authorization'] = `Bearer ${jwt}`;
   return headers;
+}
+
+async function fetchWithAdminAuth(
+  url: string,
+  init: RequestInit = {},
+  includeJsonContentType = true
+): Promise<Response> {
+  const headers = await buildAdminHeaders(includeJsonContentType, false);
+  let res = await fetch(url, {
+    ...init,
+    headers: {
+      ...headers,
+      ...(init.headers as Record<string, string> | undefined),
+    },
+    cache: init.cache ?? 'no-store',
+  });
+
+  // Jika JWT kedaluwarsa (401), segarkan token sesi sekali lalu ulangi request
+  if (res.status === 401) {
+    const freshHeaders = await buildAdminHeaders(includeJsonContentType, true);
+    res = await fetch(url, {
+      ...init,
+      headers: {
+        ...freshHeaders,
+        ...(init.headers as Record<string, string> | undefined),
+      },
+      cache: init.cache ?? 'no-store',
+    });
+  }
+
+  return res;
 }
 
 // ---------------------------------------------------------------
 // Tipe data dari backend
 // ---------------------------------------------------------------
 export interface BackendOrder {
-  id: number;
-  order_id: string;
-  qr_code_token: string;
-  antrean: number;
+  id: number | string;
+  order_id?: string;
+  raw_id?: number;
+  user_id?: number | null;
+  qr_code_token?: string | null;
+  antrean?: number | null;
   status: string;
   total: number;
-  customer_name: string;
-  customer_phone: string;
-  pickup_time: string;
-  pickup_date: string;
-  notes: string;
-  summary_items: string;
+  payment_method?: string;
+  payment_status?: string;
+  name?: string;
+  customer_name?: string;
+  phone?: string;
+  customer_phone?: string;
+  pickup_time?: string;
+  pickup_date?: string;
+  notes?: string;
+  summary_items?: string;
   estimated_minutes?: number | null;
   estimated_ready_at?: string | null;
-  created_at: string;
+  created_at?: string;
+}
+
+export interface BackendUserSummary {
+  id: number;
+  role_id?: number;
+  role?: string;
+  role_name?: string;
+  nama: string;
+  no_whatsapp: string;
+  is_verified: boolean | number;
+  created_at: string | null;
+  total_orders: number;
+  total_spent: number;
+  last_order_at: string | null;
+}
+
+export interface BackendAuthProfile {
+  id: number;
+  nama: string;
+  no_whatsapp: string;
+  role: string;
+  is_verified: boolean;
+  has_fcm_token?: boolean;
+  created_at: string | null;
 }
 
 export interface BackendMenu {
@@ -173,6 +247,9 @@ export interface AiVerificationStats {
 }
 
 async function readError(res: Response, fallback: string): Promise<string> {
+  if (res.status === 401) {
+    return 'Sesi admin kedaluwarsa. Silakan masuk ulang untuk melanjutkan.';
+  }
   if (res.status === 403) {
     return 'Akses ditolak: Dashboard hanya dapat diakses oleh akun admin terdaftar (maks. 3 akun).';
   }
@@ -184,32 +261,81 @@ async function readError(res: Response, fallback: string): Promise<string> {
 }
 
 // ---------------------------------------------------------------
-// Pesanan & Statistik Dashboard
+// Profil & Keamanan Akun Admin (Bearer JWT)
+// - GET /api/auth/me
+// - PATCH /api/auth/profile
+// - PATCH /api/auth/change-password
 // ---------------------------------------------------------------
-export async function fetchAdminOrders(status?: string): Promise<BackendOrder[]> {
-  const params = new URLSearchParams({ admin_key: ADMIN_KEY });
-  if (status && status !== 'Semua') params.set('status', status);
+export async function fetchAdminProfile(): Promise<BackendAuthProfile> {
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/auth/me`, { method: 'GET' }, false);
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil profil akun admin'));
 
-  const res = await fetch(`${BACKEND_URL}/api/admin/orders?${params}`, {
-    headers: await buildAdminHeaders(),
-    cache: 'no-store',
+  const json = await res.json();
+  return json.data as BackendAuthProfile;
+}
+
+export async function updateAdminProfile(nama: string): Promise<{
+  user: BackendAuthProfile;
+  jwt_token?: string;
+  message: string;
+}> {
+  const cleanName = nama.trim();
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/auth/profile`, {
+    method: 'PATCH',
+    body: JSON.stringify({ nama: cleanName }),
   });
 
-  if (!res.ok) {
-    if (res.status === 403) {
-      throw new Error('Akses ditolak: Dashboard hanya dapat diakses oleh akun admin terdaftar (maks. 3 akun).');
-    }
-    throw new Error(`Gagal mengambil pesanan: ${res.status}`);
-  }
+  if (!res.ok) throw new Error(await readError(res, 'Gagal memperbarui profil akun'));
   const json = await res.json();
-  return json.data as BackendOrder[];
+  if (typeof json.jwt_token === 'string' && json.jwt_token.trim()) {
+    setCachedManagerJwt(json.jwt_token);
+  }
+  return {
+    user: json.data as BackendAuthProfile,
+    jwt_token: typeof json.jwt_token === 'string' ? json.jwt_token : undefined,
+    message: typeof json.message === 'string' ? json.message : 'Profil berhasil diperbarui.',
+  };
+}
+
+export async function changeAdminPassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<{ message: string }> {
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/auth/change-password`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      current_password: currentPassword,
+      new_password: newPassword,
+    }),
+  });
+
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengubah password akun'));
+  const json = await res.json().catch(() => ({}));
+  return {
+    message: typeof json.message === 'string' ? json.message : 'Password berhasil diperbarui.',
+  };
+}
+
+// ---------------------------------------------------------------
+// Pesanan & Statistik Dashboard (Bearer JWT)
+// ---------------------------------------------------------------
+export async function fetchAdminOrders(status?: string): Promise<BackendOrder[]> {
+  const params = new URLSearchParams();
+  if (status && status !== 'Semua') params.set('status', status);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/admin/orders${qs}`);
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil pesanan'));
+
+  const json = await res.json();
+  return (json.data ?? []) as BackendOrder[];
 }
 
 export async function updateOrderStatus(
   orderId: string,
   status: string,
   estimatedMinutes?: number
-): Promise<void> {
+): Promise<BackendOrder | null> {
   const numericId = orderId.replace(/^ORD-/i, '');
 
   const bodyPayload: { status: string; estimated_minutes?: number } = { status };
@@ -217,36 +343,68 @@ export async function updateOrderStatus(
     bodyPayload.estimated_minutes = estimatedMinutes;
   }
 
-  const res = await fetch(`${BACKEND_URL}/api/admin/orders/${numericId}/status?admin_key=${ADMIN_KEY}`, {
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/admin/orders/${numericId}/status`, {
     method: 'PATCH',
-    headers: await buildAdminHeaders(),
     body: JSON.stringify(bodyPayload),
   });
 
-  if (!res.ok) {
-    const json = await res.json().catch(() => ({}));
-    if (res.status === 403) {
-      throw new Error('Akses ditolak: Dashboard hanya dapat diakses oleh akun admin terdaftar (maks. 3 akun).');
-    }
-    throw new Error(json.error || json.message || `Gagal mengubah status: ${res.status}`);
-  }
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengubah status pesanan'));
+  const json = await res.json().catch(() => ({}));
+  return (json.data ?? null) as BackendOrder | null;
 }
 
-export async function fetchAdminMenu(): Promise<BackendMenu[]> {
-  const res = await fetch(`${BACKEND_URL}/api/admin/menu?admin_key=${ADMIN_KEY}`, {
-    headers: await buildAdminHeaders(),
-    cache: 'no-store',
-  });
+export async function fetchOrderInvoice(orderId: string): Promise<BackendOrder> {
+  const cleanId = encodeURIComponent(orderId.trim());
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/orders/invoice/${cleanId}`);
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil detail invoice pesanan'));
 
-  if (!res.ok) throw new Error(`Gagal mengambil menu: ${res.status}`);
   const json = await res.json();
-  return json.data as BackendMenu[];
+  return json.data as BackendOrder;
+}
+
+// ---------------------------------------------------------------
+// Manajemen Pelanggan (Users) & Riwayat Pesanan per Pelanggan
+// ---------------------------------------------------------------
+export async function fetchAdminUsers(role?: string): Promise<BackendUserSummary[]> {
+  const params = new URLSearchParams();
+  if (role && role !== 'all') params.set('role', role);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/admin/users${qs}`);
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil daftar pengguna'));
+
+  const json = await res.json();
+  return (json.data ?? []) as BackendUserSummary[];
+}
+
+export async function fetchAdminUserOrders(
+  userId: number,
+  status?: string
+): Promise<BackendOrder[]> {
+  const params = new URLSearchParams();
+  if (status && status !== 'Semua') params.set('status', status);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/admin/users/${userId}/orders${qs}`);
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil riwayat pesanan pengguna'));
+
+  const json = await res.json();
+  return (json.data ?? []) as BackendOrder[];
+}
+
+// ---------------------------------------------------------------
+// Manajemen Menu (Tetap kompatibel dengan modul Kelola Menu)
+// ---------------------------------------------------------------
+export async function fetchAdminMenu(): Promise<BackendMenu[]> {
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/admin/menu`);
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil menu'));
+  const json = await res.json();
+  return (json.data ?? []) as BackendMenu[];
 }
 
 export async function createAdminMenu(payload: MenuPayload): Promise<{ id: string }> {
-  const res = await fetch(`${BACKEND_URL}/api/admin/menu?admin_key=${ADMIN_KEY}`, {
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/admin/menu`, {
     method: 'POST',
-    headers: await buildAdminHeaders(),
     body: JSON.stringify(payload),
   });
 
@@ -256,9 +414,8 @@ export async function createAdminMenu(payload: MenuPayload): Promise<{ id: strin
 }
 
 export async function updateAdminMenu(id: string, payload: MenuUpdatePayload): Promise<void> {
-  const res = await fetch(`${BACKEND_URL}/api/admin/menu/${id}?admin_key=${ADMIN_KEY}`, {
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/admin/menu/${id}`, {
     method: 'PATCH',
-    headers: await buildAdminHeaders(),
     body: JSON.stringify(payload),
   });
 
@@ -266,31 +423,29 @@ export async function updateAdminMenu(id: string, payload: MenuUpdatePayload): P
 }
 
 export async function deleteAdminMenu(id: string): Promise<void> {
-  const res = await fetch(`${BACKEND_URL}/api/admin/menu/${id}?admin_key=${ADMIN_KEY}`, {
-    method: 'DELETE',
-    headers: await buildAdminHeaders(false),
-  });
+  const res = await fetchWithAdminAuth(
+    `${BACKEND_URL}/api/admin/menu/${id}`,
+    { method: 'DELETE' },
+    false
+  );
 
   if (!res.ok) throw new Error(await readError(res, 'Gagal menghapus menu'));
 }
 
 export async function fetchAdminStats(): Promise<AdminStats> {
-  const res = await fetch(`${BACKEND_URL}/api/admin/stats?admin_key=${ADMIN_KEY}`, {
-    headers: await buildAdminHeaders(),
-    cache: 'no-store',
-  });
-
-  if (!res.ok) throw new Error(`Gagal mengambil statistik: ${res.status}`);
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/admin/stats`);
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil statistik'));
   return res.json() as Promise<AdminStats>;
 }
 
 export async function fetchSalesChart(days: number): Promise<SalesChartData> {
-  const res = await fetch(
-    `${BACKEND_URL}/api/admin/sales-chart?days=${days}&admin_key=${ADMIN_KEY}`,
-    { headers: await buildAdminHeaders(false), cache: 'no-store' }
+  const res = await fetchWithAdminAuth(
+    `${BACKEND_URL}/api/admin/sales-chart?days=${days}`,
+    {},
+    false
   );
 
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil grafik penjualan'));
   return res.json() as Promise<SalesChartData>;
 }
 
@@ -306,10 +461,7 @@ export async function fetchAiLogs(
   if (featureType && featureType !== 'all') params.set('feature_type', featureType);
 
   const qs = params.toString() ? `?${params.toString()}` : '';
-  const res = await fetch(`${BACKEND_URL}/api/ai/logs${qs}`, {
-    headers: await buildAdminHeaders(),
-    cache: 'no-store',
-  });
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/ai/logs${qs}`);
 
   if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil log hasil AI'));
   const json = await res.json();
@@ -317,10 +469,7 @@ export async function fetchAiLogs(
 }
 
 export async function fetchAiStats(): Promise<AiVerificationStats> {
-  const res = await fetch(`${BACKEND_URL}/api/ai/stats`, {
-    headers: await buildAdminHeaders(),
-    cache: 'no-store',
-  });
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/ai/stats`);
 
   if (!res.ok) throw new Error(await readError(res, 'Gagal mengambil statistik AI'));
   const json = await res.json();
@@ -332,9 +481,8 @@ export async function verifyAiLog(
   verificationStatus: 'verified' | 'rejected',
   verificationNotes?: string
 ): Promise<void> {
-  const res = await fetch(`${BACKEND_URL}/api/ai/logs/${logId}/verify`, {
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/ai/logs/${logId}/verify`, {
     method: 'PATCH',
-    headers: await buildAdminHeaders(),
     body: JSON.stringify({
       verification_status: verificationStatus,
       verification_notes: verificationNotes?.trim() || undefined,
@@ -350,9 +498,8 @@ export async function generateAiQueueTest(payload: {
   timeSlot: string;
   distanceKm?: number;
 }): Promise<Record<string, unknown>> {
-  const res = await fetch(`${BACKEND_URL}/api/ai/queue-estimator`, {
+  const res = await fetchWithAdminAuth(`${BACKEND_URL}/api/ai/queue-estimator`, {
     method: 'POST',
-    headers: await buildAdminHeaders(),
     body: JSON.stringify(payload),
   });
 
