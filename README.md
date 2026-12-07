@@ -1,176 +1,210 @@
-# 🎋 Puthu Lanang Malang - Frontend Admin Management System
+# 🎋 Puthu Lanang Malang — Dashboard Web Admin Management System
 
-> **Ujian Tengah Semester (UTS) - Pemrograman Frontend / Frontend Development**  
-> Sistem Manajemen & Dashboard Operasional Berbasis Web untuk Kuliner Legendaris Celaket Malang Sejak 1935.
-
----
-
-## 📌 Ringkasan Proyek
-**Puthu Lanang Frontend Admin** adalah platform manajemen dashboard berbasis **Next.js (App Router)** dan **TypeScript** yang dirancang khusus untuk mengelola operasional gerai kuliner legendaris **Puthu Lanang Celaket Malang (Est. 1935)**. 
-
-Aplikasi ini menyajikan solusi digital untuk memantau transaksi masuk, mengelola antrean dapur kukusan bambu (*Smart Takeaway Order Management*), melakukan manajemen katalog produk (*Menu CRUD*), serta menghadirkan rancangan konseptual **AI Smart Stock & Demand Predictor** guna mengantisipasi lonjakan pembeli berdasarkan dinamika cuaca dan hari libur di Kota Malang.
+> **Ujian Akhir Semester (UAS) — Pemrograman Mobile (`VTS50032`)**  
+> **Fakultas Vokasi, Universitas Brawijaya** · **Semester Ganjil 2026**  
+> Dashboard Manajemen Operasional Berbasis Web (**Next.js 16 App Router + TypeScript + Auth.js v5**) yang terhubung langsung ke Backend Railway (`https://puthulanangbackend-production.up.railway.app`) dan tersinkronisasi secara real-time dengan Aplikasi Mobile Flutter **Puthu Lanang Celaket Malang (Est. 1935)**.
 
 ---
 
-## 🚀 Panduan Menjalankan Proyek di Lokal
+## 👥 Anggota Kelompok & Pembagian Tugas
 
-Ikuti langkah-langkah berikut untuk menjalankan repositori ini di komputer lokal Anda:
-
-### 1. Clone Repositori
-```bash
-git clone <URL_REPOSITORY_ANDA>
-cd PuthuLanang_Frontend_Admin
-```
-
-### 2. Instalasi Dependensi
-Pastikan **Node.js** (versi 18+ atau versi 20+ yang direkomendasikan) sudah terpasang di sistem Anda.
-```bash
-npm install
-```
-
-### 3. Menjalankan Server Pengembangan (Development Server)
-```bash
-npm run dev
-```
-
-Buka peramban (browser) dan akses alamat:
-```
-http://localhost:3000
-```
-
-### 4. Konfigurasi Environment (Google OAuth & Cloudinary)
-Salin `.env.example` menjadi `.env.local`, lalu isi:
-- `AUTH_SECRET` (`npx auth secret`), `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` dari Google Cloud Console
-  (Authorized redirect URI: `http://localhost:3000/api/auth/callback/google`).
-- `ADMIN_ALLOWED_EMAILS` — email Google admin, dipisah koma.
-- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` untuk penyimpanan foto menu.
-
-Login di `/login` dengan tombol **Masuk dengan Google**; semua rute `/admin/**` hanya bisa diakses setelah login.
+| No | Nama Anggota | Akun GitHub | Peran & Pembagian Tugas Utama |
+| :-: | :--- | :--- | :--- |
+| 1 | **Muhammad Rendy Ramadhani** | `@Rendirmdhnii` | **Full-Stack Developer — Auth, User Management & Order History**: Integrasi login admin & sesi Bearer JWT (`/api/auth/user-login`, `/api/auth/manager-token`), modal Profil & Ubah Password Admin (`/api/auth/me`, `/api/auth/profile`, `/api/auth/change-password`), Manajemen Pelanggan & Drawer Riwayat Pesanan per Pelanggan (`/admin/users` → `/api/admin/users`, `/api/admin/users/:id/orders`), integrasi filter status & pembaruan status pesanan termasuk `Menunggu Pembayaran` (`/api/admin/orders`), serta penghapusan data dummy/mock. |
+| 2 | **Desbellion Seccar** | `@desbellionsr06` | **Full-Stack Developer — Menu, AI & Payment Integration**: CRUD Katalog Menu (`/admin/kelola`), integrasi upload Cloudinary, dashboard Verifikasi AI Manajer (`/admin/ai-verification`), Midtrans Snap, serta deployment Backend Railway. |
+| 3 | **Rayhan Kurnia** | `@rayhankurnia18-arch` | **Frontend & UI/UX Developer**: Desain antarmuka *Heritage Dark Wood*, grafik penjualan (`Recharts`), tata letak responsif Web Admin, *skeleton loaders*, dan animasi interaksi. |
 
 ---
 
-## 🛠️ Daftar Teknologi & Library Utama
+## 🔗 Ekosistem Repositori & Production URL
 
-Sistem ini dibangun dengan stack teknologi modern berkinerja tinggi sesuai dengan `package.json`:
-
-| Kategori | Teknologi / Library | Versi | Peran & Kegunaan |
-| :--- | :--- | :--- | :--- |
-| **Framework Utama** | [Next.js](https://nextjs.org/) (App Router) | `16.3.7` | Framework React dengan Server Components & optimasi rendering modern. |
-| **UI Library** | [React](https://react.dev/) & React DOM | `19.2.8` | Library fondasi antarmuka komponen reaktif berbasis hooks. |
-| **Bahasa Pemrograman** | [TypeScript](https://www.typescriptlang.org/) | `^5` | Static type-checking untuk kode yang andal, aman, dan minim bug. |
-| **State Management** | [Zustand](https://zustand-demo.pmnd.rs/) | `^5.0.15` | Centralized state store yang ringan dan cepat untuk keranjang, autentikasi, & notifikasi. |
-| **Styling & Design System** | [Tailwind CSS](https://tailwindcss.com/) | `^4.0.0` | Utility-first CSS framework versi 4 dengan tema kustom Heritage Dark Wood. |
-| **Icon Pack** | [Lucide React](https://lucide.dev/) | `^1.49.0` | Kumpulan icon vektor yang konsisten, modern, dan informatif. |
-| **Development Tooling** | `tsx` & `PostCSS` | Latest | Runtime TypeScript executor & PostCSS preprocessor. |
-| **Kode & Kualitas** | `ESLint` & Next Lint | `^9` | Linter untuk menjaga standar clean code dan best practice JavaScript/TypeScript. |
+| Komponen | Stack | Repositori / Endpoint Live |
+| :--- | :--- | :--- |
+| **Backend REST API (Live)** | Express.js + TypeScript + MySQL 8 | `https://puthulanangbackend-production.up.railway.app` · [PuthuLanang_Backend](https://github.com/desbellionsr06/PuthuLanang_Backend) |
+| **Dashboard Web Admin** | Next.js 16 (App Router) + Auth.js v5 | [PuthuLanang_Frontend_Admin](https://github.com/desbellionsr06/PuthuLanang_Frontend_Admin) |
+| **Aplikasi Mobile Pelanggan** | Flutter (Clean Architecture + MVVM) | [PuthuLanang_Frontend_Mobile](https://github.com/desbellionsr06/PuthuLanang_Frontend_Mobile) |
 
 ---
 
-## 📁 Struktur Folder & Arsitektur Kode
+## 📌 Deskripsi Proyek & Fitur Utama
 
-Kode diorganisasi secara modular dan terstruktur (*Clean Architecture*) di dalam direktori `src/` guna memastikan pemisahan tanggung jawab (*separation of concerns*):
+**Puthu Lanang Frontend Admin** menyediakan panel kendali terpusat bagi peran **Owner / Kasir / Manajer** untuk memantau pesanan masuk dari aplikasi Flutter secara real-time, mengelola akun pelanggan beserta riwayat belanjanya, memverifikasi keluaran AI, serta mengelola katalog jajanan.
+
+### 1. 🔐 Autentikasi Admin, Profil & Keamanan Akun (Bearer JWT)
+- **Dual Login Support (`/login`)**: Mendukung login menggunakan kredensial akun admin langsung ke backend Railway (`POST /api/auth/user-login` khusus role `owner`/`cashier`/`manager`) maupun **Google OAuth** (*whitelist* email `ADMIN_ALLOWED_EMAILS`) yang ditukar menjadi JWT via `POST /api/auth/manager-token`.
+- **Proteksi Rute 2 Lapis**: `src/proxy.ts` (middleware Next.js 16) dan validasi sesi server di `src/app/admin/layout.tsx`.
+- **Header `Authorization: Bearer <token>` Wajib**: Seluruh request terproteksi di `src/lib/adminApi.ts` menyertakan Bearer JWT dengan auto-refresh sekali saat menerima status `401`.
+- **Modal Profil & Keamanan Akun (`AdminProfileModal.tsx`)**:
+  - Memuat profil akun admin aktif dari `GET /api/auth/me`.
+  - Memperbarui nama tampilan admin via `PATCH /api/auth/profile` (otomatis memperbarui JWT terbaru).
+  - Mengubah password akun via `PATCH /api/auth/change-password`.
+
+### 2. 📊 Dashboard Operasional & Riwayat Pesanan Real-Time (`/admin/dashboard`)
+- **4 Kartu Metrik KPI & Grafik Penjualan**: Total pesanan, total menu aktif, pesanan aktif dapur, total pelanggan (`GET /api/admin/stats`), dan grafik penjualan 7/14/30 hari (`GET /api/admin/sales-chart`).
+- **Manajemen Riwayat Pesanan (`GET /api/admin/orders?status=...`)**:
+  - Filter status lengkap: **Semua**, **Menunggu Pembayaran**, **Baru**, **Diproses**, **Sedang Dikukus**, **Selesai**, dan **Dibatalkan**.
+  - Pencarian real-time berdasarkan nomor pesanan (`ORD-...`), nama pelanggan, nomor WhatsApp, menu, atau metode pembayaran.
+  - Pembaruan status pesanan + modal estimasi waktu kukus (`PATCH /api/admin/orders/:id/status`) dengan auto-refresh setiap 8 detik.
+
+### 3. 👥 Manajemen Pelanggan & Riwayat Pesanan per Pelanggan (`/admin/users`)
+- **Daftar Akun & Agregasi Belanja (`GET /api/admin/users`)**: Menampilkan ID akun, nama, nomor WhatsApp, badge peran (`customer`, `owner`, `cashier`, `manager`), status verifikasi, jumlah pesanan, total belanja valid, dan tanggal pesanan terakhir.
+- **Filter Peran & Pencarian Instan**: Menyaring akun berdasarkan peran maupun kata kunci nama/kontak.
+- **Drawer Riwayat Pesanan per Pelanggan (`GET /api/admin/users/:id/orders?status=...`)**: Menampilkan seluruh transaksi milik pelanggan terpilih lengkap dengan filter status dan pembaruan status langsung.
+
+### 4. 🤖 Verifikasi Hasil AI (Human-in-the-Loop) & 🍱 Kelola Menu
+- **Audit & Verifikasi AI (`/admin/ai-verification`)**: Meninjau, menyetujui (`verified`), atau menolak (`rejected`) log prediksi **AI Smart Queue Estimator** dan **Smart Puthu Recommender** (`GET /api/ai/logs`, `GET /api/ai/stats`, `PATCH /api/ai/logs/:id/verify`).
+- **CRUD Katalog Menu (`/admin/kelola`)**: Tambah, sunting, hapus menu jajanan, serta unggah gambar ke Cloudinary (`/api/upload`).
+
+---
+
+## 🏗️ Arsitektur Sistem & Struktur Folder
+
+### 1. Arsitektur Sistem Terintegrasi (Web Admin + Mobile Flutter Clean Architecture + MVVM)
+
+```mermaid
+flowchart TB
+    subgraph Client["Lapisan Klien"]
+        WEB["Web Admin (Next.js 16 + Auth.js v5)\n/admin/dashboard · /admin/users · /admin/ai-verification · /admin/kelola"]
+        MOB["Mobile App (Flutter)\nClean Architecture (Data / Domain / Presentation) + MVVM"]
+    end
+
+    subgraph Server["Backend Railway (Express.js + TypeScript)"]
+        API["REST API + RBAC JWT Middleware\n/api/auth/* · /api/admin/* · /api/orders/* · /api/menu/* · /api/ai/*"]
+    end
+
+    subgraph Data["Database & Layanan Eksternal"]
+        MYSQL[("MySQL 8\nroles, users, otp_codes, menu, outlets, orders, ai_predictions_logs, push_notifications_log")]
+        EXT["Gemini AI · Midtrans Snap · Fonnte WA · Cloudinary"]
+    end
+
+    WEB -->|"Authorization: Bearer JWT"| API
+    MOB -->|"Authorization: Bearer JWT"| API
+    API --> MYSQL
+    API --> EXT
+```
+
+### 2. Struktur Folder Proyek (`PuthuLanang_Frontend_Admin`)
 
 ```text
 PuthuLanang_Frontend_Admin/
-├── public/
-│   └── images/                     # Aset gambar bawaan (fallback tampilan)
 ├── src/
-│   ├── auth.ts                     # Konfigurasi Auth.js + Google OAuth + allowlist email
-│   ├── proxy.ts                    # Proteksi rute /admin/** (pengganti middleware di Next 16)
+│   ├── auth.ts                             # Konfigurasi Auth.js v5 (Backend Credentials + Google OAuth)
+│   ├── proxy.ts                            # Perlindungan rute /admin/** (Next.js 16)
 │   ├── app/
-│   │   ├── globals.css
-│   │   ├── layout.tsx              # Root Layout
-│   │   ├── page.tsx                # Redirect ke /admin/dashboard
-│   │   ├── (auth)/login/page.tsx   # Halaman login Google
+│   │   ├── (auth)/login/                   # Halaman login admin & CredentialsLoginForm
 │   │   ├── api/
-│   │   │   ├── auth/[...nextauth]/route.ts  # Endpoint Auth.js
-│   │   │   └── upload/route.ts     # Upload gambar ke Cloudinary (butuh login)
+│   │   │   ├── auth/[...nextauth]/         # Route handler Auth.js
+│   │   │   ├── admin/session-token/        # Validasi /api/auth/me & penukaran JWT manajer
+│   │   │   └── upload/                     # Upload foto menu ke Cloudinary
 │   │   └── admin/
-│   │       ├── layout.tsx          # Cek sesi (server) + AdminShell
-│   │       ├── dashboard/
-│   │       │   ├── page.tsx        # Merakit section dashboard
-│   │       │   ├── useDashboardData.ts
-│   │       │   └── components/     # Section dashboard (komponen LOKAL)
-│   │       └── kelola/
-│   │           ├── page.tsx        # Merakit section kelola menu
-│   │           ├── useKelolaMenu.ts
-│   │           ├── menuMapper.ts
-│   │           └── components/     # Section kelola menu (komponen LOKAL)
-│   ├── components/                 # Komponen GLOBAL / shared
-│   │   ├── admin/                  # AdminShell, AdminAiPredictorModal, AiFeatureBanner
-│   │   ├── global/                 # AdminSidebarNavbar
-│   │   ├── ui/                     # Button
-│   │   ├── mobile/, views/         # Komponen portal konsumen (legacy)
-│   │   └── ToastContainer.tsx, Navbar.tsx, Footer.tsx, ...
+│   │       ├── layout.tsx                  # Guard sesi server + AdminShell
+│   │       ├── dashboard/                  # Dashboard KPI, SalesChart & Riwayat Pesanan
+│   │       ├── users/                      # Manajemen Pelanggan & UserOrdersDrawer
+│   │       ├── ai-verification/            # Verifikasi log hasil AI Manajer
+│   │       └── kelola/                     # CRUD Menu jajanan
+│   ├── components/
+│   │   ├── admin/                          # AdminShell, AdminProfileModal, AdminAiPredictorModal
+│   │   └── global/                         # AdminSidebarNavbar
 │   ├── lib/
-│   │   ├── config.ts               # BACKEND_URL & ADMIN_KEY
-│   │   ├── adminApi.ts             # Service layer ke Backend Express
-│   │   ├── uploadApi.ts            # Helper upload ke Cloud Storage
-│   │   └── db.ts
-│   └── store/
-│       └── useStore.ts             # Global Zustand store
-├── .env.example                    # Daftar environment variable
+│   │   ├── config.ts                       # Default BACKEND_URL → Railway Production
+│   │   ├── adminApi.ts                     # Service layer Bearer JWT (Auth, Users, Orders, Menu, AI)
+│   │   └── uploadApi.ts                    # Helper upload gambar
+│   ├── store/useStore.ts                   # Zustand store (Toast & UI state)
+│   └── types/index.ts                      # Definisi tipe OrderStatus, AdminUserSummary, AdminOrderModel
+├── .env.example
 ├── package.json
-├── tsconfig.json                   # Path alias (@/*)
 └── README.md
 ```
 
 ---
 
-## ✨ Fitur-Fitur Utama & Implementasi Teknis
+## 🗄️ Struktur Database MySQL & Fitur AI
 
-### 1. 🔐 Admin Authentication Guard
-- Login menggunakan **Google OAuth** via Auth.js / NextAuth v5 (`src/auth.ts`, halaman `/login`).
-- Rute `/admin/**` dilindungi dua lapis: `src/proxy.ts` (redirect ke `/login`) dan pengecekan sesi di `src/app/admin/layout.tsx`.
-- Hanya email yang terdaftar di `ADMIN_ALLOWED_EMAILS` yang boleh masuk.
-
-### 2. 📊 Real-Time Operations Dashboard & Order Management
-- **4 Metrik KPI Utama**: Memantau Total Pesanan, Total Menu Aktif, Antrean Pesanan Baru Dapur, dan Total Pelanggan.
-- **Tabel Antrean Dapur Interaktif**: Menampilkan ID Pesanan, Nama Pemesan, Rincian Item, Metode Ambil (Jadwal Jam / Takeaway Langsung), dan Total Bayar.
-- **Quick Status Changer**: Dropdown dinamis untuk mengupdate status pesanan seketika (*Baru* ➔ *Diproses* ➔ *Selesai* ➔ *Dibatalkan*).
-- **Filter Tab Status**: Memfilter daftar pesanan berdasarkan status secara instan tanpa perlu reload halaman.
-
-### 3. 🍱 Manajemen Menu Lengkap (CRUD Produk Jajanan)
-- **Create**: Formulir penambahan menu baru dengan validasi nama produk, harga, kategori (*Pusaka*, *Paling Laris*, *Paket Campur*, *Besek*), estimasi waktu kukus bambu, dan takaran porsi.
-- **Read**: Menampilkan kartu katalog menu aktif beresolusi tinggi dengan harga terformat Rupiah (`Intl.NumberFormat`).
-- **Update**: Memuat kembali data item menu terpilih ke dalam formulir secara halus dengan *auto-scroll* untuk langsung disunting.
-- **Delete**: Konfirmasi penghapusan item menu dari katalog aktif disertai notifikasi toast konfirmasi.
-
-### 4. 🤖 Rencana Fitur AI: Smart Stock & Demand Predictor
-- Banner integrasi dan modal analitik prediktif (`AdminAiPredictorModal.tsx`).
-- Memperagakan sistem estimasi stok adonan tepung beras suji, kelapa parut, dan gula aren cair berdasarkan indikator cuaca Kota Malang (musim hujan vs cerah) serta libur akhir pekan (*long weekend*).
-
-### 5. 🎨 UI/UX Tradisional Modern & Responsif Penuh
-- **Filosofi Visual**: Mengadopsi palet warna Jawa Kuno & Gerai Tradisional (*Dark Wood* `#17110C`, Emas Aren `#D49B42`, dan Hijau Daun Pandan `#2E7D32`).
-- **Responsifitas Lintas Perangkat**: Mulai dari tampilan smartphone (layar kecil), tablet, hingga layar desktop lebar dengan adaptasi layout CSS Grid & Flexbox yang rapi.
-- **Micro-Interactions**: Transisi halus, animasi pulse/glow, hover feedback, dan custom scrollbar.
+Backend Railway menggunakan 8 tabel relasional MySQL 8:
+1. **Pengguna & RBAC**: `roles` (`customer`, `owner`, `cashier`, `manager`), `users` (password ter-hash `scrypt`, `fcm_token`, `is_verified`), `otp_codes`.
+2. **Data Master**: `menu` (harga, stok, kategori, estimasi kukus, takaran porsi, gambar), `outlets` (koordinat GPS & kapasitas slot).
+3. **Transaksi & AI**: `orders` (status `'Menunggu Pembayaran'`, `'Baru'`, `'Diproses'`, `'Sedang Dikukus'`, `'Selesai'`, `'Dibatalkan'`, metode bayar & Midtrans Snap), `ai_predictions_logs` (audit input/output Gemini AI & verifikasi Manajer), `push_notifications_log`.
 
 ---
 
-## 📸 Dokumentasi & Screenshot Antarmuka (Bukti Responsif)
+## 📦 Daftar Package & Library (`package.json`)
 
-> Bagian ini disiapkan untuk penilaian UTS guna membuktikan implementasi antarmuka yang responsif, rapi, dan fungsional.
-
-### 1. Tampilan Desktop (Admin Dashboard & Menu Management)
-| Halaman / Fitur | Screenshot Desktop |
-| :--- | :--- |
-| **Login Admin** | ![Screenshot Login Desktop](https://via.placeholder.com/1200x675.png?text=Screenshot+Admin+Login+-+Desktop) |
-| **Dashboard Utama & Antrean Dapur** | ![Screenshot Dashboard Desktop](https://via.placeholder.com/1200x675.png?text=Screenshot+Dashboard+Utama+-+Desktop) |
-| **Kelola Menu (CRUD Katalog)** | ![Screenshot CRUD Menu Desktop](https://via.placeholder.com/1200x675.png?text=Screenshot+CRUD+Menu+-+Desktop) |
-| **Showcase Fitur AI Predictor** | ![Screenshot AI Modal Desktop](https://via.placeholder.com/1200x675.png?text=Screenshot+Modal+AI+Predictor+-+Desktop) |
-
-### 2. Tampilan Mobile (Responsif Smartphone)
-| Halaman / Fitur | Screenshot Mobile |
-| :--- | :--- |
-| **Login Admin (Mobile View)** | ![Screenshot Login Mobile](https://via.placeholder.com/400x800.png?text=Screenshot+Login+-+Mobile) |
-| **Tabel Pesanan & Filter (Mobile)** | ![Screenshot Dashboard Mobile](https://via.placeholder.com/400x800.png?text=Screenshot+Dashboard+-+Mobile) |
-| **Formulir Input & Katalog (Mobile)** | ![Screenshot CRUD Menu Mobile](https://via.placeholder.com/400x800.png?text=Screenshot+CRUD+Menu+-+Mobile) |
-
-*(Catatan: Anda dapat mengganti link placeholder gambar di atas dengan screenshot aktual dari browser Anda, misalnya di folder `public/screenshots/`)*
+| Kategori | Package / Library | Versi | Kegunaan |
+| :--- | :--- | :--- | :--- |
+| **Framework Web** | `next` (App Router) | `16.3.7` | Framework full-stack React dengan Server Components & Route Handlers. |
+| **UI Library** | `react` & `react-dom` | `19.2.8` | Antarmuka komponen reaktif berbasis hooks. |
+| **Autentikasi** | `next-auth` (Auth.js v5) | `^5.0.0-beta.30` | Sesi admin terenkripsi (Credentials Backend & Google OAuth). |
+| **Bahasa & Tipe** | `typescript` | `^5` | Static type-checking ketat di seluruh proyek. |
+| **State Management** | `zustand` | `^5.0.15` | State ringan untuk notifikasi toast & interaksi global. |
+| **Visualisasi Data** | `recharts` | `^3.10.1` | Grafik tren penjualan harian pada dashboard admin. |
+| **Styling & Ikon** | `tailwindcss` v4 & `lucide-react` | `^4` / `^1.49.0` | Design system *Heritage Dark Wood* responsif & ikon vektor. |
+| **Logging & Utilitas** | `pino`, `qrcode`, `jsonwebtoken` | `^10.4.0` / `^1.5.4` / `^9.0.3` | Structured logging, QR utility, dan utilitas JWT. |
+| **Kualitas Kode** | `eslint` & `eslint-config-next` | `^9` / `16.3.7` | Linting kode TypeScript & Next.js. |
 
 ---
 
-## 👨‍💻 Informasi Pengembang (Ujian Tengah Semester)
-- **Mata Kuliah**: Pemrograman Web Framework
-- **Topik Proyek**: Sistem Admin & Smart Takeaway Puthu Lanang Celaket Malang Est. 1935
-- **Tahun Akademik**: 2026
+## 🚀 Cara Instalasi & Menjalankan Aplikasi
+
+### 1. Clone & Instal Dependensi
+Pastikan **Node.js 20+** sudah terpasang.
+```bash
+git clone https://github.com/desbellionsr06/PuthuLanang_Frontend_Admin.git
+cd PuthuLanang_Frontend_Admin
+npm install
+```
+
+### 2. Konfigurasi Environment (`.env.local`)
+Salin `.env.example` menjadi `.env.local`:
+```bash
+cp .env.example .env.local
+```
+Pastikan variabel penting terisi:
+- `AUTH_SECRET` (generate dengan `npx auth secret`)
+- `NEXT_PUBLIC_BACKEND_URL=https://puthulanangbackend-production.up.railway.app` *(default otomatis ke Railway)*
+- `ADMIN_SECRET` (kunci server untuk penukaran `/api/auth/manager-token`)
+- `ADMIN_USERNAME` & `ADMIN_PASSWORD` *(untuk login manual)* atau `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `ADMIN_ALLOWED_EMAILS` *(untuk Google OAuth)*
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` *(untuk upload gambar menu)*
+
+### 3. Menjalankan Server Development & Verifikasi Build
+```bash
+# Jalankan server lokal (http://localhost:3000)
+npm run dev
+
+# Cek TypeScript & Build Production
+npx tsc --noEmit
+npm run build
+npm run start
+```
+
+### 4. Menjalankan Aplikasi Mobile (APK Rilis)
+Untuk menguji sinkronisasi penuh dengan aplikasi pelanggan:
+1. Unduh `app-release.apk` dari **GitHub Releases** repositori [PuthuLanang_Frontend_Mobile](https://github.com/desbellionsr06/PuthuLanang_Frontend_Mobile).
+2. Instal pada perangkat Android, lakukan registrasi/login dan buat pesanan baru.
+3. Pesanan dan data akun pelanggan akan langsung muncul pada halaman `/admin/dashboard` dan `/admin/users`.
+
+---
+
+## 📸 Screenshot Antarmuka (Web Admin & Mobile)
+
+### 1. Tampilan Web Admin (Desktop & Responsif)
+| Halaman / Fitur | Screenshot |
+| :--- | :--- |
+| **Login Admin (`/login`)** | ![Screenshot Login Admin](https://via.placeholder.com/1200x675.png?text=Web+Admin+-+Login) |
+| **Profil & Ubah Password Admin (Bearer JWT)** | ![Screenshot Profil Admin](https://via.placeholder.com/1200x675.png?text=Web+Admin+-+Profil+%26+Ubah+Password) |
+| **Dashboard Utama & Riwayat Pesanan (`/admin/dashboard`)** | ![Screenshot Dashboard](https://via.placeholder.com/1200x675.png?text=Web+Admin+-+Dashboard+%26+Orders) |
+| **Manajemen Pelanggan & Riwayat per User (`/admin/users`)** | ![Screenshot Users](https://via.placeholder.com/1200x675.png?text=Web+Admin+-+Pelanggan+%26+Riwayat+User) |
+| **Verifikasi AI Manajer & Kelola Menu** | ![Screenshot AI & Menu](https://via.placeholder.com/1200x675.png?text=Web+Admin+-+Verifikasi+AI+%26+Menu) |
+
+### 2. Tampilan Aplikasi Mobile Flutter (Sinkronisasi End-to-End)
+| Layar Mobile | Screenshot |
+| :--- | :--- |
+| **Login & Registrasi OTP WhatsApp** | ![Screenshot Mobile Auth](https://via.placeholder.com/360x760.png?text=Mobile+-+Auth+%26+OTP) |
+| **Riwayat Pesanan & E-Tiket QR** | ![Screenshot Mobile Orders](https://via.placeholder.com/360x760.png?text=Mobile+-+Riwayat+Pesanan+%26+QR) |
+| **Profil Pengguna & Status Sesi JWT** | ![Screenshot Mobile Profile](https://via.placeholder.com/360x760.png?text=Mobile+-+Profil+Pelanggan) |
+
+---
+
+## 📄 Informasi Akademik
+- **Mata Kuliah**: Pemrograman Mobile (`VTS50032`)
+- **Institusi**: Fakultas Vokasi, Universitas Brawijaya
+- **Proyek**: Sistem *Smart Takeaway* & Manajemen Operasional **Puthu Lanang Celaket Malang (Est. 1935)**
