@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Sparkles, RefreshCw, Play, AlertCircle } from 'lucide-react';
 import {
   AiLogItem,
@@ -130,18 +130,18 @@ export default function AiVerificationPage() {
   return (
     <div className="space-y-6 animate-fadeIn min-w-0">
       {/* Header Banner */}
-      <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-heritage-card border border-heritage-border rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <Sparkles className="w-5 h-5 text-[#D49B42] shrink-0" />
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#F8F4EC]">
+            <Sparkles className="w-5 h-5 text-heritage-amber shrink-0" />
+            <h1 className="text-xl sm:text-2xl font-extrabold text-heritage-cream">
               Verifikasi Manual Hasil AI
             </h1>
-            <span className="px-2.5 py-0.5 bg-[#D49B42]/20 border border-[#D49B42]/40 text-[#D49B42] text-[10px] font-extrabold rounded-full uppercase">
+            <span className="px-2.5 py-0.5 bg-heritage-amber/20 border border-heritage-amber/40 text-heritage-amber text-[10px] font-extrabold rounded-full uppercase">
               Pemantau / Manajer
             </span>
           </div>
-          <p className="text-xs text-[#C5B8A8]">
+          <p className="text-xs text-heritage-tan">
             Audit dan validasi keluaran JSON dari Gemini AI sebelum dijadikan rekomendasi resmi atau dikirim via Push Notification.
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function AiVerificationPage() {
           <button
             onClick={handleRunAiTest}
             disabled={isGenerating}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#D49B42] hover:bg-[#F3B251] text-[#17110C] text-xs font-extrabold shadow-md transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#D49B42]/20 active:scale-[0.97] disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-heritage-amber hover:bg-heritage-amber-glow text-heritage-dark text-xs font-extrabold shadow-md transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-heritage-amber/20 active:scale-[0.97] disabled:opacity-50 cursor-pointer"
           >
             <Play className="w-3.5 h-3.5" />
             <span>{isGenerating ? 'Memanggil Gemini...' : 'Uji Generate AI'}</span>
@@ -158,9 +158,9 @@ export default function AiVerificationPage() {
           <button
             onClick={loadAll}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E1510] hover:bg-[#3E2C22] border border-[#3E2C22] hover:border-amber-500/40 text-[#F8F4EC] text-xs font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-heritage-wood hover:bg-heritage-border border border-heritage-border hover:border-amber-500/40 text-heritage-cream text-xs font-bold transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#D49B42] transition-transform duration-300 ${isLoading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-heritage-amber transition-transform duration-300 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
           </button>
         </div>
@@ -170,8 +170,8 @@ export default function AiVerificationPage() {
       <AiSummaryCards stats={stats} isLoading={isLoading} />
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#241913] border border-[#3E2C22] rounded-2xl p-3 sm:p-4">
-        <span className="text-xs font-bold text-[#C5B8A8]">Filter Status Verifikasi:</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#241913] border border-heritage-border rounded-2xl p-3 sm:p-4">
+        <span className="text-xs font-bold text-heritage-tan">Filter Status Verifikasi:</span>
         <div className="flex flex-wrap gap-2">
           {(['all', 'pending', 'verified', 'rejected'] as const).map((tab) => (
             <button
@@ -179,8 +179,8 @@ export default function AiVerificationPage() {
               onClick={() => handleSelectFilter(tab)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer ${
                 statusFilter === tab
-                  ? 'bg-[#2E7D32] text-white shadow-lg shadow-[#2E7D32]/25 border border-[#4CAF50]/40'
-                  : 'bg-[#1E1510] text-[#C5B8A8] border border-[#3E2C22] hover:text-white hover:border-amber-500/40 hover:shadow-md'
+                  ? 'bg-heritage-forest text-white shadow-lg shadow-heritage-forest/25 border border-[#4CAF50]/40'
+                  : 'bg-heritage-wood text-heritage-tan border border-heritage-border hover:text-white hover:border-amber-500/40 hover:shadow-md'
               }`}
             >
               {tab === 'all' ? 'Semua' : tab}

@@ -56,7 +56,7 @@ export const MobileTakeawayForm: React.FC<MobileTakeawayFormProps> = ({ onBack, 
     '18:30 - 19:00',
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (cart.length === 0) {

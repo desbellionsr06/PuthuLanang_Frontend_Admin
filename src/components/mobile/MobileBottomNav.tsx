@@ -24,7 +24,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#17110C]/95 backdrop-blur-md border-t border-[#3F2D23] max-w-md mx-auto">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-heritage-dark/95 backdrop-blur-md border-t border-[#3F2D23] max-w-md mx-auto">
       <div className="grid grid-cols-4 h-16">
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
@@ -33,20 +33,20 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               key={item.id}
               onClick={() => setActiveTab(item.id)}
               className={`flex flex-col items-center justify-center gap-1 transition-all relative ${
-                isActive ? 'text-[#D49B42] font-bold' : 'text-[#C5B8A8] hover:text-white'
+                isActive ? 'text-heritage-amber font-bold' : 'text-heritage-tan hover:text-white'
               }`}
             >
               <div className="relative">
                 {item.icon}
                 {item.id === 'ticket' && activeTicketCount > 0 && (
-                  <span className="absolute -top-1 -right-2.5 w-4 h-4 bg-[#2E7D32] text-white text-[9px] font-extrabold rounded-full flex items-center justify-center border border-[#17110C]">
+                  <span className="absolute -top-1 -right-2.5 w-4 h-4 bg-heritage-forest text-white text-[9px] font-extrabold rounded-full flex items-center justify-center border border-heritage-dark">
                     {activeTicketCount}
                   </span>
                 )}
               </div>
               <span className="text-[10px]">{item.label}</span>
               {isActive && (
-                <span className="absolute top-0 w-8 h-1 bg-[#D49B42] rounded-b-full" />
+                <span className="absolute top-0 w-8 h-1 bg-heritage-amber rounded-b-full" />
               )}
             </button>
           );

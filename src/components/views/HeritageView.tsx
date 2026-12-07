@@ -54,18 +54,18 @@ export const HeritageView: React.FC = () => {
   ];
 
   return (
-    <div className="py-12 bg-[#17110C] animate-fadeIn min-h-screen space-y-16">
+    <div className="py-12 bg-heritage-dark animate-fadeIn min-h-screen space-y-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-[#D49B42]/15 border border-[#D49B42]/40 rounded-lg text-[11px] font-extrabold uppercase tracking-wider text-[#D49B42]">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-heritage-amber/15 border border-heritage-amber/40 rounded-lg text-[11px] font-extrabold uppercase tracking-wider text-heritage-amber">
             🏷️ RESEP PUSAKA SINCE 1935
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F8F4EC]">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-heritage-cream">
             Menjaga Keharuman Malam Malang Selama Tiga Generasi
           </h1>
-          <p className="text-xs sm:text-sm text-[#C5B8A8] leading-relaxed">
+          <p className="text-xs sm:text-sm text-heritage-tan leading-relaxed">
             Dari sebuah gerobak sederhana di sudut Jalan Jaksa Agung Suprapto hingga menjadi warisan kuliner legendaris yang menghangatkan malam kota kembang.
           </p>
         </div>
@@ -77,8 +77,8 @@ export const HeritageView: React.FC = () => {
               key={i}
               className="bg-[#241913] border border-[#3F2D23] rounded-2xl p-6 text-center shadow-lg"
             >
-              <p className="text-3xl font-extrabold text-[#D49B42] tracking-tight">{st.value}</p>
-              <p className="text-[11px] font-extrabold text-[#C5B8A8] uppercase tracking-wider mt-1">{st.label}</p>
+              <p className="text-3xl font-extrabold text-heritage-amber tracking-tight">{st.value}</p>
+              <p className="text-[11px] font-extrabold text-heritage-tan uppercase tracking-wider mt-1">{st.label}</p>
             </div>
           ))}
         </div>
@@ -95,12 +95,12 @@ export const HeritageView: React.FC = () => {
                   alt="Almarhum Pendiri Mbah Soponyono"
                   className="w-full h-full object-cover grayscale brightness-90"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#17110C] via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 bg-[#17110C]/90 backdrop-blur-md p-3 rounded-xl border border-[#3F2D23]">
-                  <span className="text-[10px] font-extrabold text-[#D49B42] uppercase tracking-wider">
+                <div className="absolute inset-0 bg-linear-to-t from-heritage-dark via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 bg-heritage-dark/90 backdrop-blur-md p-3 rounded-xl border border-[#3F2D23]">
+                  <span className="text-[10px] font-extrabold text-heritage-amber uppercase tracking-wider">
                     ALMARHUM PENDIRI
                   </span>
-                  <p className="text-xs text-[#F8F4EC] italic mt-0.5">
+                  <p className="text-xs text-heritage-cream italic mt-0.5">
                     &ldquo;Kelezatan sejati lahir dari kesabaran mengukus dan ketulusan hati melayani.&rdquo;
                   </p>
                 </div>
@@ -109,34 +109,34 @@ export const HeritageView: React.FC = () => {
 
             {/* Right Story Column */}
             <div className="lg:col-span-7 space-y-4">
-              <span className="text-[11px] font-extrabold text-[#2E7D32] uppercase tracking-wider">
+              <span className="text-[11px] font-extrabold text-heritage-forest uppercase tracking-wider">
                 • AKAR TRADISI NUSANTARA
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F8F4EC]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-heritage-cream">
                 Menyalakan Api Kecil di Tengah Dinginnya Malam Malang
               </h2>
-              <p className="text-xs sm:text-sm text-[#C5B8A8] leading-relaxed">
+              <p className="text-xs sm:text-sm text-heritage-tan leading-relaxed">
                 Bermula dari dorongan untuk menghadirkan kudapan malam yang menghangatkan jiwa, Puthu Lanang mempertahankan metode memasak tradisional tanpa kompromi. Aroma pandan segar, uap air dari bilah bambu pilihan, serta manisnya gula aren murni berpadu dalam harmoni yang tidak lekang oleh zaman.
               </p>
-              <p className="text-xs sm:text-sm text-[#C5B8A8] leading-relaxed">
+              <p className="text-xs sm:text-sm text-heritage-tan leading-relaxed">
                 Setiap kepalan adonan tepung beras diisi dengan gula jawa asli, dimasukkan ke dalam potongan bambu kecil, lalu dikukus di atas ceret tanah liat bertekanan uap khas. Suara desis uap yang keluar dari lubang bambu telah menjadi melodi malam yang dinantikan oleh para penikmat kuliner lintas generasi di kawasan Celaket.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="bg-[#17110C] p-4 rounded-xl border border-[#3F2D23] space-y-1">
-                  <p className="text-xs font-bold text-[#D49B42] flex items-center gap-1.5">
+                <div className="bg-heritage-dark p-4 rounded-xl border border-[#3F2D23] space-y-1">
+                  <p className="text-xs font-bold text-heritage-amber flex items-center gap-1.5">
                     🌾 Bambu Alami Pilihan
                   </p>
-                  <p className="text-[11px] text-[#C5B8A8]">
+                  <p className="text-[11px] text-heritage-tan">
                     Bilah bambu khusus yang memberikan aroma khas tanpa merusak keaslian rasa adonan.
                   </p>
                 </div>
 
-                <div className="bg-[#17110C] p-4 rounded-xl border border-[#3F2D23] space-y-1">
-                  <p className="text-xs font-bold text-[#2E7D32] flex items-center gap-1.5">
+                <div className="bg-heritage-dark p-4 rounded-xl border border-[#3F2D23] space-y-1">
+                  <p className="text-xs font-bold text-heritage-forest flex items-center gap-1.5">
                     🍯 Juruh Gula Aren Murni
                   </p>
-                  <p className="text-[11px] text-[#C5B8A8]">
+                  <p className="text-[11px] text-heritage-tan">
                     Pemilihan gula aren murni pilihan yang dimasak perlahan hingga kental dan legit.
                   </p>
                 </div>
@@ -149,13 +149,13 @@ export const HeritageView: React.FC = () => {
         {/* Estafet Rasa Selama 9 Dekade Timeline */}
         <div className="space-y-8">
           <div className="text-center max-w-xl mx-auto space-y-2">
-            <span className="text-[11px] font-extrabold text-[#D49B42] uppercase tracking-wider">
+            <span className="text-[11px] font-extrabold text-heritage-amber uppercase tracking-wider">
               PERJALANAN DEKADE
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F8F4EC]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-heritage-cream">
               Estafet Rasa Selama 9 Dekade
             </h2>
-            <p className="text-xs text-[#C5B8A8]">
+            <p className="text-xs text-heritage-tan">
               Bagaimana sebuah resep warisan keluarga dijaga keotentikannya dari masa kolonial hingga era digital.
             </p>
           </div>
@@ -164,21 +164,21 @@ export const HeritageView: React.FC = () => {
             {timelineActs.map((act) => (
               <div
                 key={act.num}
-                className="bg-[#241913] border border-[#3F2D23] hover:border-[#D49B42] rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-4 transition-all"
+                className="bg-[#241913] border border-[#3F2D23] hover:border-heritage-amber rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-4 transition-all"
               >
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="px-2.5 py-1 bg-[#17110C] border border-[#3F2D23] text-[10px] font-extrabold text-[#D49B42] rounded-md">
+                    <span className="px-2.5 py-1 bg-heritage-dark border border-[#3F2D23] text-[10px] font-extrabold text-heritage-amber rounded-md">
                       {act.period}
                     </span>
                     <span className="text-2xl font-extrabold text-[#3F2D23] font-mono">{act.num}</span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#F8F4EC]">{act.title}</h3>
-                  <p className="text-xs text-[#C5B8A8] leading-relaxed">{act.desc}</p>
+                  <h3 className="text-base font-bold text-heritage-cream">{act.title}</h3>
+                  <p className="text-xs text-heritage-tan leading-relaxed">{act.desc}</p>
                 </div>
 
-                <div className="pt-3 border-t border-[#3F2D23] text-xs font-semibold text-[#2E7D32]">
+                <div className="pt-3 border-t border-[#3F2D23] text-xs font-semibold text-heritage-forest">
                   {act.highlight}
                 </div>
               </div>
@@ -190,14 +190,14 @@ export const HeritageView: React.FC = () => {
         <div className="space-y-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2">
             <div>
-              <span className="text-[11px] font-extrabold text-[#D49B42] uppercase tracking-wider">
+              <span className="text-[11px] font-extrabold text-heritage-amber uppercase tracking-wider">
                 GALERI ARSIP TEMPO DULU
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F8F4EC] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-heritage-cream mt-1">
                 Jejak Visual Lintas Zaman
               </h2>
             </div>
-            <p className="text-xs text-[#C5B8A8] max-w-md">
+            <p className="text-xs text-heritage-tan max-w-md">
               Dokumentasi autentik perjalanan Puthu Lanang dari masa ke masa, merekam senyum pelanggan setia diuap bambu yang tak pernah padam.
             </p>
           </div>
@@ -214,13 +214,13 @@ export const HeritageView: React.FC = () => {
                     alt={photo.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 grayscale"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#241913] via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#17110C]/90 text-[#D49B42] text-[10px] font-extrabold rounded-md border border-[#3F2D23]">
+                  <div className="absolute inset-0 bg-linear-to-t from-[#241913] via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-heritage-dark/90 text-heritage-amber text-[10px] font-extrabold rounded-md border border-[#3F2D23]">
                     {photo.badge}
                   </span>
                 </div>
                 <div className="p-4">
-                  <h3 className="text-sm font-bold text-[#F8F4EC]">{photo.title}</h3>
+                  <h3 className="text-sm font-bold text-heritage-cream">{photo.title}</h3>
                 </div>
               </div>
             ))}

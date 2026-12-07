@@ -19,29 +19,29 @@ export const MetricsSection: React.FC<MetricsSectionProps> = ({ stats, isLoading
       title: 'Total Pesanan',
       value: stats ? String(stats.total_orders) : fallback,
       desc: 'Semua pesanan masuk',
-      icon: <ShoppingBag className="w-5 h-5 text-[#D49B42]" />,
-      borderColor: 'border-[#3E2C22]'
+      icon: <ShoppingBag className="w-5 h-5 text-heritage-amber" />,
+      borderColor: 'border-heritage-border'
     },
     {
       title: 'Total Menu',
       value: stats ? String(stats.total_menu) : fallback,
       desc: 'Item aktif di database',
-      icon: <Utensils className="w-5 h-5 text-[#2E7D32]" />,
-      borderColor: 'border-[#3E2C22]'
+      icon: <Utensils className="w-5 h-5 text-heritage-forest" />,
+      borderColor: 'border-heritage-border'
     },
     {
       title: 'Pesanan Baru',
       value: stats ? String(stats.new_orders) : fallback,
       desc: 'Perlu Diproses Dapur',
-      icon: <Clock className="w-5 h-5 text-[#D49B42]" />,
-      borderColor: 'border-[#3E2C22]'
+      icon: <Clock className="w-5 h-5 text-heritage-amber" />,
+      borderColor: 'border-heritage-border'
     },
     {
       title: 'Total Pelanggan',
       value: stats ? String(stats.total_customers) : fallback,
       desc: 'Unik berdasarkan akun/HP',
-      icon: <Users className="w-5 h-5 text-[#2E7D32]" />,
-      borderColor: 'border-[#3E2C22]'
+      icon: <Users className="w-5 h-5 text-heritage-forest" />,
+      borderColor: 'border-heritage-border'
     }
   ];
 

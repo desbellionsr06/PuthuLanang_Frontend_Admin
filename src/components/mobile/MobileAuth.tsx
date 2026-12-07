@@ -16,7 +16,7 @@ export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -68,11 +68,11 @@ export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
       
       {/* Brand Header */}
       <div className="text-center space-y-2 pt-4">
-        <div className="w-12 h-12 rounded-2xl bg-[#2E7D32] flex items-center justify-center text-[#D49B42] mx-auto shadow-lg">
-          <Flame className="w-7 h-7 text-[#D49B42] animate-pulse" />
+        <div className="w-12 h-12 rounded-2xl bg-heritage-forest flex items-center justify-center text-heritage-amber mx-auto shadow-lg">
+          <Flame className="w-7 h-7 text-heritage-amber animate-pulse" />
         </div>
-        <h2 className="text-xl font-extrabold text-[#F8F4EC]">Puthu Lanang Malang</h2>
-        <p className="text-xs text-[#D49B42] font-semibold">Pelanggan End-User Mobile App</p>
+        <h2 className="text-xl font-extrabold text-heritage-cream">Puthu Lanang Malang</h2>
+        <p className="text-xs text-heritage-amber font-semibold">Pelanggan End-User Mobile App</p>
       </div>
 
       {/* Toggle Buttons */}
@@ -81,7 +81,7 @@ export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
           type="button"
           onClick={() => { setTab('login'); setErrorMsg(''); }}
           className={`py-2.5 rounded-xl transition-all ${
-            tab === 'login' ? 'bg-[#2E7D32] text-white shadow-md' : 'text-[#C5B8A8]'
+            tab === 'login' ? 'bg-heritage-forest text-white shadow-md' : 'text-heritage-tan'
           }`}
         >
           Masuk Akun
@@ -90,7 +90,7 @@ export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
           type="button"
           onClick={() => { setTab('register'); setErrorMsg(''); }}
           className={`py-2.5 rounded-xl transition-all ${
-            tab === 'register' ? 'bg-[#2E7D32] text-white shadow-md' : 'text-[#C5B8A8]'
+            tab === 'register' ? 'bg-heritage-forest text-white shadow-md' : 'text-heritage-tan'
           }`}
         >
           Daftar Akun Baru
@@ -107,53 +107,65 @@ export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
 
         {tab === 'register' && (
           <div>
-            <label className="block text-[11px] font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+            <label
+              htmlFor="mobile-auth-name"
+              className="block text-[11px] font-semibold text-heritage-tan mb-1 uppercase tracking-wider"
+            >
               Nama Lengkap
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-[#C5B8A8] absolute left-3 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-heritage-tan absolute left-3 top-1/2 -translate-y-1/2" />
               <input
+                id="mobile-auth-name"
                 type="text"
                 required
                 placeholder="Contoh: Budi Santoso"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#17110C] border border-[#3F2D23] rounded-xl py-3 pl-9 pr-3 text-xs text-[#F8F4EC] focus:outline-none focus:border-[#D49B42]"
+                className="w-full bg-heritage-dark border border-[#3F2D23] rounded-xl py-3 pl-9 pr-3 text-xs text-heritage-cream focus:outline-none focus:border-heritage-amber"
               />
             </div>
           </div>
         )}
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+          <label
+            htmlFor="mobile-auth-phone"
+            className="block text-[11px] font-semibold text-heritage-tan mb-1 uppercase tracking-wider"
+          >
             Nomor WhatsApp
           </label>
           <div className="relative">
-            <Phone className="w-4 h-4 text-[#C5B8A8] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Phone className="w-4 h-4 text-heritage-tan absolute left-3 top-1/2 -translate-y-1/2" />
             <input
+              id="mobile-auth-phone"
               type="tel"
               required
               placeholder="081234567890"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full bg-[#17110C] border border-[#3F2D23] rounded-xl py-3 pl-9 pr-3 text-xs text-[#F8F4EC] focus:outline-none focus:border-[#D49B42]"
+              className="w-full bg-heritage-dark border border-[#3F2D23] rounded-xl py-3 pl-9 pr-3 text-xs text-heritage-cream focus:outline-none focus:border-heritage-amber"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+          <label
+            htmlFor="mobile-auth-password"
+            className="block text-[11px] font-semibold text-heritage-tan mb-1 uppercase tracking-wider"
+          >
             Kata Sandi
           </label>
           <div className="relative">
-            <Lock className="w-4 h-4 text-[#C5B8A8] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Lock className="w-4 h-4 text-heritage-tan absolute left-3 top-1/2 -translate-y-1/2" />
             <input
+              id="mobile-auth-password"
               type="password"
               required
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#17110C] border border-[#3F2D23] rounded-xl py-3 pl-9 pr-3 text-xs text-[#F8F4EC] focus:outline-none focus:border-[#D49B42]"
+              className="w-full bg-heritage-dark border border-[#3F2D23] rounded-xl py-3 pl-9 pr-3 text-xs text-heritage-cream focus:outline-none focus:border-heritage-amber"
             />
           </div>
         </div>
@@ -161,7 +173,7 @@ export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 bg-[#2E7D32] hover:bg-[#388E3C] text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 group disabled:opacity-50 mt-2"
+          className="w-full py-3.5 bg-heritage-forest hover:bg-heritage-forest-hover text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 group disabled:opacity-50 mt-2"
         >
           {loading ? (
             <span>Memproses...</span>
@@ -174,9 +186,9 @@ export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
         </button>
       </form>
 
-      <div className="text-center text-[11px] text-[#C5B8A8] flex items-center justify-center gap-1">
-        <ShieldCheck className="w-4 h-4 text-[#2E7D32]" />
-        <span>100% Bebas Pengawet & Gula Aren Murni</span>
+      <div className="text-center text-[11px] text-heritage-tan flex items-center justify-center gap-1">
+        <ShieldCheck className="w-4 h-4 text-heritage-forest" />
+        <span>100% Bebas Pengawet &amp; Gula Aren Murni</span>
       </div>
 
     </div>

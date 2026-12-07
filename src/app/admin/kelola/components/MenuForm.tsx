@@ -33,7 +33,7 @@ interface MenuFormProps {
   setPortionDetails: (val: string) => void;
   description: string;
   setDescription: (val: string) => void;
-  onSaveMenu: (e: React.FormEvent) => void;
+  onSaveMenu: (e: React.SubmitEvent<HTMLFormElement>) => void;
   onResetForm: () => void;
   previewImage?: string;
   selectedFile: File | null;
@@ -242,7 +242,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
     typeof price === 'number' &&
     price > 0;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     markTouched('name');
     markTouched('price');
@@ -255,17 +255,17 @@ export const MenuForm: React.FC<MenuFormProps> = ({
   };
 
   return (
-    <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
-      <div className="flex justify-between items-center border-b border-[#3E2C22] pb-4">
-        <h2 className="text-sm sm:text-base font-bold text-[#F8F4EC] flex items-center gap-2">
-          {editingId ? <Edit2 className="w-4 h-4 text-[#D49B42]" /> : <Plus className="w-4 h-4 text-[#2E7D32]" />}
+    <div className="bg-heritage-card border border-heritage-border rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
+      <div className="flex justify-between items-center border-b border-heritage-border pb-4">
+        <h2 className="text-sm sm:text-base font-bold text-heritage-cream flex items-center gap-2">
+          {editingId ? <Edit2 className="w-4 h-4 text-heritage-amber" /> : <Plus className="w-4 h-4 text-heritage-forest" />}
           <span>{editingId ? 'Edit Item Menu' : 'Form Input Tambah Menu Baru'}</span>
         </h2>
         {editingId && (
           <button
             type="button"
             onClick={onResetForm}
-            className="text-[11px] font-bold text-[#D49B42] hover:underline transition-all cursor-pointer"
+            className="text-[11px] font-bold text-heritage-amber hover:underline transition-all cursor-pointer"
           >
             Batal Edit
           </button>
@@ -285,7 +285,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
       {finalImage && !imgError ? (
         <div className="space-y-2">
           <div
-            className="relative w-full h-36 rounded-xl overflow-hidden bg-[#1E1510] border border-[#3E2C22] cursor-pointer group"
+            className="relative w-full h-36 rounded-xl overflow-hidden bg-heritage-wood border border-heritage-border cursor-pointer group"
             onClick={() => fileInputRef.current?.click()}
             title="Klik untuk mengganti foto"
           >
@@ -295,7 +295,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               onError={() => setImgError(true)}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1E1510]/80 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-heritage-wood/80 via-transparent to-transparent" />
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-black/40">
               <div className="flex flex-col items-center gap-1 text-white">
                 <ImageIcon className="w-6 h-6" />
@@ -303,11 +303,11 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               </div>
             </div>
             <div className="absolute bottom-2 left-3 right-3">
-              <p className="text-[10px] text-[#C5B8A8] font-bold uppercase tracking-wide">
+              <p className="text-[10px] text-heritage-tan font-bold uppercase tracking-wide">
                 {manualImage ? '☁️ Foto Baru (diunggah ke Cloud saat Simpan)' : editingId ? '📷 Foto Saat Ini' : '📷 Preview Foto Otomatis'}
               </p>
               {name && (
-                <p className="text-xs text-[#F8F4EC] font-extrabold truncate">{name}</p>
+                <p className="text-xs text-heritage-cream font-extrabold truncate">{name}</p>
               )}
             </div>
           </div>
@@ -315,7 +315,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="flex-1 py-2 bg-[#1E1510] border border-[#3E2C22] hover:border-[#D49B42]/60 text-[#C5B8A8] hover:text-[#F8F4EC] text-[11px] font-bold rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 py-2 bg-heritage-wood border border-heritage-border hover:border-heritage-amber/60 text-heritage-tan hover:text-heritage-cream text-[11px] font-bold rounded-xl transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <ImageIcon className="w-3.5 h-3.5" />
               Upload Foto ke Cloud
@@ -324,7 +324,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               <button
                 type="button"
                 onClick={handleResetManualImage}
-                className="px-3 py-2 bg-[#1E1510] border border-[#3E2C22] hover:border-red-500/60 text-[#C5B8A8] hover:text-red-400 text-[11px] font-bold rounded-xl transition-all active:scale-95 cursor-pointer"
+                className="px-3 py-2 bg-heritage-wood border border-heritage-border hover:border-red-500/60 text-heritage-tan hover:text-red-400 text-[11px] font-bold rounded-xl transition-all active:scale-95 cursor-pointer"
                 title="Kembali ke foto otomatis"
               >
                 Reset
@@ -334,12 +334,12 @@ export const MenuForm: React.FC<MenuFormProps> = ({
         </div>
       ) : (
         <div
-          className="w-full h-24 rounded-xl bg-[#1E1510] border border-dashed border-[#3E2C22] hover:border-[#D49B42]/60 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all group"
+          className="w-full h-24 rounded-xl bg-heritage-wood border border-dashed border-heritage-border hover:border-heritage-amber/60 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all group"
           onClick={() => fileInputRef.current?.click()}
           title="Klik untuk mengunggah foto"
         >
-          <ImageIcon className="w-6 h-6 text-[#C5B8A8]/40 group-hover:text-[#D49B42]/70 transition-colors" />
-          <p className="text-[10px] text-[#C5B8A8]/60 group-hover:text-[#C5B8A8] transition-colors">
+          <ImageIcon className="w-6 h-6 text-heritage-tan/40 group-hover:text-heritage-amber/70 transition-colors" />
+          <p className="text-[10px] text-heritage-tan/60 group-hover:text-heritage-tan transition-colors">
             {imgError ? 'Klik untuk mengunggah foto manual' : 'Ketik nama menu untuk preview otomatis, atau klik untuk upload'}
           </p>
         </div>
@@ -349,7 +349,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
         {/* Field 1: Nama Menu Jajanan */}
         <div>
-          <label className="block font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+          <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
             Nama Menu Jajanan *
           </label>
           <input
@@ -359,9 +359,9 @@ export const MenuForm: React.FC<MenuFormProps> = ({
             value={name}
             onChange={handleNameChange}
             onBlur={() => markTouched('name')}
-            className={`w-full bg-[#1E1510] border ${
-              nameError ? 'border-red-500/80 focus:border-red-500' : 'border-[#3E2C22] focus:border-[#D49B42]'
-            } rounded-xl p-3 text-[#F8F4EC] placeholder-[#C5B8A8]/50 focus:outline-none focus:ring-1 focus:ring-[#D49B42] transition-all`}
+            className={`w-full bg-heritage-wood border ${
+              nameError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
+            } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
           />
           {nameError && (
             <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
@@ -369,7 +369,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               <span>{nameError}</span>
             </p>
           )}
-          <p className="text-[10px] text-[#C5B8A8]/70 mt-1">
+          <p className="text-[10px] text-heritage-tan/70 mt-1">
             Hanya huruf alfabet dan spasi (angka & simbol otomatis diblokir).
           </p>
         </div>
@@ -377,7 +377,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
         {/* Field 2 & 3: Harga & Kategori */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Harga (Rp) *
             </label>
             <input
@@ -389,9 +389,9 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               onKeyDown={handlePriceKeyDown}
               onChange={handlePriceChange}
               onBlur={() => markTouched('price')}
-              className={`w-full bg-[#1E1510] border ${
-                priceError ? 'border-red-500/80 focus:border-red-500' : 'border-[#3E2C22] focus:border-[#D49B42]'
-              } rounded-xl p-3 text-[#F8F4EC] placeholder-[#C5B8A8]/50 focus:outline-none focus:ring-1 focus:ring-[#D49B42] transition-all`}
+              className={`w-full bg-heritage-wood border ${
+                priceError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
+              } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {priceError && (
               <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
@@ -402,13 +402,13 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Kategori *
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as MenuCategory)}
-              className="w-full bg-[#1E1510] border border-[#3E2C22] rounded-xl p-3 text-[#F8F4EC] focus:outline-none focus:border-[#D49B42] focus:ring-1 focus:ring-[#D49B42] transition-all cursor-pointer"
+              className="w-full bg-heritage-wood border border-heritage-border rounded-xl p-3 text-heritage-cream focus:outline-none focus:border-heritage-amber focus:ring-1 focus:ring-heritage-amber transition-all cursor-pointer"
             >
               <option value="pusaka">Jajanan Pusaka</option>
               <option value="paling_laris">Paling Laris</option>
@@ -427,7 +427,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
         {/* Field 4 & 5: Estimasi Waktu Kukus & Takaran Porsi */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Estimasi Waktu Kukus (Mnt)
             </label>
             <input
@@ -438,9 +438,9 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               onKeyDown={handlePrepKeyDown}
               onChange={handlePrepChange}
               onBlur={() => markTouched('prep')}
-              className={`w-full bg-[#1E1510] border ${
-                prepError ? 'border-red-500/80 focus:border-red-500' : 'border-[#3E2C22] focus:border-[#D49B42]'
-              } rounded-xl p-3 text-[#F8F4EC] placeholder-[#C5B8A8]/50 focus:outline-none focus:ring-1 focus:ring-[#D49B42] transition-all`}
+              className={`w-full bg-heritage-wood border ${
+                prepError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
+              } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {prepError && (
               <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
@@ -451,7 +451,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Takaran Porsi
             </label>
             <input
@@ -460,9 +460,9 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               value={portionDetails}
               onChange={handlePortionChange}
               onBlur={() => markTouched('portion')}
-              className={`w-full bg-[#1E1510] border ${
-                portionError ? 'border-red-500/80 focus:border-red-500' : 'border-[#3E2C22] focus:border-[#D49B42]'
-              } rounded-xl p-3 text-[#F8F4EC] placeholder-[#C5B8A8]/50 focus:outline-none focus:ring-1 focus:ring-[#D49B42] transition-all`}
+              className={`w-full bg-heritage-wood border ${
+                portionError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
+              } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {portionError && (
               <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
@@ -470,7 +470,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
                 <span>{portionError}</span>
               </p>
             )}
-            <p className="text-[10px] text-[#C5B8A8]/70 mt-1">
+            <p className="text-[10px] text-heritage-tan/70 mt-1">
               Hanya huruf, angka, spasi, dan garis miring /.
             </p>
           </div>
@@ -478,7 +478,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
 
         {/* Field 6: Deskripsi Menu */}
         <div>
-          <label className="block font-semibold text-[#C5B8A8] mb-1 uppercase tracking-wider">
+          <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
             Deskripsi Menu
           </label>
           <textarea
@@ -487,9 +487,9 @@ export const MenuForm: React.FC<MenuFormProps> = ({
             value={description}
             onChange={handleDescChange}
             onBlur={() => markTouched('desc')}
-            className={`w-full bg-[#1E1510] border ${
-              descError ? 'border-red-500/80 focus:border-red-500' : 'border-[#3E2C22] focus:border-[#D49B42]'
-            } rounded-xl p-3 text-[#F8F4EC] placeholder-[#C5B8A8]/50 focus:outline-none focus:ring-1 focus:ring-[#D49B42] transition-all resize-none`}
+            className={`w-full bg-heritage-wood border ${
+              descError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
+            } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all resize-none`}
           />
           {descError && (
             <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
@@ -503,7 +503,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
         <button
           type="submit"
           disabled={!isFormValid}
-          className="w-full py-3.5 bg-[#2E7D32] hover:bg-[#388E3C] disabled:opacity-40 disabled:hover:bg-[#2E7D32] disabled:hover:translate-y-0 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#2E7D32]/25 active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full py-3.5 bg-heritage-forest hover:bg-heritage-forest-hover disabled:opacity-40 disabled:hover:bg-heritage-forest disabled:hover:translate-y-0 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-heritage-forest/25 active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"
         >
           {editingId ? <Edit2 className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
           <span>{editingId ? 'Simpan Perubahan Menu' : 'Tambah Menu'}</span>

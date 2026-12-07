@@ -7,7 +7,6 @@
 // Proteksi login ditangani oleh src/proxy.ts + app/admin/layout.tsx.
 // ─────────────────────────────────────────────────────────────────────
 
-import React from 'react';
 import { useStore } from '@/store/useStore';
 import { useKelolaMenu } from './useKelolaMenu';
 import { KelolaHeaderSection } from './components/KelolaHeaderSection';

@@ -24,7 +24,7 @@ interface MenuFormSectionProps {
   selectedImageFile: File | null;
   setSelectedImageFile: (file: File | null) => void;
   onFileError: (message: string) => void;
-  onSaveMenu: (e: React.FormEvent) => void;
+  onSaveMenu: (e: React.SubmitEvent<HTMLFormElement>) => void;
   onResetForm: () => void;
 }
 
@@ -69,7 +69,7 @@ export const MenuFormSection: React.FC<MenuFormSectionProps> = ({
         onFileError={onFileError}
       />
       {isSaving && (
-        <div className="mt-3 flex items-center gap-2 text-xs text-[#D49B42]">
+        <div className="mt-3 flex items-center gap-2 text-xs text-heritage-amber">
           <Loader2 className="w-4 h-4 animate-spin" />
           {selectedImageFile ? 'Mengunggah foto & menyimpan ke database...' : 'Menyimpan ke database...'}
         </div>

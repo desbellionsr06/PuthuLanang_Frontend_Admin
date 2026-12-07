@@ -46,16 +46,16 @@ export const CheckoutView: React.FC = () => {
 
   if (cart.length === 0) {
     return (
-      <div className="py-20 bg-[#17110C] min-h-screen flex items-center justify-center text-center p-4">
+      <div className="py-20 bg-heritage-dark min-h-screen flex items-center justify-center text-center p-4">
         <div className="bg-[#241913] border border-[#3F2D23] rounded-3xl p-8 max-w-md w-full space-y-4">
           <ShoppingBag className="w-16 h-16 text-[#3F2D23] mx-auto stroke-1" />
-          <h2 className="text-xl font-bold text-[#F8F4EC]">Keranjang Belanja Kosong</h2>
-          <p className="text-xs text-[#C5B8A8]">
+          <h2 className="text-xl font-bold text-heritage-cream">Keranjang Belanja Kosong</h2>
+          <p className="text-xs text-heritage-tan">
             Silakan pilih jajanan pusaka Puthu Lanang terlebih dahulu sebelum melanjutkan ke checkout.
           </p>
           <button
             onClick={() => setActiveView('menu')}
-            className="w-full py-3 bg-[#2E7D32] hover:bg-[#388E3C] text-white font-bold text-xs rounded-xl"
+            className="w-full py-3 bg-heritage-forest hover:bg-heritage-forest-hover text-white font-bold text-xs rounded-xl"
           >
             Lihat Katalog Menu
           </button>
@@ -125,18 +125,18 @@ export const CheckoutView: React.FC = () => {
   };
 
   return (
-    <div className="py-12 bg-[#17110C] animate-fadeIn min-h-screen">
+    <div className="py-12 bg-heritage-dark animate-fadeIn min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Header */}
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D49B42]">
+          <span className="text-xs font-bold uppercase tracking-wider text-heritage-amber">
             Smart Takeaway Userflow
           </span>
-          <h1 className="text-3xl font-extrabold text-[#F8F4EC] mt-1">
+          <h1 className="text-3xl font-extrabold text-heritage-cream mt-1">
             Checkout & Penjadwalan Slot Ambil
           </h1>
-          <p className="text-xs text-[#C5B8A8] mt-1">
+          <p className="text-xs text-heritage-tan mt-1">
             Lengkapi jam pengambilan dan metode pembayaran digital untuk penerbitan Tiket Ambil QR Code.
           </p>
         </div>
@@ -148,22 +148,22 @@ export const CheckoutView: React.FC = () => {
             
             {/* Slot Pengambilan Time Picker */}
             <div className="bg-[#241913] border border-[#3F2D23] rounded-3xl p-6 shadow-xl space-y-4">
-              <h3 className="text-base font-bold text-[#F8F4EC] flex items-center gap-2">
-                <Clock className="w-5 h-5 text-[#D49B42]" /> 1. Pilih Slot Jam Pengambilan (Hari Ini)
+              <h3 className="text-base font-bold text-heritage-cream flex items-center gap-2">
+                <Clock className="w-5 h-5 text-heritage-amber" /> 1. Pilih Slot Jam Pengambilan (Hari Ini)
               </h3>
-              <p className="text-xs text-[#C5B8A8]">
+              <p className="text-xs text-heritage-tan">
                 Pesanan Anda akan dikukus hangat tepat waktu mendekati jam slot yang dipilih.
               </p>
 
               {/* Date Input */}
-              <div className="flex items-center gap-3 bg-[#17110C] p-3 rounded-xl border border-[#3F2D23] text-xs">
-                <Calendar className="w-4 h-4 text-[#D49B42]" />
-                <span className="text-[#C5B8A8]">Tanggal Pengambilan:</span>
+              <div className="flex items-center gap-3 bg-heritage-dark p-3 rounded-xl border border-[#3F2D23] text-xs">
+                <Calendar className="w-4 h-4 text-heritage-amber" />
+                <span className="text-heritage-tan">Tanggal Pengambilan:</span>
                 <input
                   type="date"
                   value={selectedDate}
                   onChange={(e) => setPickupSlot(e.target.value, selectedTimeSlot)}
-                  className="bg-transparent text-[#F8F4EC] font-bold focus:outline-none"
+                  className="bg-transparent text-heritage-cream font-bold focus:outline-none"
                 />
               </div>
 
@@ -178,8 +178,8 @@ export const CheckoutView: React.FC = () => {
                       onClick={() => setPickupSlot(selectedDate, slot)}
                       className={`p-3 rounded-2xl text-xs font-bold transition-all text-center border ${
                         isSelected
-                          ? 'bg-[#2E7D32] border-[#2E7D32] text-white shadow-lg ring-2 ring-[#2E7D32]/40'
-                          : 'bg-[#17110C] border-[#3F2D23] text-[#C5B8A8] hover:text-[#F8F4EC] hover:border-[#D49B42]'
+                          ? 'bg-heritage-forest border-heritage-forest text-white shadow-lg ring-2 ring-heritage-forest/40'
+                          : 'bg-heritage-dark border-[#3F2D23] text-heritage-tan hover:text-heritage-cream hover:border-heritage-amber'
                       }`}
                     >
                       {slot}
@@ -191,29 +191,29 @@ export const CheckoutView: React.FC = () => {
 
             {/* Auth Information (If not logged in, inline form) */}
             <div className="bg-[#241913] border border-[#3F2D23] rounded-3xl p-6 shadow-xl space-y-4">
-              <h3 className="text-base font-bold text-[#F8F4EC] flex items-center gap-2">
-                <User className="w-5 h-5 text-[#D49B42]" /> 2. Data Pemesan (Untuk Tiket QR Code)
+              <h3 className="text-base font-bold text-heritage-cream flex items-center gap-2">
+                <User className="w-5 h-5 text-heritage-amber" /> 2. Data Pemesan (Untuk Tiket QR Code)
               </h3>
 
               {user ? (
-                <div className="bg-[#17110C] p-4 rounded-2xl border border-[#3F2D23] flex items-center justify-between">
+                <div className="bg-heritage-dark p-4 rounded-2xl border border-[#3F2D23] flex items-center justify-between">
                   <div>
-                    <p className="text-xs text-[#C5B8A8]">Terautentikasi Sebagai:</p>
-                    <p className="text-sm font-bold text-[#F8F4EC]">{user.name}</p>
-                    <p className="text-xs text-[#D49B42] font-semibold">{user.phone}</p>
+                    <p className="text-xs text-heritage-tan">Terautentikasi Sebagai:</p>
+                    <p className="text-sm font-bold text-heritage-cream">{user.name}</p>
+                    <p className="text-xs text-heritage-amber font-semibold">{user.phone}</p>
                   </div>
-                  <span className="px-3 py-1 bg-[#2E7D32]/20 text-[#2E7D32] text-xs font-bold rounded-full">
+                  <span className="px-3 py-1 bg-heritage-forest/20 text-heritage-forest text-xs font-bold rounded-full">
                     ✓ Akun Terverifikasi
                   </span>
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 p-1 bg-[#17110C] rounded-xl border border-[#3F2D23]">
+                  <div className="grid grid-cols-2 p-1 bg-heritage-dark rounded-xl border border-[#3F2D23]">
                     <button
                       type="button"
                       onClick={() => setAuthTab('guest')}
                       className={`py-2 text-xs font-bold rounded-lg ${
-                        authTab === 'guest' ? 'bg-[#2E7D32] text-white' : 'text-[#C5B8A8]'
+                        authTab === 'guest' ? 'bg-heritage-forest text-white' : 'text-heritage-tan'
                       }`}
                     >
                       Beli Sebagai Tamu
@@ -222,7 +222,7 @@ export const CheckoutView: React.FC = () => {
                       type="button"
                       onClick={() => setAuthTab('register')}
                       className={`py-2 text-xs font-bold rounded-lg ${
-                        authTab === 'register' ? 'bg-[#2E7D32] text-white' : 'text-[#C5B8A8]'
+                        authTab === 'register' ? 'bg-heritage-forest text-white' : 'text-heritage-tan'
                       }`}
                     >
                       Daftar Akun Baru
@@ -231,7 +231,7 @@ export const CheckoutView: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#C5B8A8] mb-1">
+                      <label className="block text-[11px] font-semibold text-heritage-tan mb-1">
                         Nama Lengkap *
                       </label>
                       <input
@@ -239,12 +239,12 @@ export const CheckoutView: React.FC = () => {
                         placeholder="Contoh: Budi Santoso"
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
-                        className="w-full bg-[#17110C] border border-[#3F2D23] rounded-xl p-2.5 text-xs text-[#F8F4EC] focus:outline-none focus:border-[#D49B42]"
+                        className="w-full bg-heritage-dark border border-[#3F2D23] rounded-xl p-2.5 text-xs text-heritage-cream focus:outline-none focus:border-heritage-amber"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-[#C5B8A8] mb-1">
+                      <label className="block text-[11px] font-semibold text-heritage-tan mb-1">
                         Nomor WhatsApp *
                       </label>
                       <input
@@ -252,7 +252,7 @@ export const CheckoutView: React.FC = () => {
                         placeholder="Contoh: 081234567890"
                         value={guestPhone}
                         onChange={(e) => setGuestPhone(e.target.value)}
-                        className="w-full bg-[#17110C] border border-[#3F2D23] rounded-xl p-2.5 text-xs text-[#F8F4EC] focus:outline-none focus:border-[#D49B42]"
+                        className="w-full bg-heritage-dark border border-[#3F2D23] rounded-xl p-2.5 text-xs text-heritage-cream focus:outline-none focus:border-heritage-amber"
                       />
                     </div>
                   </div>
@@ -262,15 +262,15 @@ export const CheckoutView: React.FC = () => {
 
             {/* Payment Method Selector */}
             <div className="bg-[#241913] border border-[#3F2D23] rounded-3xl p-6 shadow-xl space-y-4">
-              <h3 className="text-base font-bold text-[#F8F4EC] flex items-center gap-2">
-                <CreditCard className="w-5 h-5 text-[#D49B42]" /> 3. Pilih Metode Pembayaran Digital
+              <h3 className="text-base font-bold text-heritage-cream flex items-center gap-2">
+                <CreditCard className="w-5 h-5 text-heritage-amber" /> 3. Pilih Metode Pembayaran Digital
               </h3>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
-                  { id: 'QRIS', label: 'QRIS Instant', icon: <QrCode className="w-4 h-4 text-[#D49B42]" /> },
-                  { id: 'GOPAY', label: 'GoPay / OVO', icon: <Sparkles className="w-4 h-4 text-[#2E7D32]" /> },
-                  { id: 'CASH', label: 'Bayar Di Kasir', icon: <CreditCard className="w-4 h-4 text-[#D49B42]" /> },
+                  { id: 'QRIS', label: 'QRIS Instant', icon: <QrCode className="w-4 h-4 text-heritage-amber" /> },
+                  { id: 'GOPAY', label: 'GoPay / OVO', icon: <Sparkles className="w-4 h-4 text-heritage-forest" /> },
+                  { id: 'CASH', label: 'Bayar Di Kasir', icon: <CreditCard className="w-4 h-4 text-heritage-amber" /> },
                 ].map((pm) => (
                   <button
                     key={pm.id}
@@ -278,8 +278,8 @@ export const CheckoutView: React.FC = () => {
                     onClick={() => setPaymentMethod(pm.id as typeof paymentMethod)}
                     className={`p-3.5 rounded-2xl text-xs font-bold flex flex-col items-center gap-2 border transition-all ${
                       paymentMethod === pm.id
-                        ? 'bg-[#2E7D32]/20 border-[#2E7D32] text-[#F8F4EC] ring-1 ring-[#2E7D32]'
-                        : 'bg-[#17110C] border-[#3F2D23] text-[#C5B8A8] hover:border-[#D49B42]'
+                        ? 'bg-heritage-forest/20 border-heritage-forest text-heritage-cream ring-1 ring-heritage-forest'
+                        : 'bg-heritage-dark border-[#3F2D23] text-heritage-tan hover:border-heritage-amber'
                     }`}
                   >
                     {pm.icon}
@@ -290,7 +290,7 @@ export const CheckoutView: React.FC = () => {
 
               {/* QRIS Interactive Preview */}
               {paymentMethod === 'QRIS' && (
-                <div className="bg-[#17110C] p-4 rounded-2xl border border-[#3F2D23] flex items-center gap-4">
+                <div className="bg-heritage-dark p-4 rounded-2xl border border-[#3F2D23] flex items-center gap-4">
                   <div className="w-20 h-20 bg-white p-1.5 rounded-xl shrink-0 flex items-center justify-center">
                     <img
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PUTHU-MALANG-${totalPrice}`}
@@ -299,11 +299,11 @@ export const CheckoutView: React.FC = () => {
                     />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-xs font-bold text-[#F8F4EC]">Scan QRIS Resmi Puthu Lanang</p>
-                    <p className="text-[11px] text-[#C5B8A8]">
+                    <p className="text-xs font-bold text-heritage-cream">Scan QRIS Resmi Puthu Lanang</p>
+                    <p className="text-[11px] text-heritage-tan">
                       Mendukung BCA, Mandiri, GoPay, ShopeePay, OVO, Dana, LinkAja.
                     </p>
-                    <p className="text-[10px] text-[#D49B42] font-semibold">
+                    <p className="text-[10px] text-heritage-amber font-semibold">
                       Verifikasi otomatis begitu tombol konfirmasi ditekan.
                     </p>
                   </div>
@@ -317,9 +317,9 @@ export const CheckoutView: React.FC = () => {
           <div className="lg:col-span-5 space-y-6">
             
             <div className="bg-[#241913] border border-[#3F2D23] rounded-3xl p-6 shadow-2xl space-y-6 sticky top-24">
-              <h3 className="text-lg font-bold text-[#F8F4EC] flex items-center justify-between border-b border-[#3F2D23] pb-4">
+              <h3 className="text-lg font-bold text-heritage-cream flex items-center justify-between border-b border-[#3F2D23] pb-4">
                 <span>Rangkuman Pesanan</span>
-                <span className="text-xs text-[#D49B42] font-normal">{totalItems} Item</span>
+                <span className="text-xs text-heritage-amber font-normal">{totalItems} Item</span>
               </h3>
 
               {/* Cart List */}
@@ -327,12 +327,12 @@ export const CheckoutView: React.FC = () => {
                 {cart.map((c) => (
                   <div key={c.item.id} className="flex justify-between items-center text-xs">
                     <div>
-                      <p className="font-bold text-[#F8F4EC]">{c.item.name}</p>
-                      <p className="text-[11px] text-[#C5B8A8]">
+                      <p className="font-bold text-heritage-cream">{c.item.name}</p>
+                      <p className="text-[11px] text-heritage-tan">
                         {c.quantity} x Rp {c.item.price.toLocaleString('id-ID')}
                       </p>
                     </div>
-                    <span className="font-bold text-[#D49B42]">
+                    <span className="font-bold text-heritage-amber">
                       Rp {(c.quantity * c.item.price).toLocaleString('id-ID')}
                     </span>
                   </div>
@@ -341,17 +341,17 @@ export const CheckoutView: React.FC = () => {
 
               {/* Calculation */}
               <div className="pt-4 border-t border-[#3F2D23] space-y-2 text-xs">
-                <div className="flex justify-between text-[#C5B8A8]">
+                <div className="flex justify-between text-heritage-tan">
                   <span>Subtotal Jajanan:</span>
                   <span>Rp {totalPrice.toLocaleString('id-ID')}</span>
                 </div>
-                <div className="flex justify-between text-[#C5B8A8]">
+                <div className="flex justify-between text-heritage-tan">
                   <span>Kemasan Daun Pisang & Besek:</span>
-                  <span className="text-[#2E7D32] font-bold">GRATIS</span>
+                  <span className="text-heritage-forest font-bold">GRATIS</span>
                 </div>
-                <div className="flex justify-between text-base font-extrabold text-[#F8F4EC] pt-2 border-t border-[#3F2D23]">
+                <div className="flex justify-between text-base font-extrabold text-heritage-cream pt-2 border-t border-[#3F2D23]">
                   <span>Total Bayar:</span>
-                  <span className="text-[#D49B42]">Rp {totalPrice.toLocaleString('id-ID')}</span>
+                  <span className="text-heritage-amber">Rp {totalPrice.toLocaleString('id-ID')}</span>
                 </div>
               </div>
 
@@ -359,7 +359,7 @@ export const CheckoutView: React.FC = () => {
               <button
                 onClick={handlePlaceOrder}
                 disabled={isProcessing}
-                className="w-full py-4 bg-[#2E7D32] hover:bg-[#388E3C] text-white font-bold rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2 group disabled:opacity-50 text-sm"
+                className="w-full py-4 bg-heritage-forest hover:bg-heritage-forest-hover text-white font-bold rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2 group disabled:opacity-50 text-sm"
               >
                 {isProcessing ? (
                   <span>Menerbitkan Tiket QR Code...</span>
@@ -371,8 +371,8 @@ export const CheckoutView: React.FC = () => {
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-[#C5B8A8]">
-                <ShieldCheck className="w-4 h-4 text-[#2E7D32]" />
+              <div className="flex items-center justify-center gap-2 text-[11px] text-heritage-tan">
+                <ShieldCheck className="w-4 h-4 text-heritage-forest" />
                 <span>Garansi Segar Dikukus Dadakan</span>
               </div>
             </div>

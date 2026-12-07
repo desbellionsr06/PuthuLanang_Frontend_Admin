@@ -101,7 +101,7 @@ export function useKelolaMenu() {
   // 1. Jika ada foto baru → upload ke Cloud Storage → dapat URL
   // 2. Kirim data (+ URL foto) ke backend
   // ----------------------------------------------------------------
-  const handleSaveMenu = async (e: React.FormEvent) => {
+  const handleSaveMenu = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     // Validasi client-side sebelum kirim ke API (Strict Validation)

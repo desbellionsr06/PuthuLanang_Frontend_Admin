@@ -19,7 +19,7 @@ export const ConnectionStatusSection: React.FC<ConnectionStatusSectionProps> = (
   onRefresh,
 }) => {
   return (
-    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#2A1D16] border border-[#3E2C22] rounded-2xl px-4 py-3">
+    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-heritage-card border border-heritage-border rounded-2xl px-4 py-3">
       <div className="flex items-center gap-2 text-xs">
         {error ? (
           <>
@@ -37,16 +37,16 @@ export const ConnectionStatusSection: React.FC<ConnectionStatusSectionProps> = (
           <>
             <span className="relative flex h-2.5 w-2.5 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4CAF50] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2E7D32]" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-heritage-forest" />
             </span>
-            <Wifi className="w-4 h-4 text-[#2E7D32] shrink-0" />
-            <span className="text-[#2E7D32] font-semibold">Terhubung ke Backend</span>
+            <Wifi className="w-4 h-4 text-heritage-forest shrink-0" />
+            <span className="text-heritage-forest font-semibold">Terhubung ke Backend</span>
             {lastUpdated && (
-              <span className="text-[#C5B8A8]">
+              <span className="text-heritage-tan">
                 — Terakhir diperbarui: {lastUpdated.toLocaleTimeString('id-ID')}
               </span>
             )}
-            <span className="text-[#C5B8A8] hidden sm:inline">
+            <span className="text-heritage-tan hidden sm:inline">
               (Auto-refresh setiap {POLL_INTERVAL_MS / 1000} detik)
             </span>
           </>
@@ -55,9 +55,9 @@ export const ConnectionStatusSection: React.FC<ConnectionStatusSectionProps> = (
       <button
         onClick={onRefresh}
         disabled={isRefreshing}
-        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/50 text-[#C5B8A8] hover:text-[#F8F4EC] text-xs font-bold rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] disabled:opacity-50 shrink-0 cursor-pointer"
+        className="flex items-center gap-1.5 px-3 py-1.5 bg-heritage-wood border border-heritage-border hover:border-amber-500/50 text-heritage-tan hover:text-heritage-cream text-xs font-bold rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] disabled:opacity-50 shrink-0 cursor-pointer"
       >
-        <RefreshCw className={`w-3.5 h-3.5 text-[#D49B42] transition-transform duration-300 ${isRefreshing ? 'animate-spin' : ''}`} />
+        <RefreshCw className={`w-3.5 h-3.5 text-heritage-amber transition-transform duration-300 ${isRefreshing ? 'animate-spin' : ''}`} />
         {isRefreshing ? 'Memperbarui...' : 'Perbarui Sekarang'}
       </button>
     </div>

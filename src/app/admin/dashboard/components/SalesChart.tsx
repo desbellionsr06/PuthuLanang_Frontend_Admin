@@ -28,15 +28,15 @@ const CustomTooltip = ({ active, payload, label }: {
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="bg-[#241913] border border-[#3E2C22] rounded-xl p-3 shadow-2xl text-xs min-w-[160px]">
-      <p className="text-[#D49B42] font-extrabold mb-2">{label}</p>
+    <div className="bg-[#241913] border border-heritage-border rounded-xl p-3 shadow-2xl text-xs min-w-[160px]">
+      <p className="text-heritage-amber font-extrabold mb-2">{label}</p>
       {payload.map((entry, i) => (
         <div key={i} className="flex items-center justify-between gap-4 mb-1">
           <span className="flex items-center gap-1.5" style={{ color: entry.color }}>
             <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: entry.color }} />
             {entry.name}
           </span>
-          <span className="font-bold text-[#F8F4EC]">
+          <span className="font-bold text-heritage-cream">
             {entry.name === 'Pendapatan'
               ? `Rp ${entry.value.toLocaleString('id-ID')}`
               : `${entry.value} pesanan`}
@@ -98,29 +98,29 @@ export const SalesChart: React.FC = () => {
   const avgOrders = data.length > 0 ? (totalOrders / data.length).toFixed(1) : '0.0';
 
   return (
-    <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
+    <div className="bg-heritage-card border border-heritage-border rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-base sm:text-lg font-extrabold text-[#F8F4EC] flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[#D49B42]" />
+          <h2 className="text-base sm:text-lg font-extrabold text-heritage-cream flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-heritage-amber" />
             Grafik Penjualan Real-time
           </h2>
-          <p className="text-xs text-[#C5B8A8] mt-0.5">
+          <p className="text-xs text-heritage-tan mt-0.5">
             Data pesanan & pendapatan harian dari database
           </p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           {/* Toggle Tipe Grafik */}
-          <div className="flex items-center bg-[#1E1510] border border-[#3E2C22] rounded-xl p-0.5 gap-0.5">
+          <div className="flex items-center bg-heritage-wood border border-heritage-border rounded-xl p-0.5 gap-0.5">
             <button
               onClick={() => setChartType('area')}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ease-out active:scale-[0.97] flex items-center gap-1 cursor-pointer ${
                 chartType === 'area'
-                  ? 'bg-[#D49B42] text-[#1E1510] shadow-md'
-                  : 'text-[#C5B8A8] hover:text-white hover:bg-[#2A1D16]'
+                  ? 'bg-heritage-amber text-heritage-wood shadow-md'
+                  : 'text-heritage-tan hover:text-white hover:bg-heritage-card'
               }`}
             >
               <TrendingUp className="w-3 h-3" /> Area
@@ -129,8 +129,8 @@ export const SalesChart: React.FC = () => {
               onClick={() => setChartType('bar')}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ease-out active:scale-[0.97] flex items-center gap-1 cursor-pointer ${
                 chartType === 'bar'
-                  ? 'bg-[#D49B42] text-[#1E1510] shadow-md'
-                  : 'text-[#C5B8A8] hover:text-white hover:bg-[#2A1D16]'
+                  ? 'bg-heritage-amber text-heritage-wood shadow-md'
+                  : 'text-heritage-tan hover:text-white hover:bg-heritage-card'
               }`}
             >
               <BarChart2 className="w-3 h-3" /> Bar
@@ -138,15 +138,15 @@ export const SalesChart: React.FC = () => {
           </div>
 
           {/* Toggle Rentang Hari */}
-          <div className="flex items-center bg-[#1E1510] border border-[#3E2C22] rounded-xl p-0.5 gap-0.5">
+          <div className="flex items-center bg-heritage-wood border border-heritage-border rounded-xl p-0.5 gap-0.5">
             {([7, 14, 30] as const).map((d) => (
               <button
                 key={d}
                 onClick={() => setDays(d)}
                 className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ease-out active:scale-[0.97] cursor-pointer ${
                   days === d
-                    ? 'bg-[#2E7D32] text-white shadow-md shadow-[#2E7D32]/25'
-                    : 'text-[#C5B8A8] hover:text-white hover:bg-[#2A1D16]'
+                    ? 'bg-heritage-forest text-white shadow-md shadow-heritage-forest/25'
+                    : 'text-heritage-tan hover:text-white hover:bg-heritage-card'
                 }`}
               >
                 {d}H
@@ -158,10 +158,10 @@ export const SalesChart: React.FC = () => {
           <button
             onClick={() => fetchChart(true)}
             disabled={isRefreshing}
-            className="p-2 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/50 rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50 active:scale-[0.97] cursor-pointer"
+            className="p-2 bg-heritage-wood border border-heritage-border hover:border-amber-500/50 rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50 active:scale-[0.97] cursor-pointer"
             title="Refresh Grafik"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#D49B42] transition-transform duration-300 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-heritage-amber transition-transform duration-300 ${isRefreshing ? 'animate-spin' : ''}`} />
           </button>
         </div>
       </div>
@@ -175,22 +175,22 @@ export const SalesChart: React.FC = () => {
         ].map((c, i) => (
           <div
             key={i}
-            className="bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 rounded-xl p-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg"
+            className="bg-heritage-wood border border-heritage-border hover:border-amber-500/40 rounded-xl p-3 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg"
           >
-            <p className="text-[10px] text-[#C5B8A8] uppercase tracking-wide">{c.label}</p>
+            <p className="text-[10px] text-heritage-tan uppercase tracking-wide">{c.label}</p>
             {isLoading ? (
               <div className="h-6 w-16 rounded-md skeleton-shimmer mt-1 mb-0.5" />
             ) : (
-              <p className="text-base sm:text-xl font-extrabold text-[#D49B42] mt-0.5">{c.value}</p>
+              <p className="text-base sm:text-xl font-extrabold text-heritage-amber mt-0.5">{c.value}</p>
             )}
-            <p className="text-[10px] text-[#C5B8A8]">{c.sub}</p>
+            <p className="text-[10px] text-heritage-tan">{c.sub}</p>
           </div>
         ))}
       </div>
 
       {/* Grafik Area */}
       {isLoading ? (
-        <div className="h-52 rounded-2xl bg-[#1E1510] border border-[#3E2C22] p-4 flex flex-col justify-end gap-3">
+        <div className="h-52 rounded-2xl bg-heritage-wood border border-heritage-border p-4 flex flex-col justify-end gap-3">
           <div className="flex items-end gap-2.5 h-36 px-2">
             {[45, 70, 52, 85, 65, 92, 60].map((h, i) => (
               <div
@@ -204,17 +204,17 @@ export const SalesChart: React.FC = () => {
         </div>
       ) : error ? (
         <div className="flex flex-col items-center justify-center h-52 gap-2">
-          <Calendar className="w-8 h-8 text-[#C5B8A8]/40" />
-          <p className="text-[#C5B8A8] text-xs text-center">
+          <Calendar className="w-8 h-8 text-heritage-tan/40" />
+          <p className="text-heritage-tan text-xs text-center">
             Gagal memuat grafik: {error}
             <br />
-            <span className="text-[#D49B42]">Pastikan backend API ({BACKEND_URL}) berjalan normal.</span>
+            <span className="text-heritage-amber">Pastikan backend API ({BACKEND_URL}) berjalan normal.</span>
           </p>
         </div>
       ) : data.every(d => d.total_orders === 0) ? (
         <div className="flex flex-col items-center justify-center h-52 gap-2">
-          <TrendingUp className="w-8 h-8 text-[#C5B8A8]/30" />
-          <p className="text-[#C5B8A8] text-xs text-center">
+          <TrendingUp className="w-8 h-8 text-heritage-tan/30" />
+          <p className="text-heritage-tan text-xs text-center">
             Belum ada data pesanan dalam {days} hari terakhir.
           </p>
         </div>

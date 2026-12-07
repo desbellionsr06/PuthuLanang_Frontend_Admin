@@ -93,7 +93,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleUpdateProfile = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleUpdateProfile = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setProfileFeedback(null);
 
@@ -123,7 +123,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
     }
   };
 
-  const handleChangePassword = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleChangePassword = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setPasswordFeedback(null);
 
@@ -183,18 +183,18 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-      <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-modal-pop">
+      <div className="bg-heritage-card border border-heritage-border rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-modal-pop">
         {/* Header */}
-        <div className="p-5 bg-[#1E1510] border-b border-[#3E2C22] flex items-center justify-between gap-3">
+        <div className="p-5 bg-heritage-wood border-b border-heritage-border flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#2E7D32]/20 border border-[#2E7D32]/50 flex items-center justify-center text-[#D49B42]">
+            <div className="w-10 h-10 rounded-xl bg-heritage-forest/20 border border-heritage-forest/50 flex items-center justify-center text-heritage-amber">
               <UserCheck className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-[#F8F4EC]">
+              <h2 className="text-base font-extrabold text-heritage-cream">
                 Profil &amp; Keamanan Akun Admin
               </h2>
-              <p className="text-[11px] text-[#C5B8A8]">
+              <p className="text-[11px] text-heritage-tan">
                 Terhubung langsung ke backend Railway (Bearer JWT)
               </p>
             </div>
@@ -204,7 +204,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Tutup profil admin"
-            className="p-2 rounded-xl bg-[#2A1D16] border border-[#3E2C22] text-[#C5B8A8] hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-heritage-card border border-heritage-border text-heritage-tan hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -223,7 +223,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
           )}
 
           {/* Ringkasan Identitas dari GET /api/auth/me */}
-          <div className="p-4 rounded-2xl bg-[#1E1510] border border-[#3E2C22] space-y-2.5">
+          <div className="p-4 rounded-2xl bg-heritage-wood border border-heritage-border space-y-2.5">
             {isLoading ? (
               <div className="space-y-2">
                 <div className="h-4 w-40 rounded skeleton-shimmer" />
@@ -234,34 +234,34 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
               <>
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-extrabold text-[#D49B42]">
+                    <span className="font-mono text-xs font-extrabold text-heritage-amber">
                       ID #{profile.id}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-[#D49B42]/20 border border-[#D49B42]/40 text-[#D49B42]">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-heritage-amber/20 border border-heritage-amber/40 text-heritage-amber">
                       {profile.role}
                     </span>
                   </div>
                   {profile.is_verified && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300">
-                      <ShieldCheck className="w-3.5 h-3.5 text-[#2E7D32]" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-heritage-forest" />
                       Terverifikasi
                     </span>
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#C5B8A8] pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-heritage-tan pt-1">
                   <div className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-heritage-forest shrink-0" />
                     <span className="truncate">{profile.no_whatsapp}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#D49B42] shrink-0" />
+                    <Calendar className="w-3.5 h-3.5 text-heritage-amber shrink-0" />
                     <span>Terdaftar: {formattedCreatedAt}</span>
                   </div>
                 </div>
               </>
             ) : (
-              <p className="text-xs text-[#C5B8A8]">
+              <p className="text-xs text-heritage-tan">
                 Data profil belum tersedia.
               </p>
             )}
@@ -270,11 +270,11 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
           {/* Form 1: Ubah Nama Profil (PATCH /api/auth/profile) */}
           <form
             onSubmit={handleUpdateProfile}
-            className="p-4 rounded-2xl bg-[#1E1510] border border-[#3E2C22] space-y-3"
+            className="p-4 rounded-2xl bg-heritage-wood border border-heritage-border space-y-3"
           >
             <div className="flex items-center gap-2">
-              <Save className="w-4 h-4 text-[#D49B42]" />
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#F8F4EC]">
+              <Save className="w-4 h-4 text-heritage-amber" />
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-heritage-cream">
                 Perbarui Nama Tampilan
               </h3>
             </div>
@@ -283,7 +283,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
               <div
                 className={`p-2.5 rounded-xl text-xs flex items-center gap-2 border ${
                   profileFeedback.type === 'success'
-                    ? 'bg-[#2E7D32]/20 border-[#2E7D32]/50 text-emerald-200'
+                    ? 'bg-heritage-forest/20 border-heritage-forest/50 text-emerald-200'
                     : 'bg-red-900/30 border-red-700/50 text-red-200'
                 }`}
               >
@@ -299,7 +299,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-profile-name"
-                className="block text-[11px] font-bold text-[#C5B8A8]"
+                className="block text-[11px] font-bold text-heritage-tan"
               >
                 Nama Lengkap Admin
               </label>
@@ -310,14 +310,14 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
                 onChange={(e) => setNamaInput(e.target.value)}
                 disabled={isLoading || isSavingProfile}
                 placeholder="Nama admin pengelola"
-                className="w-full bg-[#2A1D16] border border-[#3E2C22] focus:border-[#D49B42] rounded-xl py-2.5 px-3 text-xs text-[#F8F4EC] placeholder:text-[#C5B8A8]/50 focus:outline-none transition-colors"
+                className="w-full bg-heritage-card border border-heritage-border focus:border-heritage-amber rounded-xl py-2.5 px-3 text-xs text-heritage-cream placeholder:text-heritage-tan/50 focus:outline-none transition-colors"
               />
             </div>
 
             <button
               type="submit"
               disabled={isLoading || isSavingProfile}
-              className="w-full py-2.5 bg-[#2E7D32] hover:bg-[#388E3C] disabled:opacity-60 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 bg-heritage-forest hover:bg-heritage-forest-hover disabled:opacity-60 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSavingProfile ? (
                 <>
@@ -336,11 +336,11 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
           {/* Form 2: Ubah Password (PATCH /api/auth/change-password) */}
           <form
             onSubmit={handleChangePassword}
-            className="p-4 rounded-2xl bg-[#1E1510] border border-[#3E2C22] space-y-3"
+            className="p-4 rounded-2xl bg-heritage-wood border border-heritage-border space-y-3"
           >
             <div className="flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-[#D49B42]" />
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#F8F4EC]">
+              <KeyRound className="w-4 h-4 text-heritage-amber" />
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-heritage-cream">
                 Ubah Password Akun
               </h3>
             </div>
@@ -349,7 +349,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
               <div
                 className={`p-2.5 rounded-xl text-xs flex items-center gap-2 border ${
                   passwordFeedback.type === 'success'
-                    ? 'bg-[#2E7D32]/20 border-[#2E7D32]/50 text-emerald-200'
+                    ? 'bg-heritage-forest/20 border-heritage-forest/50 text-emerald-200'
                     : 'bg-red-900/30 border-red-700/50 text-red-200'
                 }`}
               >
@@ -365,7 +365,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-current-password"
-                className="block text-[11px] font-bold text-[#C5B8A8]"
+                className="block text-[11px] font-bold text-heritage-tan"
               >
                 Password Saat Ini
               </label>
@@ -377,12 +377,12 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   disabled={isChangingPassword}
                   placeholder="Masukkan password saat ini"
-                  className="w-full bg-[#2A1D16] border border-[#3E2C22] focus:border-[#D49B42] rounded-xl py-2.5 pl-3 pr-9 text-xs text-[#F8F4EC] placeholder:text-[#C5B8A8]/50 focus:outline-none transition-colors"
+                  className="w-full bg-heritage-card border border-heritage-border focus:border-heritage-amber rounded-xl py-2.5 pl-3 pr-9 text-xs text-heritage-cream placeholder:text-heritage-tan/50 focus:outline-none transition-colors"
                 />
                 <button
                   type="button"
                   onClick={() => setShowCurrentPassword((prev) => !prev)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#C5B8A8] hover:text-[#D49B42] p-1 cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-heritage-tan hover:text-heritage-amber p-1 cursor-pointer"
                   aria-label="Toggle password saat ini"
                 >
                   {showCurrentPassword ? (
@@ -398,7 +398,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="admin-new-password"
-                  className="block text-[11px] font-bold text-[#C5B8A8]"
+                  className="block text-[11px] font-bold text-heritage-tan"
                 >
                   Password Baru (Min. 6)
                 </label>
@@ -410,12 +410,12 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
                     onChange={(e) => setNewPassword(e.target.value)}
                     disabled={isChangingPassword}
                     placeholder="Minimal 6 karakter"
-                    className="w-full bg-[#2A1D16] border border-[#3E2C22] focus:border-[#D49B42] rounded-xl py-2.5 pl-3 pr-9 text-xs text-[#F8F4EC] placeholder:text-[#C5B8A8]/50 focus:outline-none transition-colors"
+                    className="w-full bg-heritage-card border border-heritage-border focus:border-heritage-amber rounded-xl py-2.5 pl-3 pr-9 text-xs text-heritage-cream placeholder:text-heritage-tan/50 focus:outline-none transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewPassword((prev) => !prev)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#C5B8A8] hover:text-[#D49B42] p-1 cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-heritage-tan hover:text-heritage-amber p-1 cursor-pointer"
                     aria-label="Toggle password baru"
                   >
                     {showNewPassword ? (
@@ -430,7 +430,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
               <div className="space-y-1.5">
                 <label
                   htmlFor="admin-confirm-password"
-                  className="block text-[11px] font-bold text-[#C5B8A8]"
+                  className="block text-[11px] font-bold text-heritage-tan"
                 >
                   Konfirmasi Password Baru
                 </label>
@@ -441,7 +441,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   disabled={isChangingPassword}
                   placeholder="Ulangi password baru"
-                  className="w-full bg-[#2A1D16] border border-[#3E2C22] focus:border-[#D49B42] rounded-xl py-2.5 px-3 text-xs text-[#F8F4EC] placeholder:text-[#C5B8A8]/50 focus:outline-none transition-colors"
+                  className="w-full bg-heritage-card border border-heritage-border focus:border-heritage-amber rounded-xl py-2.5 px-3 text-xs text-heritage-cream placeholder:text-heritage-tan/50 focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -449,7 +449,7 @@ export const AdminProfileModal: React.FC<AdminProfileModalProps> = ({
             <button
               type="submit"
               disabled={isChangingPassword}
-              className="w-full py-2.5 bg-[#D49B42] hover:bg-[#e3ab52] disabled:opacity-60 text-[#1E1510] text-xs font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 bg-heritage-amber hover:bg-[#e3ab52] disabled:opacity-60 text-heritage-wood text-xs font-extrabold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {isChangingPassword ? (
                 <>

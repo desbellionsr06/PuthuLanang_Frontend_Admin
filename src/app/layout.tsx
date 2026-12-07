@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${plusJakarta.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#17110C] text-[#F8F4EC] selection:bg-[#D49B42] selection:text-[#17110C]">
+      <body className="min-h-full flex flex-col bg-heritage-dark text-heritage-cream selection:bg-heritage-amber selection:text-heritage-dark">
         {children}
       </body>
     </html>

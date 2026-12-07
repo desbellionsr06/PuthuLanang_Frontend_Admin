@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 export default function ErrorSegment({
@@ -16,18 +16,18 @@ export default function ErrorSegment({
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-[#241913] border border-[#3E2C22] rounded-3xl p-6 sm:p-8 text-center space-y-4 shadow-xl">
-        <div className="w-14 h-14 rounded-2xl bg-[#D49B42]/15 border border-[#D49B42]/30 mx-auto flex items-center justify-center">
-          <AlertTriangle className="w-7 h-7 text-[#D49B42]" />
+      <div className="max-w-md w-full bg-[#241913] border border-heritage-border rounded-3xl p-6 sm:p-8 text-center space-y-4 shadow-xl">
+        <div className="w-14 h-14 rounded-2xl bg-heritage-amber/15 border border-heritage-amber/30 mx-auto flex items-center justify-center">
+          <AlertTriangle className="w-7 h-7 text-heritage-amber" />
         </div>
 
         <div className="space-y-1.5">
-          <h2 className="text-lg font-extrabold text-[#F8F4EC]">Gagal Memuat Segmen Halaman</h2>
-          <p className="text-xs text-[#C5B8A8] leading-relaxed">
+          <h2 className="text-lg font-extrabold text-heritage-cream">Gagal Memuat Segmen Halaman</h2>
+          <p className="text-xs text-heritage-tan leading-relaxed">
             Terjadi masalah saat memuat data tampilan. Silakan coba lagi atau kembali beberapa saat kemudian.
           </p>
           {error.digest && (
-            <p className="text-[10px] font-mono text-[#D49B42] bg-[#17110C] py-1 px-2.5 rounded-lg inline-block">
+            <p className="text-[10px] font-mono text-heritage-amber bg-heritage-dark py-1 px-2.5 rounded-lg inline-block">
               Digest: {error.digest}
             </p>
           )}
@@ -36,7 +36,7 @@ export default function ErrorSegment({
         <div className="pt-2">
           <button
             onClick={() => reset()}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2E7D32] hover:bg-[#388E3C] text-white text-xs font-bold transition-all shadow-md cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-heritage-forest hover:bg-heritage-forest-hover text-white text-xs font-bold transition-all shadow-md cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Coba Lagi</span>

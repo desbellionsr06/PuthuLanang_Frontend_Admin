@@ -24,17 +24,17 @@ export function getOrderStatusBadgeStyle(status: string): string {
     case 'Menunggu Pembayaran':
       return 'bg-orange-900/35 border border-orange-500/50 text-orange-300';
     case 'Baru':
-      return 'bg-[#D49B42]/20 border border-[#D49B42]/50 text-[#D49B42]';
+      return 'bg-heritage-amber/20 border border-heritage-amber/50 text-heritage-amber';
     case 'Diproses':
       return 'bg-blue-900/30 border border-blue-700/50 text-blue-300';
     case 'Sedang Dikukus':
       return 'bg-amber-900/30 border border-amber-500/50 text-amber-200';
     case 'Selesai':
-      return 'bg-[#2E7D32]/20 border border-[#2E7D32]/50 text-emerald-300';
+      return 'bg-heritage-forest/20 border border-heritage-forest/50 text-emerald-300';
     case 'Dibatalkan':
       return 'bg-red-900/30 border border-red-700/50 text-red-300';
     default:
-      return 'bg-[#1E1510] border border-[#3E2C22] text-[#C5B8A8]';
+      return 'bg-heritage-wood border border-heritage-border text-heritage-tan';
   }
 }
 
@@ -95,15 +95,15 @@ export const OrderTable: React.FC<OrderTableProps> = ({
     <div className="space-y-4">
       {/* Header bar: Info jumlah pesanan & Tombol toggle Lihat Semua */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-1">
-        <div className="text-xs text-[#C5B8A8]">
+        <div className="text-xs text-heritage-tan">
           Menampilkan{' '}
-          <span className="font-extrabold text-[#F8F4EC]">
+          <span className="font-extrabold text-heritage-cream">
             {orders.length === 0 ? 0 : displayedOrders.length}
           </span>{' '}
           dari{' '}
-          <span className="font-extrabold text-[#D49B42]">{totalOrders}</span> pesanan
+          <span className="font-extrabold text-heritage-amber">{totalOrders}</span> pesanan
           {!showAll && totalOrders > 5 && (
-            <span className="ml-1 text-[11px] text-[#C5B8A8]/70">(Diringkas 5 Teratas)</span>
+            <span className="ml-1 text-[11px] text-heritage-tan/70">(Diringkas 5 Teratas)</span>
           )}
         </div>
 
@@ -114,7 +114,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               setShowAll(!showAll);
               setCurrentPage(1);
             }}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#1E1510] hover:bg-[#2A1D16] border border-[#3E2C22] hover:border-amber-500/50 text-[#D49B42] hover:text-[#F8F4EC] text-xs font-bold rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] cursor-pointer shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-heritage-wood hover:bg-heritage-card border border-heritage-border hover:border-amber-500/50 text-heritage-amber hover:text-heritage-cream text-xs font-bold rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] cursor-pointer shadow-sm"
           >
             <span>{showAll ? 'Tampilkan Ringkas (5 Pesanan)' : 'Lihat Semua Pesanan'}</span>
             {showAll ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
@@ -123,9 +123,9 @@ export const OrderTable: React.FC<OrderTableProps> = ({
       </div>
 
       {/* Tabel Data Pesanan */}
-      <div className="overflow-x-auto rounded-2xl border border-[#3E2C22] shadow-inner max-w-full">
+      <div className="overflow-x-auto rounded-2xl border border-heritage-border shadow-inner max-w-full">
         <table className="w-full text-left text-xs min-w-[760px]">
-          <thead className="bg-[#1E1510] text-[#C5B8A8] uppercase tracking-wider font-bold border-b border-[#3E2C22]">
+          <thead className="bg-heritage-wood text-heritage-tan uppercase tracking-wider font-bold border-b border-heritage-border">
             <tr>
               <th className="p-3.5 sm:p-4">ID &amp; Antrean</th>
               <th className="p-3.5 sm:p-4">Pelanggan</th>
@@ -136,10 +136,10 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               <th className="p-3.5 sm:p-4 text-center">Aksi Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#3E2C22] text-[#F8F4EC]">
+          <tbody className="divide-y divide-heritage-border text-heritage-cream">
             {orders.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-8 text-center text-[#C5B8A8]">
+                <td colSpan={7} className="p-8 text-center text-heritage-tan">
                   Tidak ada data pesanan dengan status &quot;{statusFilter}&quot;.
                 </td>
               </tr>
@@ -151,28 +151,28 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                 const payStatus = (o.paymentStatus || 'pending').toLowerCase();
 
                 return (
-                  <tr key={uniqueKey} className="hover:bg-white/[0.04] transition-colors duration-150">
+                  <tr key={uniqueKey} className="hover:bg-white/4 transition-colors duration-150">
                     <td className="p-3.5 sm:p-4 whitespace-nowrap">
-                      <span className="font-mono font-extrabold text-[#D49B42] block">{o.id}</span>
+                      <span className="font-mono font-extrabold text-heritage-amber block">{o.id}</span>
                       {o.antrean != null && (
-                        <span className="text-[10px] text-[#C5B8A8]">Antrean #{o.antrean}</span>
+                        <span className="text-[10px] text-heritage-tan">Antrean #{o.antrean}</span>
                       )}
                     </td>
                     <td className="p-3.5 sm:p-4">
-                      <p className="font-bold text-[#F8F4EC]">{o.customerName}</p>
+                      <p className="font-bold text-heritage-cream">{o.customerName}</p>
                       {o.customerPhone && (
-                        <p className="text-[10px] text-[#C5B8A8] flex items-center gap-1 mt-0.5">
-                          <Phone className="w-2.5 h-2.5 text-[#2E7D32]" />
+                        <p className="text-[10px] text-heritage-tan flex items-center gap-1 mt-0.5">
+                          <Phone className="w-2.5 h-2.5 text-heritage-forest" />
                           <span>{o.customerPhone}</span>
                         </p>
                       )}
                     </td>
-                    <td className="p-3.5 sm:p-4 text-[#C5B8A8] max-w-xs">
+                    <td className="p-3.5 sm:p-4 text-heritage-tan max-w-xs">
                       <p className="truncate" title={o.itemsSummary}>
                         {o.itemsSummary}
                       </p>
                       {o.notes && (
-                        <p className="text-[10px] text-[#D49B42]/80 truncate mt-0.5" title={o.notes}>
+                        <p className="text-[10px] text-heritage-amber/80 truncate mt-0.5" title={o.notes}>
                           Catatan: {o.notes}
                         </p>
                       )}
@@ -181,16 +181,16 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       <span className="font-semibold whitespace-nowrap">
                         {o.pickupMethod === 'SCHEDULED_PICKUP' ? 'Jadwal Jam' : 'Pickup Sekarang'}
                       </span>
-                      <p className="text-[10px] text-[#D49B42]">{o.pickupTime}</p>
-                      <p className="text-[10px] text-[#C5B8A8]/70">{o.date}</p>
+                      <p className="text-[10px] text-heritage-amber">{o.pickupTime}</p>
+                      <p className="text-[10px] text-heritage-tan/70">{o.date}</p>
                     </td>
                     <td className="p-3.5 sm:p-4 whitespace-nowrap">
                       <p className="font-extrabold">Rp {o.totalPrice.toLocaleString('id-ID')}</p>
                       <span
                         className={`mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
                           payStatus === 'settlement' || payStatus === 'paid'
-                            ? 'bg-[#2E7D32]/20 border-[#2E7D32]/40 text-emerald-300'
-                            : 'bg-[#1E1510] border-[#3E2C22] text-[#C5B8A8]'
+                            ? 'bg-heritage-forest/20 border-heritage-forest/40 text-emerald-300'
+                            : 'bg-heritage-wood border-heritage-border text-heritage-tan'
                         }`}
                       >
                         <Wallet className="w-2.5 h-2.5" />
@@ -210,7 +210,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                             <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
                           )}
                           {o.status === 'Baru' && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#D49B42] animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-heritage-amber animate-pulse" />
                           )}
                           {isEstimatable && (
                             <>
@@ -242,7 +242,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       <select
                         value={o.status}
                         onChange={(e) => handleSelectChange(o, e.target.value as OrderStatus)}
-                        className="bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/50 text-xs font-bold text-[#F8F4EC] rounded-xl p-1.5 focus:outline-none focus:border-[#D49B42] focus:ring-2 focus:ring-[#D49B42]/25 transition-all duration-200 cursor-pointer"
+                        className="bg-heritage-wood border border-heritage-border hover:border-amber-500/50 text-xs font-bold text-heritage-cream rounded-xl p-1.5 focus:outline-none focus:border-heritage-amber focus:ring-2 focus:ring-heritage-amber/25 transition-all duration-200 cursor-pointer"
                       >
                         {ORDER_STATUS_LIST.map((st) => (
                           <option key={st} value={st}>
@@ -262,16 +262,16 @@ export const OrderTable: React.FC<OrderTableProps> = ({
       {/* Pagination Bar (Saat Tampilan Di-expand / Lihat Semua) */}
       {showAll && totalPages > 1 && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 px-2">
-          <p className="text-xs text-[#C5B8A8]">
-            Halaman <span className="font-bold text-[#F8F4EC]">{safePage}</span> dari{' '}
-            <span className="font-bold text-[#F8F4EC]">{totalPages}</span>
+          <p className="text-xs text-heritage-tan">
+            Halaman <span className="font-bold text-heritage-cream">{safePage}</span> dari{' '}
+            <span className="font-bold text-heritage-cream">{totalPages}</span>
           </p>
           <div className="flex items-center gap-2">
             <button
               type="button"
               disabled={safePage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-[#C5B8A8] hover:text-[#F8F4EC] rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 bg-heritage-wood border border-heritage-border hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-heritage-tan hover:text-heritage-cream rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Sebelumnya</span>
@@ -280,7 +280,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-[#C5B8A8] hover:text-[#F8F4EC] rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 bg-heritage-wood border border-heritage-border hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-heritage-tan hover:text-heritage-cream rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
               <span>Berikutnya</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -292,15 +292,15 @@ export const OrderTable: React.FC<OrderTableProps> = ({
       {/* Modal / Dialog Pemilihan Estimasi Waktu Proses */}
       {estimatingOrder && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 relative animate-modal-pop">
-            <div className="flex items-start justify-between border-b border-[#3E2C22] pb-3">
+          <div className="bg-heritage-card border border-heritage-border rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 relative animate-modal-pop">
+            <div className="flex items-start justify-between border-b border-heritage-border pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-blue-900/30 border border-blue-700/50 flex items-center justify-center text-blue-300">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-[#F8F4EC]">Estimasi Waktu Proses</h3>
-                  <p className="text-[10px] text-[#D49B42] font-mono">
+                  <h3 className="text-sm font-extrabold text-heritage-cream">Estimasi Waktu Proses</h3>
+                  <p className="text-[10px] text-heritage-amber font-mono">
                     Pesanan #{estimatingOrder.id} → {targetEstimateStatus}
                   </p>
                 </div>
@@ -308,14 +308,14 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               <button
                 type="button"
                 onClick={() => setEstimatingOrder(null)}
-                className="text-[#C5B8A8] hover:text-white transition-colors"
+                className="text-heritage-tan hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <p className="text-[#C5B8A8] text-[11px] leading-relaxed">
+              <p className="text-heritage-tan text-[11px] leading-relaxed">
                 Pilih atau masukkan estimasi waktu kukus / penyiapan pesanan pelanggan:
               </p>
 
@@ -334,7 +334,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       className={`py-2 px-1 text-center font-bold rounded-xl border text-xs transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-blue-600 text-white border-blue-400 shadow-md scale-105'
-                          : 'bg-[#1E1510] text-[#C5B8A8] border-[#3E2C22] hover:border-[#D49B42]/50'
+                          : 'bg-heritage-wood text-heritage-tan border-heritage-border hover:border-heritage-amber/50'
                       }`}
                     >
                       {mins} Mnt
@@ -344,7 +344,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               </div>
 
               <div className="space-y-1 pt-1">
-                <label className="block text-[11px] font-semibold text-[#C5B8A8] uppercase tracking-wider">
+                <label className="block text-[11px] font-semibold text-heritage-tan uppercase tracking-wider">
                   Atau Input Manual (Menit)
                 </label>
                 <div className="relative">
@@ -359,14 +359,14 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       if (cleanDigits) setSelectedMinutes(Number(cleanDigits));
                     }}
                     placeholder="Contoh: 15"
-                    className="w-full bg-[#1E1510] border border-[#3E2C22] rounded-xl py-2.5 px-3 text-[#F8F4EC] text-xs font-bold focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
+                    className="w-full bg-heritage-wood border border-heritage-border rounded-xl py-2.5 px-3 text-heritage-cream text-xs font-bold focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all"
                   />
-                  <span className="absolute right-3 top-2.5 text-xs text-[#C5B8A8]">Menit</span>
+                  <span className="absolute right-3 top-2.5 text-xs text-heritage-tan">Menit</span>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-2 pt-2 border-t border-[#3E2C22]">
+            <div className="space-y-2 pt-2 border-t border-heritage-border">
               <button
                 type="button"
                 onClick={handleConfirmEstimatedTime}
@@ -379,7 +379,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                 <button
                   type="button"
                   onClick={handleProcessWithoutEstimate}
-                  className="flex-1 py-2 bg-[#1E1510] border border-[#3E2C22] hover:border-[#C5B8A8] text-[#C5B8A8] hover:text-[#F8F4EC] text-[11px] font-bold rounded-xl transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                  className="flex-1 py-2 bg-heritage-wood border border-heritage-border hover:border-heritage-tan text-heritage-tan hover:text-heritage-cream text-[11px] font-bold rounded-xl transition-all duration-200 active:scale-[0.97] cursor-pointer"
                 >
                   Lewati Estimasi
                 </button>

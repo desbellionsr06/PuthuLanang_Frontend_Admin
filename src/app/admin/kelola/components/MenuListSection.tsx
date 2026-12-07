@@ -21,9 +21,9 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
 }) => {
   return (
     <div className="lg:col-span-7 space-y-4">
-      <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
-        <h2 className="text-sm sm:text-base font-bold text-[#F8F4EC] flex items-center gap-2">
-          <Flame className="w-4 h-4 text-[#D49B42]" /> Daftar Menu Aktif
+      <div className="bg-heritage-card border border-heritage-border rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+        <h2 className="text-sm sm:text-base font-bold text-heritage-cream flex items-center gap-2">
+          <Flame className="w-4 h-4 text-heritage-amber" /> Daftar Menu Aktif
         </h2>
 
         {isLoading ? (
@@ -31,7 +31,7 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
             {[0, 1, 2].map((card) => (
               <div
                 key={card}
-                className="bg-[#1E1510] border border-[#3E2C22] rounded-2xl overflow-hidden flex flex-col"
+                className="bg-heritage-wood border border-heritage-border rounded-2xl overflow-hidden flex flex-col"
               >
                 <div className="w-full aspect-square skeleton-shimmer" />
                 <div className="p-3 space-y-2.5">
@@ -43,7 +43,7 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
             ))}
           </div>
         ) : menuList.length === 0 ? (
-          <div className="text-center py-12 text-[#C5B8A8] text-sm">
+          <div className="text-center py-12 text-heritage-tan text-sm">
             <Utensils className="w-10 h-10 mx-auto mb-3 opacity-30" />
             <p>Belum ada menu di database.</p>
             <p className="text-xs mt-1">Tambahkan menu baru menggunakan form di sebelah kiri.</p>

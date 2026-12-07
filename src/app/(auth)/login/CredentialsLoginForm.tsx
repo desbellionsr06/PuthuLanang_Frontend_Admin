@@ -16,7 +16,7 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -64,12 +64,12 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
       <div className="space-y-1.5">
         <label
           htmlFor="admin-username"
-          className="block text-[11px] font-bold uppercase tracking-wider text-[#C5B8A8]"
+          className="block text-[11px] font-bold uppercase tracking-wider text-heritage-tan"
         >
           Username / Email / No. WA Admin
         </label>
         <div className="relative group">
-          <User className="w-4 h-4 text-[#C5B8A8]/70 group-focus-within:text-[#D49B42] transition-colors duration-200 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <User className="w-4 h-4 text-heritage-tan/70 group-focus-within:text-heritage-amber transition-colors duration-200 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             id="admin-username"
             name="username"
@@ -80,7 +80,7 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="Masukkan username, email, atau nomor WA admin"
-            className="w-full bg-[#1E1510] border border-[#3E2C22] hover:border-[#543E31] focus:border-[#D49B42] focus:ring-2 focus:ring-[#D49B42]/30 rounded-xl py-3 pl-10 pr-3.5 text-xs font-medium text-[#F8F4EC] placeholder:text-[#C5B8A8]/45 focus:outline-none transition-all duration-200 disabled:opacity-60"
+            className="w-full bg-heritage-wood border border-heritage-border hover:border-[#543E31] focus:border-heritage-amber focus:ring-2 focus:ring-heritage-amber/30 rounded-xl py-3 pl-10 pr-3.5 text-xs font-medium text-heritage-cream placeholder:text-heritage-tan/45 focus:outline-none transition-all duration-200 disabled:opacity-60"
           />
         </div>
       </div>
@@ -88,12 +88,12 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
       <div className="space-y-1.5">
         <label
           htmlFor="admin-password"
-          className="block text-[11px] font-bold uppercase tracking-wider text-[#C5B8A8]"
+          className="block text-[11px] font-bold uppercase tracking-wider text-heritage-tan"
         >
           Password
         </label>
         <div className="relative group">
-          <Lock className="w-4 h-4 text-[#C5B8A8]/70 group-focus-within:text-[#D49B42] transition-colors duration-200 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Lock className="w-4 h-4 text-heritage-tan/70 group-focus-within:text-heritage-amber transition-colors duration-200 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             id="admin-password"
             name="password"
@@ -104,14 +104,14 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Masukkan password admin"
-            className="w-full bg-[#1E1510] border border-[#3E2C22] hover:border-[#543E31] focus:border-[#D49B42] focus:ring-2 focus:ring-[#D49B42]/30 rounded-xl py-3 pl-10 pr-10 text-xs font-medium text-[#F8F4EC] placeholder:text-[#C5B8A8]/45 focus:outline-none transition-all duration-200 disabled:opacity-60"
+            className="w-full bg-heritage-wood border border-heritage-border hover:border-[#543E31] focus:border-heritage-amber focus:ring-2 focus:ring-heritage-amber/30 rounded-xl py-3 pl-10 pr-10 text-xs font-medium text-heritage-cream placeholder:text-heritage-tan/45 focus:outline-none transition-all duration-200 disabled:opacity-60"
           />
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             disabled={isLoading}
             aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#C5B8A8]/70 hover:text-[#D49B42] transition-all duration-150 active:scale-90 p-1 cursor-pointer disabled:opacity-50"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-heritage-tan/70 hover:text-heritage-amber transition-all duration-150 active:scale-90 p-1 cursor-pointer disabled:opacity-50"
           >
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -122,16 +122,16 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
         id="credentials-signin-button"
         type="submit"
         disabled={isLoading}
-        className="w-full py-3.5 bg-[#2E7D32] hover:bg-[#388E3C] disabled:opacity-60 disabled:cursor-not-allowed text-[#F8F4EC] font-bold rounded-xl shadow-xl border border-[#2E7D32]/60 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#2E7D32]/25 active:scale-[0.97] flex items-center justify-center gap-2 text-xs cursor-pointer"
+        className="w-full py-3.5 bg-heritage-forest hover:bg-heritage-forest-hover disabled:opacity-60 disabled:cursor-not-allowed text-heritage-cream font-bold rounded-xl shadow-xl border border-heritage-forest/60 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-heritage-forest/25 active:scale-[0.97] flex items-center justify-center gap-2 text-xs cursor-pointer"
       >
         {isLoading ? (
           <>
-            <Loader2 className="w-4 h-4 animate-spin text-[#D49B42]" />
+            <Loader2 className="w-4 h-4 animate-spin text-heritage-amber" />
             <span>Memverifikasi...</span>
           </>
         ) : (
           <>
-            <LogIn className="w-4 h-4 text-[#D49B42]" />
+            <LogIn className="w-4 h-4 text-heritage-amber" />
             <span>Masuk</span>
           </>
         )}

@@ -16,21 +16,21 @@ export const ToastContainer: React.FC = () => {
           key={toast.id}
           className={`pointer-events-auto flex items-center justify-between p-4 rounded-xl shadow-2xl border backdrop-blur-md transition-all duration-300 animate-toast-in ${
             toast.type === 'success'
-              ? 'bg-[#241913]/95 border-[#2E7D32] text-[#F8F4EC] shadow-[#2E7D32]/20'
+              ? 'bg-[#241913]/95 border-heritage-forest text-heritage-cream shadow-heritage-forest/20'
               : toast.type === 'warning'
-              ? 'bg-[#241913]/95 border-[#D49B42] text-[#F8F4EC] shadow-[#D49B42]/20'
-              : 'bg-[#241913]/95 border-[#3F2D23] text-[#C5B8A8]'
+              ? 'bg-[#241913]/95 border-heritage-amber text-heritage-cream shadow-heritage-amber/20'
+              : 'bg-[#241913]/95 border-[#3F2D23] text-heritage-tan'
           }`}
         >
           <div className="flex items-center gap-3">
-            {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-[#2E7D32] shrink-0" />}
-            {toast.type === 'warning' && <AlertCircle className="w-5 h-5 text-[#D49B42] shrink-0" />}
-            {toast.type === 'info' && <Info className="w-5 h-5 text-[#D49B42] shrink-0" />}
+            {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-heritage-forest shrink-0" />}
+            {toast.type === 'warning' && <AlertCircle className="w-5 h-5 text-heritage-amber shrink-0" />}
+            {toast.type === 'info' && <Info className="w-5 h-5 text-heritage-amber shrink-0" />}
             <p className="text-sm font-medium">{toast.message}</p>
           </div>
           <button
             onClick={() => removeToast(toast.id)}
-            className="text-[#C5B8A8] hover:text-[#F8F4EC] p-1 rounded-lg transition-all duration-150 active:scale-90 cursor-pointer"
+            className="text-heritage-tan hover:text-heritage-cream p-1 rounded-lg transition-all duration-150 active:scale-90 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>

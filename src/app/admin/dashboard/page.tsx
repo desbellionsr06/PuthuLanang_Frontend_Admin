@@ -7,7 +7,6 @@
 // Proteksi login ditangani oleh src/proxy.ts + app/admin/layout.tsx.
 // ─────────────────────────────────────────────────────────────────────
 
-import React from 'react';
 import { useDashboardData } from './useDashboardData';
 import { DashboardHeader } from './components/DashboardHeader';
 import { ConnectionStatusSection } from './components/ConnectionStatusSection';

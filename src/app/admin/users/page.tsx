@@ -6,7 +6,6 @@
 // - GET /api/admin/users/:id/orders?status=...
 // - PATCH /api/admin/orders/:id/status
 
-import React from 'react';
 import { RefreshCw, AlertTriangle, Users } from 'lucide-react';
 import { useUsersData } from './useUsersData';
 import { UserSummaryCards } from './components/UserSummaryCards';
@@ -40,22 +39,22 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6 sm:space-y-8 animate-fadeIn">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#2A1D16] border border-[#3E2C22] p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-heritage-card border border-heritage-border p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#D49B42]" />
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#F8F4EC]">
+            <Users className="w-5 h-5 text-heritage-amber" />
+            <h1 className="text-xl sm:text-2xl font-extrabold text-heritage-cream">
               Manajemen Pelanggan &amp; Riwayat Pesanan
             </h1>
           </div>
-          <p className="text-xs text-[#C5B8A8]">
+          <p className="text-xs text-heritage-tan">
             Pantau daftar akun pelanggan terdaftar, akumulasi belanja, dan riwayat transaksi per pelanggan secara real-time.
           </p>
         </div>
 
         <div className="flex items-center gap-3 self-start sm:self-center">
           {lastUpdated && (
-            <span className="text-[11px] text-[#C5B8A8] bg-[#1E1510] border border-[#3E2C22] px-3 py-1.5 rounded-xl">
+            <span className="text-[11px] text-heritage-tan bg-heritage-wood border border-heritage-border px-3 py-1.5 rounded-xl">
               Sinkron: {lastUpdated.toLocaleTimeString('id-ID')}
             </span>
           )}
@@ -63,7 +62,7 @@ export default function AdminUsersPage() {
             type="button"
             onClick={() => void loadUsers(true)}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#2E7D32] hover:bg-[#388E3C] disabled:opacity-60 text-white text-xs font-bold rounded-xl shadow-md transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-heritage-forest hover:bg-heritage-forest-hover disabled:opacity-60 text-white text-xs font-bold rounded-xl shadow-md transition-all cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>{isRefreshing ? 'Menyegarkan...' : 'Segarkan'}</span>

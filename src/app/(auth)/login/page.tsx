@@ -42,29 +42,29 @@ export default async function AdminLoginPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#1E1510] flex items-center justify-center p-4 selection:bg-[#D49B42] selection:text-[#1E1510] relative overflow-hidden">
+    <div className="min-h-screen bg-heritage-wood flex items-center justify-center p-4 selection:bg-heritage-amber selection:text-heritage-wood relative overflow-hidden">
       {/* Page-level ambient glow */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#D49B42]/5 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#2E7D32]/6 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-heritage-amber/5 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-heritage-forest/6 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
 
-      <div className="bg-[#2A1D16] border border-[#3E2C22] hover:border-[#D49B42]/30 transition-colors duration-300 rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6 relative overflow-hidden animate-modal-pop">
+      <div className="bg-heritage-card border border-heritage-border hover:border-heritage-amber/30 transition-colors duration-300 rounded-3xl max-w-md w-full p-8 shadow-2xl space-y-6 relative overflow-hidden animate-modal-pop">
 
         {/* Ambient glow effects */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-[#D49B42]/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#2E7D32]/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-heritage-amber/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-heritage-forest/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle" />
 
         {/* Brand Header */}
         <div className="text-center space-y-2 relative z-10">
-          <div className="w-14 h-14 rounded-2xl bg-[#2E7D32] border border-[#2E7D32]/50 flex items-center justify-center mx-auto shadow-xl">
-            <Flame className="w-8 h-8 text-[#D49B42] animate-pulse" />
+          <div className="w-14 h-14 rounded-2xl bg-heritage-forest border border-heritage-forest/50 flex items-center justify-center mx-auto shadow-xl">
+            <Flame className="w-8 h-8 text-heritage-amber animate-pulse" />
           </div>
-          <h1 className="text-2xl font-extrabold text-[#F8F4EC] tracking-tight pt-2">
+          <h1 className="text-2xl font-extrabold text-heritage-cream tracking-tight pt-2">
             Puthu Lanang Malang
           </h1>
-          <p className="text-xs font-bold text-[#D49B42] uppercase tracking-wider">
+          <p className="text-xs font-bold text-heritage-amber uppercase tracking-wider">
             ADMIN MANAGEMENT SYSTEM
           </p>
-          <p className="text-xs text-[#C5B8A8] pt-1">
+          <p className="text-xs text-heritage-tan pt-1">
             Silakan masuk dengan akun admin atau akun Google terdaftar untuk mengelola pesanan, stok, dan menu jajanan.
           </p>
         </div>
@@ -86,11 +86,11 @@ export default async function AdminLoginPage({
 
           {/* Pembatas "atau" */}
           <div className="flex items-center gap-3 py-0.5">
-            <div className="h-px flex-1 bg-[#3E2C22]" />
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C5B8A8]/75">
+            <div className="h-px flex-1 bg-heritage-border" />
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-heritage-tan/75">
               atau
             </span>
-            <div className="h-px flex-1 bg-[#3E2C22]" />
+            <div className="h-px flex-1 bg-heritage-border" />
           </div>
 
           {/* Google Sign-In (server action) */}
@@ -98,7 +98,7 @@ export default async function AdminLoginPage({
             <button
               id="google-signin-button"
               type="submit"
-              className="w-full py-3.5 bg-[#F8F4EC] hover:bg-white text-[#1E1510] font-bold rounded-xl shadow-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] flex items-center justify-center gap-3 text-xs cursor-pointer"
+              className="w-full py-3.5 bg-heritage-cream hover:bg-white text-heritage-wood font-bold rounded-xl shadow-xl transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.97] flex items-center justify-center gap-3 text-xs cursor-pointer"
             >
               <svg className="w-5 h-5" viewBox="0 0 48 48" aria-hidden="true">
                 <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
@@ -111,8 +111,8 @@ export default async function AdminLoginPage({
           </form>
         </div>
 
-        <div className="pt-4 border-t border-[#3E2C22] text-center text-[11px] text-[#C5B8A8] flex items-center justify-center gap-1.5 relative z-10">
-          <ShieldCheck className="w-4 h-4 text-[#2E7D32]" />
+        <div className="pt-4 border-t border-heritage-border text-center text-[11px] text-heritage-tan flex items-center justify-center gap-1.5 relative z-10">
+          <ShieldCheck className="w-4 h-4 text-heritage-forest" />
           <span>Sistem Manajemen Resmi Celaket Malang</span>
         </div>
       </div>

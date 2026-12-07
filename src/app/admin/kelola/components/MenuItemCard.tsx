@@ -12,8 +12,8 @@ interface MenuItemCardProps {
 
 // Badge warna per kategori
 const CATEGORY_BADGE: Record<string, { label: string; color: string }> = {
-  pusaka:       { label: 'Pusaka 1935', color: 'bg-[#D49B42]/20 text-[#D49B42] border-[#D49B42]/40' },
-  paling_laris: { label: 'Paling Laris', color: 'bg-[#2E7D32]/20 text-[#2E7D32] border-[#2E7D32]/40' },
+  pusaka:       { label: 'Pusaka 1935', color: 'bg-heritage-amber/20 text-heritage-amber border-heritage-amber/40' },
+  paling_laris: { label: 'Paling Laris', color: 'bg-heritage-forest/20 text-heritage-forest border-heritage-forest/40' },
   paket_campur: { label: 'Paket Campur', color: 'bg-blue-900/30 text-blue-300 border-blue-700/40' },
   besek:        { label: 'Hampers Besek', color: 'bg-purple-900/30 text-purple-300 border-purple-700/40' },
 };
@@ -26,10 +26,10 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
   onDeleteClick,
 }) => {
   const [imgSrc, setImgSrc] = useState(item.image || FALLBACK_IMAGE);
-  const badge = CATEGORY_BADGE[item.category] ?? { label: item.category, color: 'bg-[#3E2C22] text-[#C5B8A8] border-[#3E2C22]' };
+  const badge = CATEGORY_BADGE[item.category] ?? { label: item.category, color: 'bg-heritage-border text-heritage-tan border-heritage-border' };
 
   return (
-    <div className="bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 rounded-2xl overflow-hidden flex flex-col transition-all duration-200 ease-out group shadow-lg hover:shadow-[#D49B42]/10 hover:shadow-xl hover:-translate-y-0.5 animate-slide-up">
+    <div className="bg-heritage-wood border border-heritage-border hover:border-amber-500/40 rounded-2xl overflow-hidden flex flex-col transition-all duration-200 ease-out group shadow-lg hover:shadow-heritage-amber/10 hover:shadow-xl hover:-translate-y-0.5 animate-slide-up">
 
       {/* Foto Menu — full width, square crop */}
       <div className="relative w-full aspect-square overflow-hidden bg-[#241913]">
@@ -41,12 +41,12 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
         />
 
         {/* Overlay gradient bawah */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1E1510]/90 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-heritage-wood/90 via-transparent to-transparent" />
 
         {/* Badge status tersedia */}
         <div className="absolute top-2 right-2">
           {item.isAvailable ? (
-            <span className="flex items-center gap-1 px-2 py-0.5 bg-[#2E7D32]/90 text-white text-[10px] font-bold rounded-full backdrop-blur-sm">
+            <span className="flex items-center gap-1 px-2 py-0.5 bg-heritage-forest/90 text-white text-[10px] font-bold rounded-full backdrop-blur-sm">
               <CheckCircle className="w-3 h-3" /> Tersedia
             </span>
           ) : (
@@ -58,7 +58,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
 
         {/* Harga di atas foto (overlay bawah) */}
         <div className="absolute bottom-2 left-2 right-2">
-          <p className="text-base font-extrabold text-[#D49B42] drop-shadow-lg">
+          <p className="text-base font-extrabold text-heritage-amber drop-shadow-lg">
             Rp {item.price.toLocaleString('id-ID')}
           </p>
         </div>
@@ -69,7 +69,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
 
         {/* Nama + badge kategori */}
         <div>
-          <h3 className="font-extrabold text-[#F8F4EC] text-sm leading-tight group-hover:text-[#D49B42] transition-colors line-clamp-1">
+          <h3 className="font-extrabold text-heritage-cream text-sm leading-tight group-hover:text-heritage-amber transition-colors line-clamp-1">
             {item.name}
           </h3>
           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
@@ -77,8 +77,8 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
               {badge.label}
             </span>
             {item.rating > 0 && (
-              <span className="flex items-center gap-0.5 text-[10px] text-[#D49B42]">
-                <Star className="w-3 h-3 fill-[#D49B42]" />
+              <span className="flex items-center gap-0.5 text-[10px] text-heritage-amber">
+                <Star className="w-3 h-3 fill-heritage-amber" />
                 {typeof item.rating === 'number' ? item.rating.toFixed(1) : item.rating}
               </span>
             )}
@@ -87,22 +87,22 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
 
         {/* Deskripsi singkat */}
         {item.description && (
-          <p className="text-[11px] text-[#C5B8A8] leading-relaxed line-clamp-2">
+          <p className="text-[11px] text-heritage-tan leading-relaxed line-clamp-2">
             {item.description}
           </p>
         )}
 
         {/* Stok */}
-        <div className="flex items-center gap-1 text-[10px] text-[#C5B8A8]">
-          <Package className="w-3 h-3 text-[#2E7D32]" />
-          Stok: <span className="font-bold text-[#F8F4EC]">{item.stockRemaining}</span>
+        <div className="flex items-center gap-1 text-[10px] text-heritage-tan">
+          <Package className="w-3 h-3 text-heritage-forest" />
+          Stok: <span className="font-bold text-heritage-cream">{item.stockRemaining}</span>
         </div>
 
         {/* Tombol aksi */}
-        <div className="flex items-center gap-2 pt-2 border-t border-[#3E2C22] mt-auto">
+        <div className="flex items-center gap-2 pt-2 border-t border-heritage-border mt-auto">
           <button
             onClick={() => onEditClick(item)}
-            className="flex-1 py-1.5 bg-[#241913] border border-[#3E2C22] hover:border-amber-500/50 text-[#D49B42] font-bold rounded-xl flex items-center justify-center gap-1 text-[11px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] cursor-pointer"
+            className="flex-1 py-1.5 bg-[#241913] border border-heritage-border hover:border-amber-500/50 text-heritage-amber font-bold rounded-xl flex items-center justify-center gap-1 text-[11px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] cursor-pointer"
           >
             <Edit2 className="w-3 h-3" /> Edit
           </button>
