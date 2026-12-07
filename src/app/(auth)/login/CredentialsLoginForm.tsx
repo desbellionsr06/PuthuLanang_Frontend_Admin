@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { User, Lock, Eye, EyeOff, LogIn, Loader2, AlertTriangle } from 'lucide-react';
+import { clearCachedManagerJwt } from '@/lib/adminApi';
 
 interface CredentialsLoginFormProps {
   redirectTo: string;
@@ -26,6 +27,7 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
     }
 
     setIsLoading(true);
+    clearCachedManagerJwt();
     try {
       const result = await signIn('credentials', {
         username: cleanUsername,
@@ -64,7 +66,7 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
           htmlFor="admin-username"
           className="block text-[11px] font-bold uppercase tracking-wider text-[#C5B8A8]"
         >
-          Username
+          Username / Email / No. WA Admin
         </label>
         <div className="relative group">
           <User className="w-4 h-4 text-[#C5B8A8]/70 group-focus-within:text-[#D49B42] transition-colors duration-200 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -77,7 +79,7 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
             disabled={isLoading}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="Masukkan username admin"
+            placeholder="Masukkan username, email, atau nomor WA admin"
             className="w-full bg-[#1E1510] border border-[#3E2C22] hover:border-[#543E31] focus:border-[#D49B42] focus:ring-2 focus:ring-[#D49B42]/30 rounded-xl py-3 pl-10 pr-3.5 text-xs font-medium text-[#F8F4EC] placeholder:text-[#C5B8A8]/45 focus:outline-none transition-all duration-200 disabled:opacity-60"
           />
         </div>

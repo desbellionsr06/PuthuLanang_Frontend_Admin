@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Flame, Phone, Lock, User, ArrowRight, ShieldCheck } from 'lucide-react';
+import { BACKEND_URL } from '@/lib/config';
 
 interface MobileAuthProps {
   onSuccess: (userData: { name: string; phone: string }) => void;
@@ -9,13 +10,13 @@ interface MobileAuthProps {
 
 export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
   const [tab, setTab] = useState<'login' | 'register'>('login');
-  const [phone, setPhone] = useState('081234567890');
-  const [password, setPassword] = useState('123456');
-  const [name, setName] = useState('Budi Santoso');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -24,20 +25,42 @@ export const MobileAuth: React.FC<MobileAuthProps> = ({ onSuccess }) => {
       return;
     }
 
-    if (phone.length < 9) {
+    if (phone.trim().length < 9) {
       setErrorMsg('Nomor WhatsApp tidak valid (minimal 9 digit).');
       return;
     }
 
     setLoading(true);
+    try {
+      const endpoint =
+        tab === 'login'
+          ? `${BACKEND_URL}/api/auth/user-login`
+          : `${BACKEND_URL}/api/auth/user-register`;
+      const payload =
+        tab === 'login'
+          ? { no_whatsapp: phone.trim(), password }
+          : { nama: name.trim(), no_whatsapp: phone.trim(), password };
 
-    setTimeout(() => {
-      onSuccess({
-        name: tab === 'register' ? name : 'Budi Santoso',
-        phone
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
       });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(json.message || json.error || 'Autentikasi gagal.');
+        return;
+      }
+
+      onSuccess({
+        name: String(json.data?.nama || name.trim() || 'Pelanggan'),
+        phone: String(json.data?.no_whatsapp || phone.trim()),
+      });
+    } catch {
+      setErrorMsg('Gagal terhubung ke server backend.');
+    } finally {
       setLoading(false);
-    }, 500);
+    }
   };
 
   return (

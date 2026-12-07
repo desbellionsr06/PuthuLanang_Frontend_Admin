@@ -16,6 +16,27 @@
 import NextAuth from 'next-auth';
 import Google from 'next-auth/providers/google';
 import Credentials from 'next-auth/providers/credentials';
+import { BACKEND_URL } from '@/lib/config';
+
+const ADMIN_ROLES = new Set(['owner', 'cashier', 'manager']);
+
+interface BackendLoginResponse {
+  data?: {
+    id?: number;
+    nama?: string;
+    no_whatsapp?: string;
+    role?: string;
+    jwt_token?: string;
+  };
+}
+
+interface AdminAuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role?: string;
+  backendJwt?: string;
+}
 
 // Daftar email yang boleh masuk ke panel admin (whitelist dari env).
 // Mendukung banyak email dipisah koma (atau titik koma / baris baru),
@@ -51,6 +72,43 @@ function getManualAdminConfig() {
   return { username, password, email, name };
 }
 
+async function loginViaBackendAdmin(
+  identifier: string,
+  password: string
+): Promise<AdminAuthUser | null> {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/auth/user-login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        no_whatsapp: identifier,
+        password,
+      }),
+      cache: 'no-store',
+    });
+
+    if (!res.ok) return null;
+
+    const json = (await res.json().catch(() => ({}))) as BackendLoginResponse;
+    const account = json.data;
+    const role = (account?.role || '').toLowerCase();
+
+    if (!account?.jwt_token || !ADMIN_ROLES.has(role)) {
+      return null;
+    }
+
+    return {
+      id: String(account.id ?? identifier),
+      name: account.nama || 'Admin Puthu Lanang',
+      email: account.no_whatsapp || identifier,
+      role,
+      backendJwt: account.jwt_token,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // AUTH_GOOGLE_ID & AUTH_GOOGLE_SECRET dibaca otomatis dari env
   providers: [
@@ -63,15 +121,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
-        const inputUsername = typeof credentials?.username === 'string' ? credentials.username.trim() : '';
-        const inputPassword = typeof credentials?.password === 'string' ? credentials.password : '';
+        const inputUsername =
+          typeof credentials?.username === 'string' ? credentials.username.trim() : '';
+        const inputPassword =
+          typeof credentials?.password === 'string' ? credentials.password : '';
 
         if (!inputUsername || !inputPassword) {
           return null;
         }
 
+        // 1. Prioritaskan autentikasi langsung ke backend Express Railway (khusus role admin/owner/cashier/manager)
+        const backendAdmin = await loginViaBackendAdmin(inputUsername, inputPassword);
+        if (backendAdmin) {
+          return backendAdmin;
+        }
+
+        // 2. Fallback kredensial manual admin dari env (akan ditukar JWT via /api/auth/manager-token)
         const cfg = getManualAdminConfig();
-        const usernameOk = timingSafeEqualStr(inputUsername.toLowerCase(), cfg.username.toLowerCase());
+        const usernameOk = timingSafeEqualStr(
+          inputUsername.toLowerCase(),
+          cfg.username.toLowerCase()
+        );
         const passwordOk = timingSafeEqualStr(inputPassword, cfg.password);
 
         if (!usernameOk || !passwordOk) {
@@ -82,6 +152,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           id: 'admin-credentials',
           name: cfg.name,
           email: cfg.email,
+          role: 'owner',
         };
       },
     }),
@@ -113,6 +184,31 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         );
       }
       return allowed;
+    },
+    jwt({ token, user }) {
+      if (user) {
+        const adminUser = user as AdminAuthUser;
+        if (adminUser.role) {
+          token.role = adminUser.role;
+        }
+        if (adminUser.backendJwt) {
+          token.backendJwt = adminUser.backendJwt;
+        }
+      }
+      return token;
+    },
+    session({ session, token }) {
+      const extendedSession = session as typeof session & {
+        role?: string;
+        backendJwt?: string;
+      };
+      if (typeof token.role === 'string') {
+        extendedSession.role = token.role;
+      }
+      if (typeof token.backendJwt === 'string') {
+        extendedSession.backendJwt = token.backendJwt;
+      }
+      return extendedSession;
     },
   },
 });

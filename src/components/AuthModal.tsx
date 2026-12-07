@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useStore } from '@/store/useStore';
+import { BACKEND_URL } from '@/lib/config';
 import { X, Lock, Phone, User as UserIcon, ArrowRight, Flame } from 'lucide-react';
 
 export const AuthModal: React.FC = () => {
@@ -20,8 +21,14 @@ export const AuthModal: React.FC = () => {
     setLoading(true);
     setErrorMsg('');
 
-    const endpoint = authModalTab === 'login' ? '/api/auth/login' : '/api/auth/register';
-    const payload = authModalTab === 'login' ? { phone, password } : { name, phone, password };
+    const endpoint =
+      authModalTab === 'login'
+        ? `${BACKEND_URL}/api/auth/user-login`
+        : `${BACKEND_URL}/api/auth/user-register`;
+    const payload =
+      authModalTab === 'login'
+        ? { no_whatsapp: phone.trim(), password }
+        : { nama: name.trim(), no_whatsapp: phone.trim(), password };
 
     try {
       const res = await fetch(endpoint, {
@@ -30,16 +37,26 @@ export const AuthModal: React.FC = () => {
         body: JSON.stringify(payload)
       });
 
-      const data = await res.json();
+      const json = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        setErrorMsg(data.error || 'Terjadi kesalahan');
+        setErrorMsg(json.message || json.error || 'Terjadi kesalahan');
         setLoading(false);
         return;
       }
 
-      setUser(data.user, data.token);
-      addToast(data.message || 'Berhasil masuk ke akun!', 'success');
+      const account = json.data;
+      if (account) {
+        setUser(
+          {
+            id: String(account.id ?? ''),
+            name: String(account.nama ?? name),
+            phone: String(account.no_whatsapp ?? phone),
+          },
+          String(account.jwt_token ?? account.token ?? '')
+        );
+      }
+      addToast(json.message || 'Berhasil masuk ke akun!', 'success');
       setAuthModal(false);
     } catch {
       setErrorMsg('Gagal terhubung ke server. Coba lagi.');
