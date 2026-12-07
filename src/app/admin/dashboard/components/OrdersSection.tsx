@@ -9,15 +9,19 @@ interface OrdersSectionProps {
   orders: AdminOrderModel[];
   statusFilter: string;
   setStatusFilter: (status: string) => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
   isLoading: boolean;
   onStatusChange: (orderId: string, newStatus: OrderStatus, estimatedMinutes?: number) => void;
 }
 
-// Section: filter status + tabel pesanan
+// Section: filter status + pencarian + tabel pesanan
 export const OrdersSection: React.FC<OrdersSectionProps> = ({
   orders,
   statusFilter,
   setStatusFilter,
+  searchQuery,
+  setSearchQuery,
   isLoading,
   onStatusChange,
 }) => {
@@ -26,6 +30,8 @@ export const OrdersSection: React.FC<OrdersSectionProps> = ({
       <OrderFilterBar
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
       />
       {isLoading ? (
         <div className="rounded-2xl border border-[#3E2C22] overflow-hidden">

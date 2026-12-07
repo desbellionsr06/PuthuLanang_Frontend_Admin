@@ -170,37 +170,9 @@ export const MENU_ITEMS: MenuItem[] = [
   }
 ];
 
-// Initial Mock Data
-export const users: User[] = [
-  {
-    id: 'user-demo-01',
-    name: 'Budi Santoso',
-    phone: '081234567890',
-    passwordHash: 'password123',
-    createdAt: new Date().toISOString()
-  }
-];
+// Data user dan pesanan sepenuhnya bersumber dari Backend MySQL Railway (/api/admin/users & /api/admin/orders).
+export const users: User[] = [];
 
-export const orders: Order[] = [
-  {
-    id: 'ORD-93501',
-    userId: 'user-demo-01',
-    customerName: 'Budi Santoso',
-    customerPhone: '081234567890',
-    items: [
-      { menuId: 'paket-campur-05', name: 'Paket Campur', quantity: 2, price: 20000, notes: 'Ekstra juruh aren' },
-      { menuId: 'puthu-01', name: 'Puthu', quantity: 1, price: 18000 }
-    ],
-    totalPrice: 58000,
-    pickupType: 'SCHEDULED_PICKUP',
-    pickupDate: '2026-09-30',
-    pickupTimeSlot: '18:00 - 18:30 WIB',
-    paymentMethod: 'QRIS',
-    paymentStatus: 'PAID',
-    kitchenStatus: 'STEAMING_BAMBOO',
-    qrCodeToken: 'PUTHU-CELAKET-93501-VERIFIED',
-    createdAt: new Date().toISOString()
-  }
-];
+export const orders: Order[] = [];
 
 export const customEventOrders: CustomEventOrder[] = [];

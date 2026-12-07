@@ -128,7 +128,7 @@ export const useStore = create<AppStore>((set, get) => ({
   setPickupSlot: (date, timeSlot) => set({ selectedDate: date, selectedTimeSlot: timeSlot }),
 
   // Ticket
-  activeTicketId: 'ORD-93501',
+  activeTicketId: null,
   setActiveTicketId: (ticketId) => set({ activeTicketId: ticketId }),
 
   // Filter & Search

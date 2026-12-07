@@ -23,6 +23,8 @@ export default function DashboardPage() {
     filteredOrders,
     statusFilter,
     setStatusFilter,
+    searchQuery,
+    setSearchQuery,
     isLoading,
     isRefreshing,
     error,
@@ -58,6 +60,8 @@ export default function DashboardPage() {
         orders={filteredOrders}
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
         isLoading={isLoading}
         onStatusChange={handleStatusChange}
       />

@@ -1,13 +1,41 @@
 'use client';
 
 import React, { useState } from 'react';
-import { AdminOrderModel, OrderStatus } from '@/types';
-import { Clock, ChevronRight, ChevronLeft, ChevronUp, Check, X } from 'lucide-react';
+import { AdminOrderModel, ORDER_STATUS_LIST, OrderStatus } from '@/types';
+import {
+  Clock,
+  ChevronRight,
+  ChevronLeft,
+  ChevronUp,
+  Check,
+  X,
+  Wallet,
+  Phone,
+} from 'lucide-react';
 
 interface OrderTableProps {
   orders: AdminOrderModel[];
   statusFilter: string;
   onStatusChange: (orderId: string, newStatus: OrderStatus, estimatedMinutes?: number) => void;
+}
+
+export function getOrderStatusBadgeStyle(status: string): string {
+  switch (status) {
+    case 'Menunggu Pembayaran':
+      return 'bg-orange-900/35 border border-orange-500/50 text-orange-300';
+    case 'Baru':
+      return 'bg-[#D49B42]/20 border border-[#D49B42]/50 text-[#D49B42]';
+    case 'Diproses':
+      return 'bg-blue-900/30 border border-blue-700/50 text-blue-300';
+    case 'Sedang Dikukus':
+      return 'bg-amber-900/30 border border-amber-500/50 text-amber-200';
+    case 'Selesai':
+      return 'bg-[#2E7D32]/20 border border-[#2E7D32]/50 text-emerald-300';
+    case 'Dibatalkan':
+      return 'bg-red-900/30 border border-red-700/50 text-red-300';
+    default:
+      return 'bg-[#1E1510] border border-[#3E2C22] text-[#C5B8A8]';
+  }
 }
 
 export const OrderTable: React.FC<OrderTableProps> = ({
@@ -20,42 +48,29 @@ export const OrderTable: React.FC<OrderTableProps> = ({
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 10;
 
-  // State modal cepat estimasi waktu pengerjaan
+  // State modal cepat estimasi waktu pengerjaan (mendukung 'Diproses' & 'Sedang Dikukus')
   const [estimatingOrder, setEstimatingOrder] = useState<AdminOrderModel | null>(null);
+  const [targetEstimateStatus, setTargetEstimateStatus] = useState<OrderStatus>('Diproses');
   const [selectedMinutes, setSelectedMinutes] = useState<number>(15);
   const [customMinutesInput, setCustomMinutesInput] = useState<string>('15');
 
   const presetTimes = [10, 15, 20, 30];
 
-  const getStatusBadgeStyle = (status: OrderStatus) => {
-    switch (status) {
-      case 'Baru':
-        return 'bg-[#D49B42]/20 border border-[#D49B42]/50 text-[#D49B42]';
-      case 'Diproses':
-        return 'bg-blue-900/30 border border-blue-700/50 text-blue-300';
-      case 'Selesai':
-        return 'bg-[#2E7D32]/20 border border-[#2E7D32]/50 text-[#2E7D32]';
-      case 'Dibatalkan':
-        return 'bg-red-900/30 border border-red-700/50 text-red-300';
-      default:
-        return 'bg-[#1E1510] border border-[#3E2C22] text-[#C5B8A8]';
-    }
-  };
-
-  // Batasi tampilan: 5 pesanan terbaru jika belum expand, atau pagination jika expand
   const totalOrders = orders.length;
   const totalPages = Math.ceil(totalOrders / pageSize) || 1;
+  const safePage = Math.min(currentPage, totalPages);
 
   const displayedOrders = showAll
-    ? orders.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+    ? orders.slice((safePage - 1) * pageSize, safePage * pageSize)
     : orders.slice(0, 5);
 
   const handleSelectChange = (order: AdminOrderModel, newStatus: OrderStatus) => {
-    if (newStatus === 'Diproses') {
-      // Buka dialog konfirmasi estimasi waktu
-      const initialMinutes = order.estimated_minutes && order.estimated_minutes > 0 ? order.estimated_minutes : 15;
+    if (newStatus === 'Diproses' || newStatus === 'Sedang Dikukus') {
+      const initialMinutes =
+        order.estimated_minutes && order.estimated_minutes > 0 ? order.estimated_minutes : 15;
       setSelectedMinutes(initialMinutes);
       setCustomMinutesInput(String(initialMinutes));
+      setTargetEstimateStatus(newStatus);
       setEstimatingOrder(order);
     } else {
       onStatusChange(order.id, newStatus);
@@ -64,14 +79,15 @@ export const OrderTable: React.FC<OrderTableProps> = ({
 
   const handleConfirmEstimatedTime = () => {
     if (!estimatingOrder) return;
-    const finalMinutes = Number(customMinutesInput) > 0 ? Number(customMinutesInput) : selectedMinutes;
-    onStatusChange(estimatingOrder.id, 'Diproses', finalMinutes);
+    const finalMinutes =
+      Number(customMinutesInput) > 0 ? Number(customMinutesInput) : selectedMinutes;
+    onStatusChange(estimatingOrder.id, targetEstimateStatus, finalMinutes);
     setEstimatingOrder(null);
   };
 
   const handleProcessWithoutEstimate = () => {
     if (!estimatingOrder) return;
-    onStatusChange(estimatingOrder.id, 'Diproses');
+    onStatusChange(estimatingOrder.id, targetEstimateStatus);
     setEstimatingOrder(null);
   };
 
@@ -108,15 +124,15 @@ export const OrderTable: React.FC<OrderTableProps> = ({
 
       {/* Tabel Data Pesanan */}
       <div className="overflow-x-auto rounded-2xl border border-[#3E2C22] shadow-inner max-w-full">
-        <table className="w-full text-left text-xs min-w-[640px]">
+        <table className="w-full text-left text-xs min-w-[760px]">
           <thead className="bg-[#1E1510] text-[#C5B8A8] uppercase tracking-wider font-bold border-b border-[#3E2C22]">
             <tr>
-              <th className="p-3.5 sm:p-4">ID Pesanan</th>
-              <th className="p-3.5 sm:p-4">Nama Pelanggan</th>
+              <th className="p-3.5 sm:p-4">ID &amp; Antrean</th>
+              <th className="p-3.5 sm:p-4">Pelanggan</th>
               <th className="p-3.5 sm:p-4">Menu yang Dipesan</th>
-              <th className="p-3.5 sm:p-4">Metode Ambil</th>
-              <th className="p-3.5 sm:p-4">Total Bayar</th>
-              <th className="p-3.5 sm:p-4">Status & Estimasi</th>
+              <th className="p-3.5 sm:p-4">Jadwal Ambil</th>
+              <th className="p-3.5 sm:p-4">Total &amp; Pembayaran</th>
+              <th className="p-3.5 sm:p-4">Status &amp; Estimasi</th>
               <th className="p-3.5 sm:p-4 text-center">Aksi Status</th>
             </tr>
           </thead>
@@ -130,48 +146,89 @@ export const OrderTable: React.FC<OrderTableProps> = ({
             ) : (
               displayedOrders.map((o, index) => {
                 const uniqueKey = o.id ? `${o.id}-${index}` : `order-${index}`;
+                const isEstimatable = o.status === 'Diproses' || o.status === 'Sedang Dikukus';
+                const payMethod = (o.paymentMethod || 'cash').toUpperCase();
+                const payStatus = (o.paymentStatus || 'pending').toLowerCase();
+
                 return (
                   <tr key={uniqueKey} className="hover:bg-white/[0.04] transition-colors duration-150">
-                    <td className="p-3.5 sm:p-4 font-mono font-extrabold text-[#D49B42] whitespace-nowrap">
-                      {o.id}
+                    <td className="p-3.5 sm:p-4 whitespace-nowrap">
+                      <span className="font-mono font-extrabold text-[#D49B42] block">{o.id}</span>
+                      {o.antrean != null && (
+                        <span className="text-[10px] text-[#C5B8A8]">Antrean #{o.antrean}</span>
+                      )}
                     </td>
-                    <td className="p-3.5 sm:p-4 font-bold">{o.customerName}</td>
-                    <td className="p-3.5 sm:p-4 text-[#C5B8A8] max-w-xs truncate">{o.itemsSummary}</td>
+                    <td className="p-3.5 sm:p-4">
+                      <p className="font-bold text-[#F8F4EC]">{o.customerName}</p>
+                      {o.customerPhone && (
+                        <p className="text-[10px] text-[#C5B8A8] flex items-center gap-1 mt-0.5">
+                          <Phone className="w-2.5 h-2.5 text-[#2E7D32]" />
+                          <span>{o.customerPhone}</span>
+                        </p>
+                      )}
+                    </td>
+                    <td className="p-3.5 sm:p-4 text-[#C5B8A8] max-w-xs">
+                      <p className="truncate" title={o.itemsSummary}>
+                        {o.itemsSummary}
+                      </p>
+                      {o.notes && (
+                        <p className="text-[10px] text-[#D49B42]/80 truncate mt-0.5" title={o.notes}>
+                          Catatan: {o.notes}
+                        </p>
+                      )}
+                    </td>
                     <td className="p-3.5 sm:p-4">
                       <span className="font-semibold whitespace-nowrap">
                         {o.pickupMethod === 'SCHEDULED_PICKUP' ? 'Jadwal Jam' : 'Pickup Sekarang'}
                       </span>
                       <p className="text-[10px] text-[#D49B42]">{o.pickupTime}</p>
+                      <p className="text-[10px] text-[#C5B8A8]/70">{o.date}</p>
                     </td>
-                    <td className="p-3.5 sm:p-4 font-extrabold whitespace-nowrap">
-                      Rp {o.totalPrice.toLocaleString('id-ID')}
+                    <td className="p-3.5 sm:p-4 whitespace-nowrap">
+                      <p className="font-extrabold">Rp {o.totalPrice.toLocaleString('id-ID')}</p>
+                      <span
+                        className={`mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                          payStatus === 'settlement' || payStatus === 'paid'
+                            ? 'bg-[#2E7D32]/20 border-[#2E7D32]/40 text-emerald-300'
+                            : 'bg-[#1E1510] border-[#3E2C22] text-[#C5B8A8]'
+                        }`}
+                      >
+                        <Wallet className="w-2.5 h-2.5" />
+                        <span>
+                          {payMethod} • {payStatus}
+                        </span>
+                      </span>
                     </td>
                     <td className="p-3.5 sm:p-4 whitespace-nowrap">
                       <div className="flex flex-col items-start gap-1">
                         <span
-                          className={`px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors duration-300 ${getStatusBadgeStyle(
+                          className={`px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors duration-300 ${getOrderStatusBadgeStyle(
                             o.status
                           )}`}
                         >
+                          {o.status === 'Menunggu Pembayaran' && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                          )}
                           {o.status === 'Baru' && (
                             <span className="w-1.5 h-1.5 rounded-full bg-[#D49B42] animate-pulse" />
                           )}
-                          {o.status === 'Diproses' && (
+                          {isEstimatable && (
                             <>
                               <span className="w-1.5 h-1.5 rounded-full bg-blue-300 animate-pulse" />
-                              <Clock className="w-3 h-3 text-blue-300 animate-spin" />
+                              <Clock className="w-3 h-3 text-blue-300" />
                             </>
                           )}
-                          {o.status === 'Diproses' && o.estimated_minutes
-                            ? `Diproses • Est. ${o.estimated_minutes} mnt`
+                          {isEstimatable && o.estimated_minutes
+                            ? `${o.status} • Est. ${o.estimated_minutes} mnt`
                             : o.status}
                         </span>
-                        {o.status === 'Diproses' && (
+                        {isEstimatable && (
                           <button
                             type="button"
                             onClick={() => {
                               setSelectedMinutes(o.estimated_minutes || 15);
                               setCustomMinutesInput(String(o.estimated_minutes || 15));
+                              setTargetEstimateStatus(o.status);
                               setEstimatingOrder(o);
                             }}
                             className="text-[10px] text-blue-400 hover:text-blue-300 hover:underline cursor-pointer transition-colors"
@@ -187,10 +244,11 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                         onChange={(e) => handleSelectChange(o, e.target.value as OrderStatus)}
                         className="bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/50 text-xs font-bold text-[#F8F4EC] rounded-xl p-1.5 focus:outline-none focus:border-[#D49B42] focus:ring-2 focus:ring-[#D49B42]/25 transition-all duration-200 cursor-pointer"
                       >
-                        <option value="Baru">Baru</option>
-                        <option value="Diproses">Diproses</option>
-                        <option value="Selesai">Selesai</option>
-                        <option value="Dibatalkan">Dibatalkan</option>
+                        {ORDER_STATUS_LIST.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
                       </select>
                     </td>
                   </tr>
@@ -205,13 +263,13 @@ export const OrderTable: React.FC<OrderTableProps> = ({
       {showAll && totalPages > 1 && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 px-2">
           <p className="text-xs text-[#C5B8A8]">
-            Halaman <span className="font-bold text-[#F8F4EC]">{currentPage}</span> dari{' '}
+            Halaman <span className="font-bold text-[#F8F4EC]">{safePage}</span> dari{' '}
             <span className="font-bold text-[#F8F4EC]">{totalPages}</span>
           </p>
           <div className="flex items-center gap-2">
             <button
               type="button"
-              disabled={currentPage <= 1}
+              disabled={safePage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               className="px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-[#C5B8A8] hover:text-[#F8F4EC] rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
@@ -220,7 +278,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
             </button>
             <button
               type="button"
-              disabled={currentPage >= totalPages}
+              disabled={safePage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               className="px-3 py-1.5 bg-[#1E1510] border border-[#3E2C22] hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-[#C5B8A8] hover:text-[#F8F4EC] rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
@@ -231,7 +289,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
         </div>
       )}
 
-      {/* Modal / Dialog Pemilihan Estimasi Waktu Proses (Requirement 4) */}
+      {/* Modal / Dialog Pemilihan Estimasi Waktu Proses */}
       {estimatingOrder && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
           <div className="bg-[#2A1D16] border border-[#3E2C22] rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 relative animate-modal-pop">
@@ -242,7 +300,9 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold text-[#F8F4EC]">Estimasi Waktu Proses</h3>
-                  <p className="text-[10px] text-[#D49B42] font-mono">Pesanan #{estimatingOrder.id}</p>
+                  <p className="text-[10px] text-[#D49B42] font-mono">
+                    Pesanan #{estimatingOrder.id} → {targetEstimateStatus}
+                  </p>
                 </div>
               </div>
               <button
@@ -259,10 +319,10 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                 Pilih atau masukkan estimasi waktu kukus / penyiapan pesanan pelanggan:
               </p>
 
-              {/* Pilihan Cepat / Preset Menit */}
               <div className="grid grid-cols-4 gap-2">
                 {presetTimes.map((mins) => {
-                  const isSelected = selectedMinutes === mins && customMinutesInput === String(mins);
+                  const isSelected =
+                    selectedMinutes === mins && customMinutesInput === String(mins);
                   return (
                     <button
                       key={mins}
@@ -283,7 +343,6 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                 })}
               </div>
 
-              {/* Input Custom Angka (Hanya Digit) */}
               <div className="space-y-1 pt-1">
                 <label className="block text-[11px] font-semibold text-[#C5B8A8] uppercase tracking-wider">
                   Atau Input Manual (Menit)
@@ -314,7 +373,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                 className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
-                <span>Terapkan & Proses Pesanan</span>
+                <span>Terapkan &amp; Ubah ke {targetEstimateStatus}</span>
               </button>
               <div className="flex gap-2">
                 <button
