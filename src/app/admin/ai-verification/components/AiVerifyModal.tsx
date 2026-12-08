@@ -27,8 +27,8 @@ export const AiVerifyModal: React.FC<AiVerifyModalProps> = ({
   if (!log) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-[#241913] border border-heritage-border rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-modal-pop">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn" onKeyDown={(event) => { if (event.key === 'Escape') onClose(); }}>
+      <div role="dialog" aria-modal="true" aria-labelledby="ai-verify-dialog-title" className="bg-[#241913] border border-heritage-border rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-modal-pop">
         {/* Header */}
         <div className="p-5 bg-heritage-card border-b border-heritage-border flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -36,7 +36,7 @@ export const AiVerifyModal: React.FC<AiVerifyModalProps> = ({
               <ShieldCheck className="w-5 h-5 text-heritage-forest" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-sm sm:text-base font-extrabold text-heritage-cream truncate">
+              <h3 id="ai-verify-dialog-title" className="text-sm sm:text-base font-extrabold text-heritage-cream truncate">
                 Verifikasi Output AI #{log.id}
               </h3>
               <p className="text-[11px] text-heritage-tan truncate">
@@ -46,6 +46,7 @@ export const AiVerifyModal: React.FC<AiVerifyModalProps> = ({
           </div>
           <button
             onClick={onClose}
+            autoFocus
             className="p-2 rounded-xl text-heritage-tan hover:text-white hover:bg-heritage-border transition-colors"
             aria-label="Tutup Modal"
           >
@@ -88,9 +89,13 @@ export const AiVerifyModal: React.FC<AiVerifyModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               maxLength={300}
+              aria-describedby="verification-notes-count"
               placeholder="Contoh: Antrean aktual sekitar 10 menit, silakan menuju gerai Celaket."
               className="w-full bg-heritage-dark border border-heritage-border rounded-xl p-3 text-xs text-heritage-cream focus:outline-none focus:border-heritage-amber"
             />
+            <p id="verification-notes-count" className="text-right text-[10px] text-heritage-tan" aria-live="polite">
+              {notes.length}/300 karakter
+            </p>
           </div>
         </div>
 
