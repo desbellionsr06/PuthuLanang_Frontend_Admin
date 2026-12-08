@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Utensils, Flame, Search, X, Filter } from 'lucide-react';
+import { Utensils, Flame, Search, X, Filter, ArrowUpDown } from 'lucide-react';
 import { MenuItemModel } from '@/types';
 import { MenuItemCard } from './MenuItemCard';
 
@@ -21,12 +21,19 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [sortOrder, setSortOrder] = useState<'default' | 'name' | 'price-asc' | 'price-desc'>('default');
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase('id-ID');
   const filteredMenu = menuList.filter((item) =>
     (selectedCategory === 'all' || item.category === selectedCategory) &&
     [item.name, item.description, item.category]
       .some((value) => value?.toLocaleLowerCase('id-ID').includes(normalizedQuery))
   );
+  const sortedMenu = [...filteredMenu].sort((a, b) => {
+    if (sortOrder === 'name') return a.name.localeCompare(b.name, 'id-ID');
+    if (sortOrder === 'price-asc') return a.price - b.price;
+    if (sortOrder === 'price-desc') return b.price - a.price;
+    return 0;
+  });
 
   return (
     <div className="lg:col-span-7 space-y-4">
@@ -35,7 +42,8 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
           <h2 className="text-sm sm:text-base font-bold text-heritage-cream flex items-center gap-2">
             <Flame className="w-4 h-4 text-heritage-amber" /> Daftar Menu Aktif
           </h2>
-          <div role="search" className="relative w-full sm:max-w-xs">
+          <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <div role="search" className="relative w-full sm:w-52">
             <Search aria-hidden="true" className="w-4 h-4 text-heritage-tan/70 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
@@ -67,6 +75,22 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
               <option value="besek">Hampers Besek</option>
             </select>
           </label>
+          <label className="flex items-center gap-2 w-full sm:w-auto">
+            <ArrowUpDown aria-hidden="true" className="w-4 h-4 text-heritage-tan shrink-0" />
+            <span className="sr-only">Urutkan menu</span>
+            <select
+              value={sortOrder}
+              onChange={(event) => setSortOrder(event.target.value as typeof sortOrder)}
+              aria-label="Urutkan menu"
+              className="w-full sm:w-auto bg-heritage-wood border border-heritage-border focus:border-heritage-amber focus:ring-2 focus:ring-heritage-amber/25 rounded-xl py-2 px-3 text-xs text-heritage-cream focus:outline-none"
+            >
+              <option value="default">Urutan bawaan</option>
+              <option value="name">Nama (A–Z)</option>
+              <option value="price-asc">Harga terendah</option>
+              <option value="price-desc">Harga tertinggi</option>
+            </select>
+          </label>
+          </div>
         </div>
 
         {isLoading ? (
@@ -93,7 +117,7 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            {filteredMenu.map((item) => (
+            {sortedMenu.map((item) => (
               <MenuItemCard
                 key={item.id}
                 item={item}
