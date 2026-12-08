@@ -72,6 +72,7 @@ export const AdminSidebarNavbar: React.FC<AdminSidebarNavbarProps> = ({
               <Link
                 key={href}
                 href={href}
+                aria-current={isActive ? 'page' : undefined}
                 className={`group px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 ease-out flex items-center gap-1.5 active:scale-[0.97] ${
                   isActive
                     ? 'bg-heritage-forest text-white shadow-lg shadow-heritage-forest/25 border border-[#4CAF50]/30'
@@ -122,8 +123,10 @@ export const AdminSidebarNavbar: React.FC<AdminSidebarNavbarProps> = ({
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="admin-mobile-navigation"
+            aria-label={isMobileMenuOpen ? 'Tutup navigasi admin' : 'Buka navigasi admin'}
             className="lg:hidden p-2 bg-heritage-wood border border-heritage-border text-heritage-cream rounded-xl hover:border-heritage-amber transition-all duration-200 active:scale-[0.97] cursor-pointer"
-            aria-label="Toggle Mobile Menu"
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -133,13 +136,14 @@ export const AdminSidebarNavbar: React.FC<AdminSidebarNavbarProps> = ({
 
       {/* Responsive Mobile/Tablet Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-heritage-wood border-t border-heritage-border px-4 py-4 space-y-3 animate-fadeIn">
+        <nav id="admin-mobile-navigation" aria-label="Navigasi admin mobile" onKeyDown={(event) => { if (event.key === 'Escape') setIsMobileMenuOpen(false); }} className="lg:hidden bg-heritage-wood border-t border-heritage-border px-4 py-4 space-y-3 animate-fadeIn">
           <div className="flex flex-col gap-2">
             {NAV_ITEMS.map(({ href, label, Icon }) => (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setIsMobileMenuOpen(false)}
+                aria-current={pathname.startsWith(href) ? 'page' : undefined}
                 className={`w-full px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 active:scale-[0.98] flex items-center gap-2 ${
                   pathname.startsWith(href)
                     ? 'bg-heritage-forest text-white shadow-md shadow-heritage-forest/20'
@@ -169,7 +173,7 @@ export const AdminSidebarNavbar: React.FC<AdminSidebarNavbarProps> = ({
               <span>Rencana Fitur AI</span>
             </button>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
