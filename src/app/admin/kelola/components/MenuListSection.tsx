@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Utensils, Flame, Search, X } from 'lucide-react';
+import { Utensils, Flame, Search, X, Filter } from 'lucide-react';
 import { MenuItemModel } from '@/types';
 import { MenuItemCard } from './MenuItemCard';
 
@@ -20,8 +20,10 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
   onDeleteClick,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase('id-ID');
   const filteredMenu = menuList.filter((item) =>
+    (selectedCategory === 'all' || item.category === selectedCategory) &&
     [item.name, item.description, item.category]
       .some((value) => value?.toLocaleLowerCase('id-ID').includes(normalizedQuery))
   );
@@ -49,6 +51,22 @@ export const MenuListSection: React.FC<MenuListSectionProps> = ({
               </button>
             )}
           </div>
+          <label className="flex items-center gap-2 w-full sm:w-auto">
+            <Filter aria-hidden="true" className="w-4 h-4 text-heritage-tan shrink-0" />
+            <span className="sr-only">Filter kategori menu</span>
+            <select
+              value={selectedCategory}
+              onChange={(event) => setSelectedCategory(event.target.value)}
+              aria-label="Filter kategori menu"
+              className="w-full sm:w-auto bg-heritage-wood border border-heritage-border focus:border-heritage-amber focus:ring-2 focus:ring-heritage-amber/25 rounded-xl py-2 px-3 text-xs text-heritage-cream focus:outline-none"
+            >
+              <option value="all">Semua kategori</option>
+              <option value="pusaka">Pusaka 1935</option>
+              <option value="paling_laris">Paling Laris</option>
+              <option value="paket_campur">Paket Campur</option>
+              <option value="besek">Hampers Besek</option>
+            </select>
+          </label>
         </div>
 
         {isLoading ? (
