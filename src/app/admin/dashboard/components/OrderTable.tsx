@@ -123,8 +123,9 @@ export const OrderTable: React.FC<OrderTableProps> = ({
       </div>
 
       {/* Tabel Data Pesanan */}
-      <div className="overflow-x-auto rounded-2xl border border-heritage-border shadow-inner max-w-full">
+      <div role="region" aria-label="Tabel pesanan; geser secara horizontal untuk melihat semua kolom" tabIndex={0} className="overflow-x-auto rounded-2xl border border-heritage-border shadow-inner max-w-full focus-visible:outline-2 focus-visible:outline-heritage-amber focus-visible:outline-offset-2">
         <table className="w-full text-left text-xs min-w-[760px]">
+          <caption className="sr-only">Daftar pesanan, pembayaran, status, dan aksi pengelolaan.</caption>
           <thead className="bg-heritage-wood text-heritage-tan uppercase tracking-wider font-bold border-b border-heritage-border">
             <tr>
               <th className="p-3.5 sm:p-4">ID &amp; Antrean</th>
