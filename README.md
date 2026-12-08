@@ -55,6 +55,15 @@
 - **Audit & Verifikasi AI (`/admin/ai-verification`)**: Meninjau, menyetujui (`verified`), atau menolak (`rejected`) log prediksi **AI Smart Queue Estimator** dan **Smart Puthu Recommender** (`GET /api/ai/logs`, `GET /api/ai/stats`, `PATCH /api/ai/logs/:id/verify`).
 - **CRUD Katalog Menu (`/admin/kelola`)**: Tambah, sunting, hapus menu jajanan, serta unggah gambar ke Cloudinary (`/api/upload`).
 
+### 5. 🎨 Frontend UI/UX & Aksesibilitas
+- **Tema Heritage Dark Wood**: Palet kayu gelap, aksen amber dan hijau tetap konsisten di dashboard, katalog, pengguna, serta verifikasi AI.
+- **Dashboard dan pesanan responsif**: Grafik penjualan menyesuaikan ukuran layar, menyediakan ringkasan yang dapat dibaca pembaca layar, dan tooltip berformat lokal Indonesia. Tabel pesanan dapat dijelajahi dengan keyboard dan filter mengumumkan status terpilih.
+- **Katalog menu lebih mudah dikelola**: Pencarian, filter kategori, urutan nama/harga, validasi inline yang terhubung ke label, dan kontrol preview gambar yang dapat diakses melalui keyboard.
+- **Administrasi pengguna dan AI**: Ringkasan metrik adaptif, tabel dan drawer riwayat yang lebih mudah dinavigasi, aksi review AI yang tersedia di tampilan mobile, serta dialog verifikasi dengan panduan jumlah karakter.
+- **Aksesibilitas lintas halaman**: Indikator fokus keyboard yang konsisten, label dan status loading yang dapat dibaca teknologi bantu, navigasi Escape pada drawer, serta dukungan `prefers-reduced-motion`.
+- **Loading dan pemulihan**: Komponen skeleton dapat digunakan kembali; keadaan kosong memberi arahan berikutnya dan kegagalan pemuatan log AI menyediakan aksi coba lagi.
+- Perubahan UI tetap berada di sisi klien dan mempertahankan kontrak API, alur autentikasi, serta perilaku backend yang sudah ada.
+
 ---
 
 ## 🏗️ Arsitektur Sistem & Struktur Folder
