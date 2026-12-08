@@ -25,7 +25,9 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
   onEditClick,
   onDeleteClick,
 }) => {
-  const [imgSrc, setImgSrc] = useState(item.image || FALLBACK_IMAGE);
+  const [failedImageSource, setFailedImageSource] = useState<string | null>(null);
+  const imageSource = item.image || FALLBACK_IMAGE;
+  const imgSrc = failedImageSource === imageSource ? FALLBACK_IMAGE : imageSource;
   const badge = CATEGORY_BADGE[item.category] ?? { label: item.category, color: 'bg-heritage-border text-heritage-tan border-heritage-border' };
 
   return (
@@ -36,7 +38,9 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
         <img
           src={imgSrc}
           alt={item.name}
-          onError={() => setImgSrc(FALLBACK_IMAGE)}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailedImageSource(imageSource)}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
 
@@ -46,11 +50,11 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
         {/* Badge status tersedia */}
         <div className="absolute top-2 right-2">
           {item.isAvailable ? (
-            <span className="flex items-center gap-1 px-2 py-0.5 bg-heritage-forest/90 text-white text-[10px] font-bold rounded-full backdrop-blur-sm">
+            <span role="status" className="flex items-center gap-1 px-2 py-0.5 bg-heritage-forest/90 text-white text-[10px] font-bold rounded-full backdrop-blur-sm">
               <CheckCircle className="w-3 h-3" /> Tersedia
             </span>
           ) : (
-            <span className="flex items-center gap-1 px-2 py-0.5 bg-red-900/90 text-red-200 text-[10px] font-bold rounded-full backdrop-blur-sm">
+            <span role="status" className="flex items-center gap-1 px-2 py-0.5 bg-red-900/90 text-red-200 text-[10px] font-bold rounded-full backdrop-blur-sm">
               <XCircle className="w-3 h-3" /> Habis
             </span>
           )}
@@ -102,12 +106,14 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
         <div className="flex items-center gap-2 pt-2 border-t border-heritage-border mt-auto">
           <button
             onClick={() => onEditClick(item)}
+            aria-label={`Edit menu ${item.name}`}
             className="flex-1 py-1.5 bg-[#241913] border border-heritage-border hover:border-amber-500/50 text-heritage-amber font-bold rounded-xl flex items-center justify-center gap-1 text-[11px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] cursor-pointer"
           >
             <Edit2 className="w-3 h-3" /> Edit
           </button>
           <button
             onClick={() => onDeleteClick(item.id, item.name)}
+            aria-label={`Hapus menu ${item.name}`}
             className="flex-1 py-1.5 bg-red-900/20 border border-red-800/40 text-red-300 hover:bg-red-900/40 hover:border-red-600/60 font-bold rounded-xl flex items-center justify-center gap-1 text-[11px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] cursor-pointer"
           >
             <Trash2 className="w-3 h-3" /> Hapus
