@@ -22,7 +22,7 @@ export const DashboardHeader: React.FC = () => {
   );
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-heritage-card border border-heritage-border p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl">
+    <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-heritage-card border border-heritage-border p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl">
       <div className="space-y-1">
         <div className="flex items-center gap-2 flex-wrap">
           <h1 className="text-xl sm:text-2xl font-extrabold text-heritage-cream">
@@ -37,9 +37,9 @@ export const DashboardHeader: React.FC = () => {
         </p>
       </div>
 
-      <div className="text-left sm:text-right text-xs text-heritage-tan bg-heritage-wood px-3.5 py-2 rounded-xl border border-heritage-border shrink-0">
+      <div className="text-left sm:text-right text-xs text-heritage-tan bg-heritage-wood px-3.5 py-2 rounded-xl border border-heritage-border shrink-0 sm:min-w-48">
         Tanggal Hari Ini: <span className="text-heritage-amber font-bold block sm:inline" suppressHydrationWarning>{tanggal}</span>
       </div>
-    </div>
+    </header>
   );
 };
