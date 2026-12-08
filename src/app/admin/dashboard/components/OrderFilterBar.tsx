@@ -56,7 +56,7 @@ export const OrderFilterBar: React.FC<OrderFilterBarProps> = ({
       </div>
 
       {/* Bar Filter Status (termasuk Menunggu Pembayaran & Sedang Dikukus) */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none max-w-full">
+      <div role="group" aria-label="Filter status pesanan" className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none max-w-full">
         <span className="text-xs font-bold text-heritage-tan flex items-center gap-1 shrink-0">
           <Filter className="w-3.5 h-3.5" /> Filter Status:
         </span>
@@ -65,6 +65,7 @@ export const OrderFilterBar: React.FC<OrderFilterBarProps> = ({
             key={st}
             type="button"
             onClick={() => setStatusFilter(st)}
+            aria-pressed={statusFilter === st}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer ${
               statusFilter === st
                 ? 'bg-heritage-forest border-[#4CAF50]/40 text-white shadow-lg shadow-heritage-forest/25'
