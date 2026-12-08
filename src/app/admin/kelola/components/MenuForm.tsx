@@ -349,27 +349,30 @@ export const MenuForm: React.FC<MenuFormProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
         {/* Field 1: Nama Menu Jajanan */}
         <div>
-          <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+          <label htmlFor="menu-name" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
             Nama Menu Jajanan *
           </label>
           <input
+            id="menu-name"
             type="text"
             required
             placeholder="Contoh: Puthu Bambu Spesial"
             value={name}
             onChange={handleNameChange}
             onBlur={() => markTouched('name')}
+            aria-invalid={Boolean(nameError)}
+            aria-describedby={nameError ? 'menu-name-error' : 'menu-name-hint'}
             className={`w-full bg-heritage-wood border ${
               nameError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
             } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
           />
           {nameError && (
-            <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+            <p id="menu-name-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{nameError}</span>
             </p>
           )}
-          <p className="text-[10px] text-heritage-tan/70 mt-1">
+          <p id="menu-name-hint" className="text-[10px] text-heritage-tan/70 mt-1">
             Hanya huruf alfabet dan spasi (angka & simbol otomatis diblokir).
           </p>
         </div>
@@ -377,10 +380,11 @@ export const MenuForm: React.FC<MenuFormProps> = ({
         {/* Field 2 & 3: Harga & Kategori */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+            <label htmlFor="menu-price" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Harga (Rp) *
             </label>
             <input
+              id="menu-price"
               type="text"
               inputMode="numeric"
               required
@@ -389,12 +393,14 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               onKeyDown={handlePriceKeyDown}
               onChange={handlePriceChange}
               onBlur={() => markTouched('price')}
+              aria-invalid={Boolean(priceError)}
+              aria-describedby={priceError ? 'menu-price-error' : undefined}
               className={`w-full bg-heritage-wood border ${
                 priceError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
               } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {priceError && (
-              <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+              <p id="menu-price-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{priceError}</span>
               </p>
@@ -402,10 +408,11 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+            <label htmlFor="menu-category" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Kategori *
             </label>
             <select
+              id="menu-category"
               value={category}
               onChange={(e) => setCategory(e.target.value as MenuCategory)}
               className="w-full bg-heritage-wood border border-heritage-border rounded-xl p-3 text-heritage-cream focus:outline-none focus:border-heritage-amber focus:ring-1 focus:ring-heritage-amber transition-all cursor-pointer"
@@ -427,10 +434,11 @@ export const MenuForm: React.FC<MenuFormProps> = ({
         {/* Field 4 & 5: Estimasi Waktu Kukus & Takaran Porsi */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+            <label htmlFor="menu-preparation-time" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Estimasi Waktu Kukus (Mnt)
             </label>
             <input
+              id="menu-preparation-time"
               type="text"
               inputMode="numeric"
               placeholder="Contoh: 10 (rentang 1–180)"
@@ -438,12 +446,14 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               onKeyDown={handlePrepKeyDown}
               onChange={handlePrepChange}
               onBlur={() => markTouched('prep')}
+              aria-invalid={Boolean(prepError)}
+              aria-describedby={prepError ? 'menu-preparation-time-error' : undefined}
               className={`w-full bg-heritage-wood border ${
                 prepError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
               } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {prepError && (
-              <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+              <p id="menu-preparation-time-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{prepError}</span>
               </p>
@@ -451,26 +461,29 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+            <label htmlFor="menu-portion" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Takaran Porsi
             </label>
             <input
+              id="menu-portion"
               type="text"
               placeholder="Contoh: 5 pcs / porsi"
               value={portionDetails}
               onChange={handlePortionChange}
               onBlur={() => markTouched('portion')}
+              aria-invalid={Boolean(portionError)}
+              aria-describedby={portionError ? 'menu-portion-error' : 'menu-portion-hint'}
               className={`w-full bg-heritage-wood border ${
                 portionError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
               } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {portionError && (
-              <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+              <p id="menu-portion-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{portionError}</span>
               </p>
             )}
-            <p className="text-[10px] text-heritage-tan/70 mt-1">
+            <p id="menu-portion-hint" className="text-[10px] text-heritage-tan/70 mt-1">
               Hanya huruf, angka, spasi, dan garis miring /.
             </p>
           </div>
@@ -478,21 +491,24 @@ export const MenuForm: React.FC<MenuFormProps> = ({
 
         {/* Field 6: Deskripsi Menu */}
         <div>
-          <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+          <label htmlFor="menu-description" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
             Deskripsi Menu
           </label>
           <textarea
+            id="menu-description"
             rows={3}
             placeholder="Penjelasan rasa dan bahan baku otentik 1935 (min. 10 karakter jika diisi)..."
             value={description}
             onChange={handleDescChange}
             onBlur={() => markTouched('desc')}
+            aria-invalid={Boolean(descError)}
+            aria-describedby={descError ? 'menu-description-error' : undefined}
             className={`w-full bg-heritage-wood border ${
               descError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
             } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all resize-none`}
           />
           {descError && (
-            <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+            <p id="menu-description-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{descError}</span>
             </p>
