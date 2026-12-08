@@ -11,6 +11,7 @@ interface AiSummaryCardsProps {
 
 export const AiSummaryCards: React.FC<AiSummaryCardsProps> = ({ stats, isLoading }) => {
   const val = (n?: number) => (isLoading ? '...' : String(n ?? 0));
+  const verificationRate = Math.max(0, Math.min(100, Number(stats?.verification_rate_pct) || 0));
 
   const cards = [
     {
@@ -46,26 +47,39 @@ export const AiSummaryCards: React.FC<AiSummaryCardsProps> = ({ stats, isLoading
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {cards.map(({ label, value, hint, Icon, accent }, idx) => (
-        <div
+        <article
           key={label}
           style={{ animationDelay: `${idx * 65}ms` }}
-          className="bg-heritage-card border border-heritage-border hover:border-amber-500/40 rounded-2xl p-5 shadow-xl hover:shadow-2xl hover:shadow-heritage-amber/10 flex flex-col justify-between space-y-3 transition-all duration-200 ease-out hover:-translate-y-0.5 min-w-0 group animate-slide-up"
+          aria-busy={isLoading}
+          className="bg-heritage-card border border-heritage-border hover:border-amber-500/40 rounded-2xl p-4 sm:p-5 shadow-xl hover:shadow-2xl hover:shadow-heritage-amber/10 flex flex-col justify-between space-y-3 transition-all duration-200 ease-out hover:-translate-y-0.5 min-w-0 group animate-slide-up"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-heritage-tan group-hover:text-heritage-cream transition-colors truncate">{label}</span>
-            <div className="w-9 h-9 rounded-xl bg-heritage-wood border border-heritage-border group-hover:border-amber-500/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-200">
+            <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-heritage-wood border border-heritage-border group-hover:border-amber-500/40 flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-200">
               <Icon className={`w-4 h-4 ${accent}`} />
             </div>
           </div>
           <div>
             {isLoading ? (
-              <div className="h-7 w-16 rounded-lg skeleton-shimmer mb-1.5" />
+              <div role="status" aria-label={`Memuat ${label}`} className="h-7 w-16 rounded-lg skeleton-shimmer mb-1.5" />
             ) : (
               <p className="text-2xl font-extrabold text-heritage-cream">{value}</p>
             )}
             <p className="text-[11px] text-heritage-amber font-semibold mt-0.5 truncate">{hint}</p>
+            {label === 'Disetujui (Verified)' && (
+              <div
+                role="meter"
+                aria-label="Tingkat verifikasi AI"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={verificationRate}
+                className="h-1.5 mt-2 rounded-full bg-heritage-wood overflow-hidden"
+              >
+                <div className="h-full rounded-full bg-heritage-forest transition-[width] duration-300" style={{ width: `${isLoading ? 0 : verificationRate}%` }} />
+              </div>
+            )}
           </div>
-        </div>
+        </article>
       ))}
     </div>
   );
