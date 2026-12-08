@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   AdminOrderModel,
   AdminUserSummary,
@@ -31,19 +31,36 @@ export const UserOrdersDrawer: React.FC<UserOrdersDrawerProps> = ({
   onOrderStatusChange,
   onClose,
 }) => {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [user, onClose]);
+
   if (!user) return null;
 
   const filterOptions = ['Semua', ...ORDER_STATUS_LIST];
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-end animate-fadeIn">
-      <div className="bg-heritage-card border-l border-heritage-border w-full max-w-2xl h-full flex flex-col shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="user-orders-title" className="bg-heritage-card border-l border-heritage-border w-full max-w-2xl h-full flex flex-col shadow-2xl">
         {/* Header */}
         <div className="p-5 border-b border-heritage-border flex items-start justify-between gap-4 bg-heritage-wood">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <History className="w-4 h-4 text-heritage-amber" />
-              <h3 className="text-base font-extrabold text-heritage-cream">
+              <h3 id="user-orders-title" className="text-base font-extrabold text-heritage-cream">
                 Riwayat Pesanan — {user.nama}
               </h3>
             </div>
@@ -63,6 +80,7 @@ export const UserOrdersDrawer: React.FC<UserOrdersDrawerProps> = ({
           </div>
 
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Tutup riwayat pesanan"
@@ -73,12 +91,13 @@ export const UserOrdersDrawer: React.FC<UserOrdersDrawerProps> = ({
         </div>
 
         {/* Filter Status */}
-        <div className="px-5 py-3 border-b border-heritage-border bg-[#241913] flex items-center gap-2 overflow-x-auto scrollbar-none">
+        <div role="group" aria-label="Filter status riwayat pesanan" className="px-5 py-3 border-b border-heritage-border bg-[#241913] flex items-center gap-2 overflow-x-auto scrollbar-none">
           {filterOptions.map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => onStatusFilterChange(st)}
+              aria-pressed={statusFilter === st}
               className={`px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap border transition-all cursor-pointer ${
                 statusFilter === st
                   ? 'bg-heritage-forest border-[#4CAF50]/40 text-white'

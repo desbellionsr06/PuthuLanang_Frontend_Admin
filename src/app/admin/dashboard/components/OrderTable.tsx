@@ -55,6 +55,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
   const [customMinutesInput, setCustomMinutesInput] = useState<string>('15');
 
   const presetTimes = [10, 15, 20, 30];
+  const hasInvalidCustomMinutes = customMinutesInput !== '' && Number(customMinutesInput) <= 0;
 
   const totalOrders = orders.length;
   const totalPages = Math.ceil(totalOrders / pageSize) || 1;
@@ -123,8 +124,9 @@ export const OrderTable: React.FC<OrderTableProps> = ({
       </div>
 
       {/* Tabel Data Pesanan */}
-      <div className="overflow-x-auto rounded-2xl border border-heritage-border shadow-inner max-w-full">
+      <div role="region" aria-label="Tabel pesanan; geser secara horizontal untuk melihat semua kolom" tabIndex={0} className="overflow-x-auto rounded-2xl border border-heritage-border shadow-inner max-w-full focus-visible:outline-2 focus-visible:outline-heritage-amber focus-visible:outline-offset-2">
         <table className="w-full text-left text-xs min-w-[760px]">
+          <caption className="sr-only">Daftar pesanan, pembayaran, status, dan aksi pengelolaan.</caption>
           <thead className="bg-heritage-wood text-heritage-tan uppercase tracking-wider font-bold border-b border-heritage-border">
             <tr>
               <th className="p-3.5 sm:p-4">ID &amp; Antrean</th>
@@ -202,19 +204,21 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                     <td className="p-3.5 sm:p-4 whitespace-nowrap">
                       <div className="flex flex-col items-start gap-1">
                         <span
+                          aria-label={`Status pesanan: ${o.status}${o.estimated_minutes ? `, estimasi ${o.estimated_minutes} menit` : ''}`}
+                          title={o.estimated_minutes ? `${o.status} — estimasi ${o.estimated_minutes} menit` : o.status}
                           className={`px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors duration-300 ${getOrderStatusBadgeStyle(
                             o.status
                           )}`}
                         >
                           {o.status === 'Menunggu Pembayaran' && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
                           )}
                           {o.status === 'Baru' && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-heritage-amber animate-pulse" />
+                            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-heritage-amber animate-pulse" />
                           )}
                           {isEstimatable && (
                             <>
-                              <span className="w-1.5 h-1.5 rounded-full bg-blue-300 animate-pulse" />
+                              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-blue-300 animate-pulse" />
                               <Clock className="w-3 h-3 text-blue-300" />
                             </>
                           )}
@@ -261,14 +265,15 @@ export const OrderTable: React.FC<OrderTableProps> = ({
 
       {/* Pagination Bar (Saat Tampilan Di-expand / Lihat Semua) */}
       {showAll && totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 px-2">
-          <p className="text-xs text-heritage-tan">
+        <nav aria-label="Navigasi halaman pesanan" className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 px-2">
+          <p role="status" aria-live="polite" className="text-xs text-heritage-tan">
             Halaman <span className="font-bold text-heritage-cream">{safePage}</span> dari{' '}
             <span className="font-bold text-heritage-cream">{totalPages}</span>
           </p>
           <div className="flex items-center gap-2">
             <button
               type="button"
+              aria-label={`Halaman sebelumnya, halaman ${Math.max(1, safePage - 1)}`}
               disabled={safePage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               className="px-3 py-1.5 bg-heritage-wood border border-heritage-border hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-heritage-tan hover:text-heritage-cream rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
@@ -278,6 +283,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
             </button>
             <button
               type="button"
+              aria-label={`Halaman berikutnya, halaman ${Math.min(totalPages, safePage + 1)}`}
               disabled={safePage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               className="px-3 py-1.5 bg-heritage-wood border border-heritage-border hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-heritage-tan hover:text-heritage-cream rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
@@ -286,20 +292,20 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
-        </div>
+        </nav>
       )}
 
       {/* Modal / Dialog Pemilihan Estimasi Waktu Proses */}
       {estimatingOrder && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-heritage-card border border-heritage-border rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 relative animate-modal-pop">
+          <div role="dialog" aria-modal="true" aria-labelledby="estimate-dialog-title" className="bg-heritage-card border border-heritage-border rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 relative animate-modal-pop">
             <div className="flex items-start justify-between border-b border-heritage-border pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-blue-900/30 border border-blue-700/50 flex items-center justify-center text-blue-300">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-heritage-cream">Estimasi Waktu Proses</h3>
+                  <h3 id="estimate-dialog-title" className="text-sm font-extrabold text-heritage-cream">Estimasi Waktu Proses</h3>
                   <p className="text-[10px] text-heritage-amber font-mono">
                     Pesanan #{estimatingOrder.id} → {targetEstimateStatus}
                   </p>
@@ -308,6 +314,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               <button
                 type="button"
                 onClick={() => setEstimatingOrder(null)}
+                aria-label="Tutup dialog estimasi waktu"
                 className="text-heritage-tan hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
@@ -327,6 +334,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                     <button
                       key={mins}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => {
                         setSelectedMinutes(mins);
                         setCustomMinutesInput(String(mins));
@@ -344,14 +352,17 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               </div>
 
               <div className="space-y-1 pt-1">
-                <label className="block text-[11px] font-semibold text-heritage-tan uppercase tracking-wider">
+                <label htmlFor="custom-estimate-minutes" className="block text-[11px] font-semibold text-heritage-tan uppercase tracking-wider">
                   Atau Input Manual (Menit)
                 </label>
                 <div className="relative">
                   <input
+                    id="custom-estimate-minutes"
                     type="text"
                     inputMode="numeric"
                     pattern="[0-9]*"
+                    aria-invalid={hasInvalidCustomMinutes}
+                    aria-describedby={hasInvalidCustomMinutes ? 'estimate-minutes-error' : undefined}
                     value={customMinutesInput}
                     onChange={(e) => {
                       const cleanDigits = e.target.value.replace(/\D/g, '');
@@ -363,14 +374,20 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                   />
                   <span className="absolute right-3 top-2.5 text-xs text-heritage-tan">Menit</span>
                 </div>
+                {hasInvalidCustomMinutes && (
+                  <p id="estimate-minutes-error" className="text-[10px] text-red-300" role="alert">
+                    Masukkan estimasi lebih besar dari 0 menit.
+                  </p>
+                )}
               </div>
             </div>
 
             <div className="space-y-2 pt-2 border-t border-heritage-border">
               <button
                 type="button"
+                disabled={hasInvalidCustomMinutes}
                 onClick={handleConfirmEstimatedTime}
-                className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-xs rounded-xl shadow-lg transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Terapkan &amp; Ubah ke {targetEstimateStatus}</span>

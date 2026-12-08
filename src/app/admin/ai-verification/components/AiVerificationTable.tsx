@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { CheckCircle2, XCircle, Eye, Clock, MapPin } from 'lucide-react';
+import { CheckCircle2, XCircle, Eye, Clock, MapPin, Sparkles } from 'lucide-react';
 import { AiLogItem, AiVerificationStatus } from '@/lib/adminApi';
 
 interface AiVerificationTableProps {
@@ -14,20 +14,20 @@ interface AiVerificationTableProps {
 function StatusBadge({ status }: { status: AiVerificationStatus }) {
   if (status === 'verified') {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-heritage-forest/20 border border-heritage-forest/50 text-heritage-forest text-[11px] font-bold">
+      <span role="status" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-heritage-forest/20 border border-heritage-forest/50 text-heritage-forest text-[11px] font-bold">
         <CheckCircle2 className="w-3 h-3" /> Terverifikasi
       </span>
     );
   }
   if (status === 'rejected') {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-900/30 border border-red-700/50 text-red-300 text-[11px] font-bold">
+      <span role="status" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-900/30 border border-red-700/50 text-red-300 text-[11px] font-bold">
         <XCircle className="w-3 h-3" /> Ditolak
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-heritage-amber/20 border border-heritage-amber/50 text-heritage-amber text-[11px] font-bold">
+    <span role="status" className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-heritage-amber/20 border border-heritage-amber/50 text-heritage-amber text-[11px] font-bold">
       <span className="w-1.5 h-1.5 rounded-full bg-heritage-amber animate-pulse" />
       <Clock className="w-3 h-3" /> Pending
     </span>
@@ -83,8 +83,10 @@ export const AiVerificationTable: React.FC<AiVerificationTableProps> = ({
 
   if (logs.length === 0) {
     return (
-      <div className="bg-heritage-card border border-heritage-border rounded-2xl p-10 text-center text-xs text-heritage-tan">
-        Belum ada hasil generate AI yang cocok dengan filter ini.
+      <div role="status" className="bg-heritage-card border border-heritage-border rounded-2xl p-8 sm:p-10 text-center text-xs text-heritage-tan">
+        <Sparkles aria-hidden="true" className="w-8 h-8 mx-auto mb-3 text-heritage-amber/60" />
+        <p className="font-bold text-heritage-cream">Belum ada hasil generate AI</p>
+        <p className="mt-1">Belum ada data yang cocok dengan filter ini. Coba filter lain atau jalankan uji generate AI.</p>
       </div>
     );
   }
@@ -129,7 +131,18 @@ export const AiVerificationTable: React.FC<AiVerificationTableProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+                {item.verification_status === 'pending' && (
+                  <button
+                    type="button"
+                    onClick={() => onQuickVerify(item.id, 'verified')}
+                    aria-label={`Setujui hasil AI nomor ${item.id}`}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-heritage-forest text-white text-xs font-bold"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Setujui
+                  </button>
+                )}
                 <button
+                  type="button"
                   onClick={() => onInspect(item)}
                   className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-heritage-wood border border-heritage-border text-heritage-cream text-xs font-bold"
                 >
@@ -142,9 +155,10 @@ export const AiVerificationTable: React.FC<AiVerificationTableProps> = ({
       </div>
 
       {/* Desktop Table View (>= md) dengan overflow-x-auto */}
-      <div className="hidden md:block bg-heritage-card border border-heritage-border rounded-2xl overflow-hidden shadow-xl">
+        <div role="region" aria-label="Tabel verifikasi hasil AI; geser secara horizontal untuk melihat semua kolom" tabIndex={0} className="hidden md:block bg-heritage-card border border-heritage-border rounded-2xl overflow-hidden shadow-xl focus-visible:outline-2 focus-visible:outline-heritage-amber focus-visible:outline-offset-2">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs min-w-[760px]">
+              <caption className="sr-only">Log prediksi AI, input anonim, hasil, status, dan aksi verifikasi.</caption>
             <thead className="bg-heritage-wood text-heritage-tan uppercase tracking-wider font-bold border-b border-heritage-border">
               <tr>
                 <th className="p-4">ID & Fitur</th>

@@ -135,8 +135,9 @@ export const UserTable: React.FC<UserTableProps> = ({
           </div>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-heritage-border shadow-inner">
+        <div role="region" aria-label="Tabel pengguna; geser secara horizontal untuk melihat semua kolom" tabIndex={0} className="overflow-x-auto rounded-2xl border border-heritage-border shadow-inner focus-visible:outline-2 focus-visible:outline-heritage-amber focus-visible:outline-offset-2">
           <table className="w-full text-left text-xs min-w-[740px]">
+            <caption className="sr-only">Daftar akun pelanggan, peran, ringkasan belanja, dan riwayat pesanan.</caption>
             <thead className="bg-heritage-wood text-heritage-tan uppercase tracking-wider font-bold border-b border-heritage-border">
               <tr>
                 <th className="p-3.5 sm:p-4">ID</th>

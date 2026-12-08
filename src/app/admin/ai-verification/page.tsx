@@ -190,9 +190,17 @@ export default function AiVerificationPage() {
       </div>
 
       {error && (
-        <div className="bg-red-900/30 border border-red-700/50 rounded-2xl p-4 flex items-center gap-2.5 text-xs text-red-200">
+        <div role="alert" aria-live="assertive" className="bg-red-900/30 border border-red-700/50 rounded-2xl p-4 flex flex-wrap items-center gap-2.5 text-xs text-red-200">
           <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{error}</span>
+          <span className="flex-1">{error}</span>
+          <button
+            type="button"
+            onClick={() => void loadAll()}
+            disabled={isLoading}
+            className="rounded-lg border border-red-300/30 px-3 py-1.5 font-bold text-red-100 hover:bg-red-100/10 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-red-200"
+          >
+            Coba lagi
+          </button>
         </div>
       )}
 

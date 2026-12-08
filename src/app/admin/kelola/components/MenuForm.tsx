@@ -68,7 +68,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
   const [imgError, setImgError] = useState(false);
 
   // Preview lokal (blob URL) dari file yang dipilih
-  const [manualImage, setManualImage] = useState<string | null>(null);
+  const [manualImage, setManualImage] = useState<{ file: File; url: string } | null>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   // State touched untuk validasi inline
@@ -78,19 +78,17 @@ export const MenuForm: React.FC<MenuFormProps> = ({
     setTouched((prev) => ({ ...prev, [field]: true }));
   };
 
-  // Parent mereset file → bersihkan preview
-  if (!selectedFile && manualImage) {
-    setManualImage(null);
-  }
-
-  // Lepaskan blob URL lama saat diganti / komponen di-unmount
+  // Lepaskan blob URL saat file berubah, di-reset, atau komponen di-unmount.
   useEffect(() => {
-    return () => {
-      if (manualImage) URL.revokeObjectURL(manualImage);
-    };
-  }, [manualImage]);
+    if (!manualImage) return;
+    if (manualImage.file !== selectedFile) {
+      URL.revokeObjectURL(manualImage.url);
+      return;
+    }
+    return () => URL.revokeObjectURL(manualImage.url);
+  }, [manualImage, selectedFile]);
 
-  const finalImage = manualImage || displayImage;
+  const finalImage = manualImage?.file === selectedFile ? manualImage.url : displayImage;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -104,7 +102,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
       onFileError?.(`Ukuran gambar maksimal ${MAX_IMAGE_SIZE_MB} MB.`);
       return;
     }
-    setManualImage(URL.createObjectURL(file));
+    setManualImage({ file, url: URL.createObjectURL(file) });
     setImgError(false);
     onFileSelected(file);
   };
@@ -284,14 +282,17 @@ export const MenuForm: React.FC<MenuFormProps> = ({
       {/* Preview Foto Menu */}
       {finalImage && !imgError ? (
         <div className="space-y-2">
-          <div
+          <button
+            type="button"
             className="relative w-full h-36 rounded-xl overflow-hidden bg-heritage-wood border border-heritage-border cursor-pointer group"
             onClick={() => fileInputRef.current?.click()}
+            aria-label={`Ganti foto menu${name ? ` ${name}` : ''}`}
             title="Klik untuk mengganti foto"
           >
             <img
               src={finalImage}
               alt={name || 'Preview menu'}
+              decoding="async"
               onError={() => setImgError(true)}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
@@ -304,13 +305,13 @@ export const MenuForm: React.FC<MenuFormProps> = ({
             </div>
             <div className="absolute bottom-2 left-3 right-3">
               <p className="text-[10px] text-heritage-tan font-bold uppercase tracking-wide">
-                {manualImage ? '☁️ Foto Baru (diunggah ke Cloud saat Simpan)' : editingId ? '📷 Foto Saat Ini' : '📷 Preview Foto Otomatis'}
+                {manualImage?.file === selectedFile ? '☁️ Foto Baru (diunggah ke Cloud saat Simpan)' : editingId ? '📷 Foto Saat Ini' : '📷 Preview Foto Otomatis'}
               </p>
               {name && (
                 <p className="text-xs text-heritage-cream font-extrabold truncate">{name}</p>
               )}
             </div>
-          </div>
+          </button>
           <div className="flex gap-2">
             <button
               type="button"
@@ -320,7 +321,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               <ImageIcon className="w-3.5 h-3.5" />
               Upload Foto ke Cloud
             </button>
-            {manualImage && (
+            {manualImage?.file === selectedFile && (
               <button
                 type="button"
                 onClick={handleResetManualImage}
@@ -333,43 +334,48 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           </div>
         </div>
       ) : (
-        <div
+        <button
+          type="button"
           className="w-full h-24 rounded-xl bg-heritage-wood border border-dashed border-heritage-border hover:border-heritage-amber/60 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all group"
           onClick={() => fileInputRef.current?.click()}
+          aria-label="Pilih foto untuk menu"
           title="Klik untuk mengunggah foto"
         >
           <ImageIcon className="w-6 h-6 text-heritage-tan/40 group-hover:text-heritage-amber/70 transition-colors" />
           <p className="text-[10px] text-heritage-tan/60 group-hover:text-heritage-tan transition-colors">
             {imgError ? 'Klik untuk mengunggah foto manual' : 'Ketik nama menu untuk preview otomatis, atau klik untuk upload'}
           </p>
-        </div>
+        </button>
       )}
 
       {/* FORM INPUT DENGAN VALIDASI KETAT */}
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
         {/* Field 1: Nama Menu Jajanan */}
         <div>
-          <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+          <label htmlFor="menu-name" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
             Nama Menu Jajanan *
           </label>
           <input
+            id="menu-name"
             type="text"
             required
             placeholder="Contoh: Puthu Bambu Spesial"
             value={name}
             onChange={handleNameChange}
             onBlur={() => markTouched('name')}
+            aria-invalid={Boolean(nameError)}
+            aria-describedby={nameError ? 'menu-name-error' : 'menu-name-hint'}
             className={`w-full bg-heritage-wood border ${
               nameError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
             } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
           />
           {nameError && (
-            <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+            <p id="menu-name-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{nameError}</span>
             </p>
           )}
-          <p className="text-[10px] text-heritage-tan/70 mt-1">
+          <p id="menu-name-hint" className="text-[10px] text-heritage-tan/70 mt-1">
             Hanya huruf alfabet dan spasi (angka & simbol otomatis diblokir).
           </p>
         </div>
@@ -377,10 +383,11 @@ export const MenuForm: React.FC<MenuFormProps> = ({
         {/* Field 2 & 3: Harga & Kategori */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+            <label htmlFor="menu-price" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Harga (Rp) *
             </label>
             <input
+              id="menu-price"
               type="text"
               inputMode="numeric"
               required
@@ -389,12 +396,14 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               onKeyDown={handlePriceKeyDown}
               onChange={handlePriceChange}
               onBlur={() => markTouched('price')}
+              aria-invalid={Boolean(priceError)}
+              aria-describedby={priceError ? 'menu-price-error' : undefined}
               className={`w-full bg-heritage-wood border ${
                 priceError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
               } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {priceError && (
-              <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+              <p id="menu-price-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{priceError}</span>
               </p>
@@ -402,10 +411,11 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+            <label htmlFor="menu-category" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Kategori *
             </label>
             <select
+              id="menu-category"
               value={category}
               onChange={(e) => setCategory(e.target.value as MenuCategory)}
               className="w-full bg-heritage-wood border border-heritage-border rounded-xl p-3 text-heritage-cream focus:outline-none focus:border-heritage-amber focus:ring-1 focus:ring-heritage-amber transition-all cursor-pointer"
@@ -427,10 +437,11 @@ export const MenuForm: React.FC<MenuFormProps> = ({
         {/* Field 4 & 5: Estimasi Waktu Kukus & Takaran Porsi */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+            <label htmlFor="menu-preparation-time" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Estimasi Waktu Kukus (Mnt)
             </label>
             <input
+              id="menu-preparation-time"
               type="text"
               inputMode="numeric"
               placeholder="Contoh: 10 (rentang 1–180)"
@@ -438,12 +449,14 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               onKeyDown={handlePrepKeyDown}
               onChange={handlePrepChange}
               onBlur={() => markTouched('prep')}
+              aria-invalid={Boolean(prepError)}
+              aria-describedby={prepError ? 'menu-preparation-time-error' : undefined}
               className={`w-full bg-heritage-wood border ${
                 prepError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
               } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {prepError && (
-              <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+              <p id="menu-preparation-time-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{prepError}</span>
               </p>
@@ -451,26 +464,29 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           </div>
 
           <div>
-            <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+            <label htmlFor="menu-portion" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
               Takaran Porsi
             </label>
             <input
+              id="menu-portion"
               type="text"
               placeholder="Contoh: 5 pcs / porsi"
               value={portionDetails}
               onChange={handlePortionChange}
               onBlur={() => markTouched('portion')}
+              aria-invalid={Boolean(portionError)}
+              aria-describedby={portionError ? 'menu-portion-error' : 'menu-portion-hint'}
               className={`w-full bg-heritage-wood border ${
                 portionError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
               } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all`}
             />
             {portionError && (
-              <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+              <p id="menu-portion-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{portionError}</span>
               </p>
             )}
-            <p className="text-[10px] text-heritage-tan/70 mt-1">
+            <p id="menu-portion-hint" className="text-[10px] text-heritage-tan/70 mt-1">
               Hanya huruf, angka, spasi, dan garis miring /.
             </p>
           </div>
@@ -478,21 +494,24 @@ export const MenuForm: React.FC<MenuFormProps> = ({
 
         {/* Field 6: Deskripsi Menu */}
         <div>
-          <label className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
+          <label htmlFor="menu-description" className="block font-semibold text-heritage-tan mb-1 uppercase tracking-wider">
             Deskripsi Menu
           </label>
           <textarea
+            id="menu-description"
             rows={3}
             placeholder="Penjelasan rasa dan bahan baku otentik 1935 (min. 10 karakter jika diisi)..."
             value={description}
             onChange={handleDescChange}
             onBlur={() => markTouched('desc')}
+            aria-invalid={Boolean(descError)}
+            aria-describedby={descError ? 'menu-description-error' : undefined}
             className={`w-full bg-heritage-wood border ${
               descError ? 'border-red-500/80 focus:border-red-500' : 'border-heritage-border focus:border-heritage-amber'
             } rounded-xl p-3 text-heritage-cream placeholder-heritage-tan/50 focus:outline-none focus:ring-1 focus:ring-heritage-amber transition-all resize-none`}
           />
           {descError && (
-            <p className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
+            <p id="menu-description-error" role="alert" className="text-[11px] text-red-400 font-semibold mt-1 flex items-center gap-1 animate-fadeIn">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
               <span>{descError}</span>
             </p>

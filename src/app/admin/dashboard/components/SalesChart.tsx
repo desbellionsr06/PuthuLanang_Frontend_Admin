@@ -28,8 +28,8 @@ const CustomTooltip = ({ active, payload, label }: {
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="bg-[#241913] border border-heritage-border rounded-xl p-3 shadow-2xl text-xs min-w-[160px]">
-      <p className="text-heritage-amber font-extrabold mb-2">{label}</p>
+    <div role="status" aria-live="polite" aria-label={`Rincian penjualan ${label ?? ''}`} className="bg-[#241913] border border-heritage-border rounded-xl p-3 shadow-2xl text-xs min-w-[160px]">
+      <p className="text-heritage-amber font-extrabold mb-2">{label || 'Tanggal tidak tersedia'}</p>
       {payload.map((entry, i) => (
         <div key={i} className="flex items-center justify-between gap-4 mb-1">
           <span className="flex items-center gap-1.5" style={{ color: entry.color }}>
@@ -38,8 +38,8 @@ const CustomTooltip = ({ active, payload, label }: {
           </span>
           <span className="font-bold text-heritage-cream">
             {entry.name === 'Pendapatan'
-              ? `Rp ${entry.value.toLocaleString('id-ID')}`
-              : `${entry.value} pesanan`}
+              ? `Rp ${new Intl.NumberFormat('id-ID').format(entry.value)}`
+              : `${new Intl.NumberFormat('id-ID').format(entry.value)} pesanan`}
           </span>
         </div>
       ))}
@@ -188,6 +188,14 @@ export const SalesChart: React.FC = () => {
         ))}
       </div>
 
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {isLoading
+          ? 'Ringkasan grafik penjualan sedang dimuat.'
+          : `Ringkasan ${days} hari: ${new Intl.NumberFormat('id-ID').format(totalOrders)} pesanan,
+              pendapatan Rp ${new Intl.NumberFormat('id-ID').format(totalRevenue)},
+              rata-rata ${avgOrders} pesanan per hari.`}
+      </p>
+
       {/* Grafik Area */}
       {isLoading ? (
         <div className="h-52 rounded-2xl bg-heritage-wood border border-heritage-border p-4 flex flex-col justify-end gap-3">
@@ -219,7 +227,8 @@ export const SalesChart: React.FC = () => {
           </p>
         </div>
       ) : chartType === 'area' ? (
-        <ResponsiveContainer width="100%" height={220}>
+        <div className="h-52 sm:h-64 w-full min-w-0">
+        <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="gradOrders" x1="0" y1="0" x2="0" y2="1">
@@ -282,8 +291,10 @@ export const SalesChart: React.FC = () => {
             />
           </AreaChart>
         </ResponsiveContainer>
+        </div>
       ) : (
-        <ResponsiveContainer width="100%" height={220}>
+        <div className="h-52 sm:h-64 w-full min-w-0">
+        <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#3E2C22" />
             <XAxis
@@ -311,6 +322,7 @@ export const SalesChart: React.FC = () => {
             />
           </BarChart>
         </ResponsiveContainer>
+        </div>
       )}
     </div>
   );

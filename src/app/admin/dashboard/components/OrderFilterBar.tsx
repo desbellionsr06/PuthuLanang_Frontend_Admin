@@ -32,14 +32,15 @@ export const OrderFilterBar: React.FC<OrderFilterBarProps> = ({
         </div>
 
         {/* Kolom Pencarian Pesanan */}
-        <div className="relative w-full sm:w-72">
+        <div role="search" className="relative w-full sm:w-72">
           <Search className="w-4 h-4 text-heritage-tan/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
+            aria-label="Cari pesanan berdasarkan ID, nama, WhatsApp, atau menu"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari ORD-..., nama, WA, atau menu..."
-            className="w-full bg-heritage-wood border border-heritage-border hover:border-[#543E31] focus:border-heritage-amber rounded-xl py-2 pl-9 pr-8 text-xs text-heritage-cream placeholder:text-heritage-tan/50 focus:outline-none transition-colors"
+            className="w-full bg-heritage-wood border border-heritage-border hover:border-[#543E31] focus:border-heritage-amber focus:ring-2 focus:ring-heritage-amber/25 rounded-xl py-2.5 pl-9 pr-9 text-xs text-heritage-cream placeholder:text-heritage-tan/50 focus:outline-none transition-colors"
           />
           {searchQuery && (
             <button
@@ -55,7 +56,7 @@ export const OrderFilterBar: React.FC<OrderFilterBarProps> = ({
       </div>
 
       {/* Bar Filter Status (termasuk Menunggu Pembayaran & Sedang Dikukus) */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none max-w-full">
+      <div role="group" aria-label="Filter status pesanan" className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none max-w-full">
         <span className="text-xs font-bold text-heritage-tan flex items-center gap-1 shrink-0">
           <Filter className="w-3.5 h-3.5" /> Filter Status:
         </span>
@@ -64,6 +65,7 @@ export const OrderFilterBar: React.FC<OrderFilterBarProps> = ({
             key={st}
             type="button"
             onClick={() => setStatusFilter(st)}
+            aria-pressed={statusFilter === st}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap border transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer ${
               statusFilter === st
                 ? 'bg-heritage-forest border-[#4CAF50]/40 text-white shadow-lg shadow-heritage-forest/25'
