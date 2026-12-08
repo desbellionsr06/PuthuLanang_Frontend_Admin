@@ -28,8 +28,8 @@ const CustomTooltip = ({ active, payload, label }: {
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="bg-[#241913] border border-heritage-border rounded-xl p-3 shadow-2xl text-xs min-w-[160px]">
-      <p className="text-heritage-amber font-extrabold mb-2">{label}</p>
+    <div role="status" aria-live="polite" aria-label={`Rincian penjualan ${label ?? ''}`} className="bg-[#241913] border border-heritage-border rounded-xl p-3 shadow-2xl text-xs min-w-[160px]">
+      <p className="text-heritage-amber font-extrabold mb-2">{label || 'Tanggal tidak tersedia'}</p>
       {payload.map((entry, i) => (
         <div key={i} className="flex items-center justify-between gap-4 mb-1">
           <span className="flex items-center gap-1.5" style={{ color: entry.color }}>
@@ -38,8 +38,8 @@ const CustomTooltip = ({ active, payload, label }: {
           </span>
           <span className="font-bold text-heritage-cream">
             {entry.name === 'Pendapatan'
-              ? `Rp ${entry.value.toLocaleString('id-ID')}`
-              : `${entry.value} pesanan`}
+              ? `Rp ${new Intl.NumberFormat('id-ID').format(entry.value)}`
+              : `${new Intl.NumberFormat('id-ID').format(entry.value)} pesanan`}
           </span>
         </div>
       ))}
