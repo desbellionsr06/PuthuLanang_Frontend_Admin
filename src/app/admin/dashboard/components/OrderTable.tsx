@@ -264,14 +264,15 @@ export const OrderTable: React.FC<OrderTableProps> = ({
 
       {/* Pagination Bar (Saat Tampilan Di-expand / Lihat Semua) */}
       {showAll && totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 px-2">
-          <p className="text-xs text-heritage-tan">
+        <nav aria-label="Navigasi halaman pesanan" className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 px-2">
+          <p role="status" aria-live="polite" className="text-xs text-heritage-tan">
             Halaman <span className="font-bold text-heritage-cream">{safePage}</span> dari{' '}
             <span className="font-bold text-heritage-cream">{totalPages}</span>
           </p>
           <div className="flex items-center gap-2">
             <button
               type="button"
+              aria-label={`Halaman sebelumnya, halaman ${Math.max(1, safePage - 1)}`}
               disabled={safePage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               className="px-3 py-1.5 bg-heritage-wood border border-heritage-border hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-heritage-tan hover:text-heritage-cream rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
@@ -281,6 +282,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
             </button>
             <button
               type="button"
+              aria-label={`Halaman berikutnya, halaman ${Math.min(totalPages, safePage + 1)}`}
               disabled={safePage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               className="px-3 py-1.5 bg-heritage-wood border border-heritage-border hover:border-amber-500/40 disabled:opacity-40 text-xs font-bold text-heritage-tan hover:text-heritage-cream rounded-xl transition-all duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.97] disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
@@ -289,7 +291,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
-        </div>
+        </nav>
       )}
 
       {/* Modal / Dialog Pemilihan Estimasi Waktu Proses */}
