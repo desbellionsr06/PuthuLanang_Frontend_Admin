@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { CheckCircle2, XCircle, Eye, Clock, MapPin } from 'lucide-react';
+import { CheckCircle2, XCircle, Eye, Clock, MapPin, Sparkles } from 'lucide-react';
 import { AiLogItem, AiVerificationStatus } from '@/lib/adminApi';
 
 interface AiVerificationTableProps {
@@ -83,8 +83,10 @@ export const AiVerificationTable: React.FC<AiVerificationTableProps> = ({
 
   if (logs.length === 0) {
     return (
-      <div className="bg-heritage-card border border-heritage-border rounded-2xl p-10 text-center text-xs text-heritage-tan">
-        Belum ada hasil generate AI yang cocok dengan filter ini.
+      <div role="status" className="bg-heritage-card border border-heritage-border rounded-2xl p-8 sm:p-10 text-center text-xs text-heritage-tan">
+        <Sparkles aria-hidden="true" className="w-8 h-8 mx-auto mb-3 text-heritage-amber/60" />
+        <p className="font-bold text-heritage-cream">Belum ada hasil generate AI</p>
+        <p className="mt-1">Belum ada data yang cocok dengan filter ini. Coba filter lain atau jalankan uji generate AI.</p>
       </div>
     );
   }
