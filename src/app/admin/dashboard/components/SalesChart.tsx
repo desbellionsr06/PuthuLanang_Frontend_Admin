@@ -219,7 +219,8 @@ export const SalesChart: React.FC = () => {
           </p>
         </div>
       ) : chartType === 'area' ? (
-        <ResponsiveContainer width="100%" height={220}>
+        <div className="h-52 sm:h-64 w-full min-w-0">
+        <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="gradOrders" x1="0" y1="0" x2="0" y2="1">
@@ -282,8 +283,10 @@ export const SalesChart: React.FC = () => {
             />
           </AreaChart>
         </ResponsiveContainer>
+        </div>
       ) : (
-        <ResponsiveContainer width="100%" height={220}>
+        <div className="h-52 sm:h-64 w-full min-w-0">
+        <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#3E2C22" />
             <XAxis
@@ -311,6 +314,7 @@ export const SalesChart: React.FC = () => {
             />
           </BarChart>
         </ResponsiveContainer>
+        </div>
       )}
     </div>
   );
