@@ -203,19 +203,21 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                     <td className="p-3.5 sm:p-4 whitespace-nowrap">
                       <div className="flex flex-col items-start gap-1">
                         <span
+                          aria-label={`Status pesanan: ${o.status}${o.estimated_minutes ? `, estimasi ${o.estimated_minutes} menit` : ''}`}
+                          title={o.estimated_minutes ? `${o.status} — estimasi ${o.estimated_minutes} menit` : o.status}
                           className={`px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors duration-300 ${getOrderStatusBadgeStyle(
                             o.status
                           )}`}
                         >
                           {o.status === 'Menunggu Pembayaran' && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+                            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
                           )}
                           {o.status === 'Baru' && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-heritage-amber animate-pulse" />
+                            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-heritage-amber animate-pulse" />
                           )}
                           {isEstimatable && (
                             <>
-                              <span className="w-1.5 h-1.5 rounded-full bg-blue-300 animate-pulse" />
+                              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-blue-300 animate-pulse" />
                               <Clock className="w-3 h-3 text-blue-300" />
                             </>
                           )}
