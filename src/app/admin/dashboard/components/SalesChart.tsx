@@ -188,6 +188,14 @@ export const SalesChart: React.FC = () => {
         ))}
       </div>
 
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {isLoading
+          ? 'Ringkasan grafik penjualan sedang dimuat.'
+          : `Ringkasan ${days} hari: ${new Intl.NumberFormat('id-ID').format(totalOrders)} pesanan,
+              pendapatan Rp ${new Intl.NumberFormat('id-ID').format(totalRevenue)},
+              rata-rata ${avgOrders} pesanan per hari.`}
+      </p>
+
       {/* Grafik Area */}
       {isLoading ? (
         <div className="h-52 rounded-2xl bg-heritage-wood border border-heritage-border p-4 flex flex-col justify-end gap-3">
