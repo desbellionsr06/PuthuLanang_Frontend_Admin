@@ -68,7 +68,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
   const [imgError, setImgError] = useState(false);
 
   // Preview lokal (blob URL) dari file yang dipilih
-  const [manualImage, setManualImage] = useState<string | null>(null);
+  const [manualImage, setManualImage] = useState<{ file: File; url: string } | null>(null);
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   // State touched untuk validasi inline
@@ -78,19 +78,17 @@ export const MenuForm: React.FC<MenuFormProps> = ({
     setTouched((prev) => ({ ...prev, [field]: true }));
   };
 
-  // Parent mereset file → bersihkan preview
-  if (!selectedFile && manualImage) {
-    setManualImage(null);
-  }
-
-  // Lepaskan blob URL lama saat diganti / komponen di-unmount
+  // Lepaskan blob URL saat file berubah, di-reset, atau komponen di-unmount.
   useEffect(() => {
-    return () => {
-      if (manualImage) URL.revokeObjectURL(manualImage);
-    };
-  }, [manualImage]);
+    if (!manualImage) return;
+    if (manualImage.file !== selectedFile) {
+      URL.revokeObjectURL(manualImage.url);
+      return;
+    }
+    return () => URL.revokeObjectURL(manualImage.url);
+  }, [manualImage, selectedFile]);
 
-  const finalImage = manualImage || displayImage;
+  const finalImage = manualImage?.file === selectedFile ? manualImage.url : displayImage;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -104,7 +102,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
       onFileError?.(`Ukuran gambar maksimal ${MAX_IMAGE_SIZE_MB} MB.`);
       return;
     }
-    setManualImage(URL.createObjectURL(file));
+    setManualImage({ file, url: URL.createObjectURL(file) });
     setImgError(false);
     onFileSelected(file);
   };
@@ -284,14 +282,17 @@ export const MenuForm: React.FC<MenuFormProps> = ({
       {/* Preview Foto Menu */}
       {finalImage && !imgError ? (
         <div className="space-y-2">
-          <div
+          <button
+            type="button"
             className="relative w-full h-36 rounded-xl overflow-hidden bg-heritage-wood border border-heritage-border cursor-pointer group"
             onClick={() => fileInputRef.current?.click()}
+            aria-label={`Ganti foto menu${name ? ` ${name}` : ''}`}
             title="Klik untuk mengganti foto"
           >
             <img
               src={finalImage}
               alt={name || 'Preview menu'}
+              decoding="async"
               onError={() => setImgError(true)}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
@@ -304,13 +305,13 @@ export const MenuForm: React.FC<MenuFormProps> = ({
             </div>
             <div className="absolute bottom-2 left-3 right-3">
               <p className="text-[10px] text-heritage-tan font-bold uppercase tracking-wide">
-                {manualImage ? '☁️ Foto Baru (diunggah ke Cloud saat Simpan)' : editingId ? '📷 Foto Saat Ini' : '📷 Preview Foto Otomatis'}
+                {manualImage?.file === selectedFile ? '☁️ Foto Baru (diunggah ke Cloud saat Simpan)' : editingId ? '📷 Foto Saat Ini' : '📷 Preview Foto Otomatis'}
               </p>
               {name && (
                 <p className="text-xs text-heritage-cream font-extrabold truncate">{name}</p>
               )}
             </div>
-          </div>
+          </button>
           <div className="flex gap-2">
             <button
               type="button"
@@ -320,7 +321,7 @@ export const MenuForm: React.FC<MenuFormProps> = ({
               <ImageIcon className="w-3.5 h-3.5" />
               Upload Foto ke Cloud
             </button>
-            {manualImage && (
+            {manualImage?.file === selectedFile && (
               <button
                 type="button"
                 onClick={handleResetManualImage}
@@ -333,16 +334,18 @@ export const MenuForm: React.FC<MenuFormProps> = ({
           </div>
         </div>
       ) : (
-        <div
+        <button
+          type="button"
           className="w-full h-24 rounded-xl bg-heritage-wood border border-dashed border-heritage-border hover:border-heritage-amber/60 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all group"
           onClick={() => fileInputRef.current?.click()}
+          aria-label="Pilih foto untuk menu"
           title="Klik untuk mengunggah foto"
         >
           <ImageIcon className="w-6 h-6 text-heritage-tan/40 group-hover:text-heritage-amber/70 transition-colors" />
           <p className="text-[10px] text-heritage-tan/60 group-hover:text-heritage-tan transition-colors">
             {imgError ? 'Klik untuk mengunggah foto manual' : 'Ketik nama menu untuk preview otomatis, atau klik untuk upload'}
           </p>
-        </div>
+        </button>
       )}
 
       {/* FORM INPUT DENGAN VALIDASI KETAT */}
