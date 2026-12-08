@@ -53,7 +53,9 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
     <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
       {errorMsg && (
         <div
+          id="login-error"
           role="alert"
+          aria-live="assertive"
           className="p-3 bg-red-900/30 border border-red-700/50 rounded-xl text-xs text-red-200 flex items-start gap-2"
         >
           <AlertTriangle className="w-4 h-4 shrink-0 mt-px" />
@@ -77,6 +79,8 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
             autoComplete="username"
             required
             disabled={isLoading}
+            aria-invalid={Boolean(errorMsg)}
+            aria-describedby={errorMsg ? 'login-error' : undefined}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="Masukkan username, email, atau nomor WA admin"
@@ -101,6 +105,8 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
             autoComplete="current-password"
             required
             disabled={isLoading}
+            aria-invalid={Boolean(errorMsg)}
+            aria-describedby={errorMsg ? 'login-error' : undefined}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Masukkan password admin"
@@ -110,6 +116,7 @@ export const CredentialsLoginForm: React.FC<CredentialsLoginFormProps> = ({ redi
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             disabled={isLoading}
+            aria-pressed={showPassword}
             aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-heritage-tan/70 hover:text-heritage-amber transition-all duration-150 active:scale-90 p-1 cursor-pointer disabled:opacity-50"
           >
