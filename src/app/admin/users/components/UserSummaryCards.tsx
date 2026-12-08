@@ -50,29 +50,30 @@ export const UserSummaryCards: React.FC<UserSummaryCardsProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+    <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
       {cards.map(({ title, value, desc, Icon, accent }) => (
-        <div
+        <article
           key={title}
-          className="bg-heritage-card border border-heritage-border hover:border-heritage-amber/50 rounded-2xl p-5 shadow-xl transition-all duration-200 space-y-3"
+          aria-busy={isLoading}
+          className="min-w-0 bg-heritage-card border border-heritage-border hover:border-heritage-amber/50 rounded-2xl p-4 sm:p-5 shadow-xl transition-all duration-200 space-y-3"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-heritage-tan">{title}</span>
-            <div className="w-9 h-9 rounded-xl bg-heritage-wood border border-heritage-border flex items-center justify-center">
+            <div aria-hidden="true" className="w-9 h-9 rounded-xl bg-heritage-wood border border-heritage-border flex items-center justify-center">
               <Icon className={`w-4 h-4 ${accent}`} />
             </div>
           </div>
           <div>
             {isLoading ? (
-              <div className="h-7 w-24 rounded-lg skeleton-shimmer" />
+              <div role="status" aria-label={`Memuat ${title}`} className="h-7 w-24 rounded-lg skeleton-shimmer" />
             ) : (
-              <p className="text-xl sm:text-2xl font-extrabold text-heritage-cream tracking-tight">
+              <p className="text-base sm:text-2xl font-extrabold text-heritage-cream tracking-tight break-words">
                 {value}
               </p>
             )}
             <p className="text-[11px] text-heritage-amber font-semibold mt-0.5">{desc}</p>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   );
