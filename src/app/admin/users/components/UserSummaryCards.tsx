@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { Users, UserCheck, ShoppingBag, Wallet } from 'lucide-react';
 
 interface UserSummaryCardsProps {
@@ -65,7 +66,7 @@ export const UserSummaryCards: React.FC<UserSummaryCardsProps> = ({
           </div>
           <div>
             {isLoading ? (
-              <div role="status" aria-label={`Memuat ${title}`} className="h-7 w-24 rounded-lg skeleton-shimmer" />
+              <Skeleton label={`Memuat ${title}`} className="h-7 w-24 rounded-lg" />
             ) : (
               <p className="text-base sm:text-2xl font-extrabold text-heritage-cream tracking-tight break-words">
                 {value}

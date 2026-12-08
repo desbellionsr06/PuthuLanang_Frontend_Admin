@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { Sparkles, Clock, CheckCircle2, XCircle } from 'lucide-react';
 import { AiVerificationStats } from '@/lib/adminApi';
 
@@ -61,7 +62,7 @@ export const AiSummaryCards: React.FC<AiSummaryCardsProps> = ({ stats, isLoading
           </div>
           <div>
             {isLoading ? (
-              <div role="status" aria-label={`Memuat ${label}`} className="h-7 w-16 rounded-lg skeleton-shimmer mb-1.5" />
+              <Skeleton label={`Memuat ${label}`} className="h-7 w-16 rounded-lg mb-1.5" />
             ) : (
               <p className="text-2xl font-extrabold text-heritage-cream">{value}</p>
             )}

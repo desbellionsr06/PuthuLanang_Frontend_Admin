@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Skeleton } from '@/components/ui/Skeleton';
 
 export interface MetricItem {
   title: string;
@@ -38,7 +39,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
       <div>
         {isLoading ? (
-          <div role="status" aria-label={`Memuat ${metric.title}`} className="h-7 w-20 rounded-lg skeleton-shimmer mb-1.5" />
+          <Skeleton label={`Memuat ${metric.title}`} className="h-7 w-20 rounded-lg mb-1.5" />
         ) : (
           <p className="text-xl sm:text-2xl font-extrabold text-heritage-cream tracking-tight">
             {metric.value}
